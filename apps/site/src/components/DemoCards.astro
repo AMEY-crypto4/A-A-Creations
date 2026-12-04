@@ -1,0 +1,124 @@
+---
+// Links to the three live demo sites (fictional businesses), generated into public/demos by @aa/sitegen.
+import Icon from './Icon.astro';
+import { copyFor } from '../copy/index.ts';
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+}
+const { headingLevel = 'h3' } = Astro.props;
+const { demos, demoLabel } = copyFor();
+const Heading = headingLevel;
+---
+
+<ul class="demos grid grid--3" role="list">
+  {
+    demos.map((d, i) => (
+      <li class="demo card card--lift" data-reveal>
+        <div class:list={['demo__art', `demo__art--${i}`]} aria-hidden="true">
+          <span class="demo__win">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="demo__tiles">
+            <b />
+            <b />
+            <b />
+            <b />
+            <b />
+            <b />
+          </span>
+          <span class="demo__wa" />
+        </div>
+        <p class="badge badge--outline">{demoLabel}</p>
+        <Heading class="demo__title">
+          <a class="card-link" href={d.href}>
+            {d.title}
+            <span class="visually-hidden"> ({demoLabel})</span>
+          </a>
+        </Heading>
+        <p class="muted">{d.body}</p>
+        <span class="link-arrow demo__open" aria-hidden="true">
+          Open the demo <Icon name="arrow-up-right" size={16} />
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .demos {
+    list-style: none;
+  }
+  .demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .demo__title {
+    font-size: var(--step-1);
+  }
+  .demo__open {
+    margin-top: auto;
+  }
+  .demo__art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: var(--space-2);
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    border: 1px solid var(--line);
+  }
+  .demo__art--0 {
+    background: linear-gradient(160deg, #3b1d2a, #7a1f3d);
+  }
+  .demo__art--1 {
+    background: linear-gradient(160deg, #0f3d3e, #1f7a74);
+  }
+  .demo__art--2 {
+    background: linear-gradient(160deg, #1f2a5c, #2f5fff);
+  }
+  .demo__win {
+    display: flex;
+    gap: 5px;
+  }
+  .demo__win i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.5);
+  }
+  .demo__tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .demo__tiles b {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: inset 0 -14px 0 rgb(255 255 255 / 0.12);
+  }
+  .demo__wa {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #25d366;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.85);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .demo__tiles b {
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .demo:hover .demo__tiles b:nth-child(2n) {
+      transform: translateY(-4px);
+    }
+  }
+</style>

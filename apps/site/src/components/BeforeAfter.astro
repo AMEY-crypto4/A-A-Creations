@@ -1,0 +1,425 @@
+---
+// Labelled illustration of an outdated site vs a rebuild, for a fictional business.
+// The mock pages are decorative (aria-hidden). The handle is a keyboard slider with aria-valuetext;
+// scripts/site.ts wires Pointer Events and keys. Without JS it shows a static 50/50 split.
+import { copyFor } from '../copy/index.ts';
+const { home } = copyFor();
+---
+
+<figure class="compare-figure">
+  <div class="compare" data-compare>
+    <div class="compare__layer compare__after" aria-hidden="true">
+      <div class="mock mock--new">
+        <div class="mock__chrome">
+          <span class="mock__dots"><i></i><i></i><i></i></span>
+          <span class="mock__url"><b class="mock__lock"></b>kesarkitchen.example</span>
+        </div>
+        <div class="new">
+          <div class="new__bar">
+            <span class="new__logo"><i></i>Kesar Kitchen</span>
+            <span class="new__nav">Menu · Areas · Contact</span>
+          </div>
+          <p class="new__tag">Home-style tiffins · Andheri West</p>
+          <p class="new__title">Fresh, home-style tiffins, delivered by 1 pm.</p>
+          <p class="new__sub">Veg and Jain thalis, monthly plans, office lunches.</p>
+          <div class="new__ctas">
+            <span class="new__btn new__btn--wa">Order on WhatsApp</span>
+            <span class="new__btn">Today's menu</span>
+          </div>
+          <div class="new__cards">
+            <span class="new__card"><i class="new__img new__img--a"></i>Veg thali</span>
+            <span class="new__card"><i class="new__img new__img--b"></i>Jain thali</span>
+            <span class="new__card"><i class="new__img new__img--c"></i>Monthly plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="compare__layer compare__before" aria-hidden="true">
+      <div class="mock mock--old">
+        <div class="mock__chrome mock__chrome--old">
+          <span class="mock__url mock__url--old">http://www.kesarkitchen-old.example/index.htm</span>
+        </div>
+        <div class="old">
+          <p class="old__marquee">*** WELCOME TO OUR WEBSITE *** NEW MENU COMING SOON ***</p>
+          <p class="old__title">Kesar Kitchen</p>
+          <p class="old__est">~ EST. 2009 ~</p>
+          <p class="old__body">Welcome to are website!! We are providing tiffin service in the area since many years. For menu please call or visit.</p>
+          <p class="old__link">Click here for menu (PDF 4.2 MB)</p>
+          <div class="old__row">
+            <span class="old__box">UNDER CONSTRUCTION</span>
+            <span class="old__counter">Visitors: 004213</span>
+          </div>
+          <p class="old__ie">Best viewed in Internet Explorer 6 at 800×600</p>
+        </div>
+      </div>
+    </div>
+    <span class="compare__chip compare__chip--before" aria-hidden="true">{home.slider.before}</span>
+    <span class="compare__chip compare__chip--after" aria-hidden="true">{home.slider.after}</span>
+    <div class="compare__divider" aria-hidden="true"></div>
+    <div
+      class="compare__handle"
+      role="slider"
+      tabindex="0"
+      aria-label={home.slider.label}
+      aria-orientation="horizontal"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+      aria-valuetext="50% outdated site, 50% rebuilt site"
+      data-compare-handle
+      hidden
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m9 6-6 6 6 6"></path>
+        <path d="m15 6 6 6-6 6"></path>
+      </svg>
+    </div>
+  </div>
+  <figcaption class="compare-figure__caption">
+    <span class="mono">{home.slider.caption}</span>
+    <span>{home.slider.fictional}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .compare-figure {
+    margin: 0;
+  }
+  .compare {
+    --pos: 50%;
+    position: relative;
+    aspect-ratio: 5 / 4.4;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: var(--shadow-2);
+    border: 1px solid var(--line-strong);
+    container-type: inline-size;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .compare.is-interactive {
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .compare__layer {
+    position: absolute;
+    inset: 0;
+  }
+  .compare__before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .compare__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgb(20 22 31 / 0.25);
+    pointer-events: none;
+  }
+  .compare__handle {
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 3px var(--ink),
+      0 8px 24px rgb(20 22 31 / 0.35);
+    cursor: grab;
+    touch-action: none;
+  }
+  .compare.is-dragging .compare__handle {
+    cursor: grabbing;
+  }
+  .compare__handle:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+  .compare__chip {
+    position: absolute;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .compare__chip--before {
+    left: 12px;
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+  .compare__chip--after {
+    right: 12px;
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .compare-figure__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-top: 12px;
+    font-size: var(--step--1);
+    color: var(--slate);
+  }
+  .compare-figure__caption .mono {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  /* ---- Mock browser windows (sizes in container units, so they scale with the figure) ---- */
+  .mock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mock__chrome {
+    display: flex;
+    align-items: center;
+    gap: 3cqi;
+    height: 9cqi;
+    padding: 0 3cqi;
+    background: #e8e9e4;
+    border-bottom: 1px solid #d3d5ce;
+  }
+  .mock__dots {
+    display: flex;
+    gap: 1.2cqi;
+  }
+  .mock__dots i {
+    width: 2cqi;
+    height: 2cqi;
+    border-radius: 50%;
+    background: #c5c7c0;
+  }
+  .mock__url {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4cqi;
+    flex: 1;
+    height: 5.6cqi;
+    padding: 0 2.4cqi;
+    border-radius: 3cqi;
+    background: #ffffff;
+    color: #3b3f4a;
+    font-family: var(--font-mono);
+    font-size: 2.5cqi;
+  }
+  .mock__lock {
+    width: 1.8cqi;
+    height: 2cqi;
+    border-radius: 0.4cqi;
+    background: #1d7a46;
+  }
+  .mock__chrome--old {
+    height: 8cqi;
+    background: linear-gradient(#d6d3ce, #b9b5ae);
+    border-bottom: 2px solid #8a8680;
+  }
+  .mock__url--old {
+    border-radius: 0;
+    height: 5cqi;
+    box-shadow: inset 1px 1px 0 #6d6a65, inset -1px -1px 0 #fff;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 2.7cqi;
+    color: #000;
+  }
+
+  /* After: the rebuild */
+  .mock--new {
+    background: #fffaf3;
+  }
+  .new {
+    display: flex;
+    flex-direction: column;
+    gap: 2.6cqi;
+    padding: 4cqi 5cqi;
+    flex: 1;
+    font-family: var(--font-body);
+    color: #2b1a10;
+  }
+  .new__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2.4cqi;
+    border-bottom: 1px solid #f0e2cf;
+  }
+  .new__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6cqi;
+    font-family: var(--font-display);
+    font-weight: 760;
+    font-size: 3.6cqi;
+    letter-spacing: -0.03em;
+  }
+  .new__logo i {
+    width: 3.6cqi;
+    height: 3.6cqi;
+    border-radius: 1cqi;
+    background: #c2410c;
+  }
+  .new__nav {
+    font-size: 2.3cqi;
+    color: #6b5444;
+  }
+  .new__tag {
+    margin-top: 1.5cqi;
+    font-family: var(--font-mono);
+    font-size: 2.2cqi;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9a3412;
+  }
+  .new__title {
+    font-family: var(--font-display);
+    font-weight: 780;
+    font-size: 6.4cqi;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 22ch;
+  }
+  .new__sub {
+    font-size: 2.8cqi;
+    color: #5a4434;
+  }
+  .new__ctas {
+    display: flex;
+    gap: 2cqi;
+  }
+  .new__btn {
+    padding: 1.8cqi 3cqi;
+    border-radius: 1.6cqi;
+    border: 1px solid #d9c4ad;
+    font-size: 2.5cqi;
+    font-weight: 650;
+  }
+  .new__btn--wa {
+    background: #075e54;
+    border-color: #075e54;
+    color: #fff;
+  }
+  .new__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2cqi;
+    margin-top: auto;
+  }
+  .new__card {
+    display: grid;
+    gap: 1.2cqi;
+    padding: 1.4cqi;
+    border-radius: 2cqi;
+    background: #fff;
+    border: 1px solid #f0e2cf;
+    font-size: 2.3cqi;
+    font-weight: 600;
+  }
+  .new__img {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: 1.4cqi;
+  }
+  .new__img--a {
+    background: radial-gradient(circle at 35% 40%, #f59e0b 0 18%, transparent 19%), radial-gradient(circle at 65% 60%, #16a34a 0 16%, transparent 17%), #fde7c7;
+  }
+  .new__img--b {
+    background: radial-gradient(circle at 50% 50%, #fbbf24 0 26%, #fff7e6 27% 33%, transparent 34%), #fcd9b0;
+  }
+  .new__img--c {
+    background: repeating-linear-gradient(90deg, #fde7c7 0 20%, #fbd5a0 20% 40%), #fde7c7;
+  }
+
+  /* Before: the outdated site (ugly on purpose, but still readable) */
+  .mock--old {
+    background-color: #fff8dc;
+    background-image: radial-gradient(#e6d9a8 1px, transparent 1.2px);
+    background-size: 3cqi 3cqi;
+  }
+  .old {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2cqi;
+    padding: 3cqi 4cqi;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    color: #000080;
+  }
+  .old__marquee {
+    width: 100%;
+    padding: 0.8cqi 0;
+    background: #000080;
+    color: #ffff00;
+    font-family: 'Courier New', monospace;
+    font-size: 2.4cqi;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .old__title {
+    font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive;
+    font-size: 7.4cqi;
+    font-weight: 700;
+    color: #b00000;
+    text-shadow: 0.4cqi 0.4cqi 0 #ffcc00;
+    line-height: 1.1;
+  }
+  .old__est {
+    font-size: 2.8cqi;
+    font-style: italic;
+  }
+  .old__body {
+    max-width: 52ch;
+    font-size: 2.9cqi;
+    line-height: 1.35;
+    color: #000;
+  }
+  .old__link {
+    font-size: 2.9cqi;
+    color: #0000ee;
+    text-decoration: underline;
+  }
+  .old__row {
+    display: flex;
+    gap: 3cqi;
+    align-items: center;
+  }
+  .old__box {
+    padding: 1.2cqi 2cqi;
+    background: #ffd400;
+    border: 0.6cqi dashed #111;
+    color: #000;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 2.6cqi;
+    letter-spacing: 0.06em;
+  }
+  .old__counter {
+    padding: 0.8cqi 1.6cqi;
+    background: #000;
+    color: #39ff14;
+    font-family: 'Courier New', monospace;
+    font-size: 2.6cqi;
+  }
+  .old__ie {
+    font-size: 2.3cqi;
+    color: #333;
+  }
+</style>

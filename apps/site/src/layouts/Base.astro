@@ -1,0 +1,126 @@
+---
+// Every page uses this layout: SEO meta, Open Graph, JSON-LD, header, footer, WhatsApp button.
+// No inline scripts or styles: the one site script is bundled to /_astro/*.js by Astro.
+import '../styles/global.css';
+import '../styles/forms.css';
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { copyFor } from '../copy/index.ts';
+import { business, abs } from '../lib/site.ts';
+import { siteGraph, breadcrumbs } from '../lib/seo.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page, used for the canonical URL. Defaults to the current path. */
+  path?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD blocks for this page. */
+  jsonLd?: unknown[];
+  /** Breadcrumb trail after Home, e.g. [{ name: 'Pricing', path: '/pricing/' }]. */
+  crumbs?: Array<{ name: string; path: string }>;
+  ogType?: 'website' | 'article';
+  /** Set false for the home page so the brand name is not repeated. */
+  appendBrand?: boolean;
+  /** Article metadata (insight posts): adds article:* Open Graph tags. */
+  article?: { publishedTime: Date; modifiedTime?: Date | undefined; tags: string[] };
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  noindex = false,
+  jsonLd = [],
+  crumbs = [],
+  ogType = 'website',
+  appendBrand = true,
+  article
+} = Astro.props;
+
+const { locale } = copyFor();
+// Astro i18n is configured for en (default), hi and mr; only English pages exist so far, so no hreflang.
+const lang = Astro.currentLocale && Astro.currentLocale !== 'en' ? Astro.currentLocale : locale.lang;
+const fullTitle = appendBrand ? `${title} | ${business.brand.name}` : title;
+const canonical = abs(path);
+const ogImage = abs('/og-image.png');
+const ogAlt = `${business.brand.name}: ${business.brand.tagline}`;
+const blocks: unknown[] = [siteGraph(), ...jsonLd];
+// Every inner page gets a BreadcrumbList; pages that pass no trail get Home > this page.
+const trail = crumbs.length ? crumbs : path !== '/' ? [{ name: title, path }] : [];
+if (trail.length) blocks.push(breadcrumbs([{ name: 'Home', path: '/' }, ...trail]));
+// Search engine ownership checks: set these env vars in Netlify; nothing renders when unset.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string | undefined;
+---
+
+<!doctype html>
+<html lang={lang} dir={locale.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#14161f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${business.brand.name} insights`} href="/rss.xml" />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={business.brand.name} />
+    <meta property="og:locale" content={locale.ogLocale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={article.publishedTime.toISOString()} />
+          {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime.toISOString()} />}
+          {article.tags.map((t) => (
+            <meta property="article:tag" content={t} />
+          ))}
+        </>
+      )
+    }
+
+    {blocks.map((data) => <JsonLd data={data} />)}
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <WhatsAppFloat />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

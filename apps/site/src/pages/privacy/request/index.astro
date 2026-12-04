@@ -1,0 +1,124 @@
+---
+// Data-rights requests: one-step marketing withdrawal, plus the full request form.
+// Both post to /api/enquiry with form=data-request (see docs/COMPLIANCE.md).
+import Base from '../../../layouts/Base.astro';
+import DataRequestForm from '../../../components/DataRequestForm.astro';
+import WithdrawForm from '../../../components/WithdrawForm.astro';
+import Icon from '../../../components/Icon.astro';
+import { copyFor } from '../../../copy/index.ts';
+import { waHref, contact } from '../../../lib/site.ts';
+
+const { rightsRequest: t } = copyFor();
+---
+
+<Base
+  title={t.meta.title}
+  description={t.meta.description}
+  crumbs={[
+    { name: 'Privacy Notice', path: '/privacy/' },
+    { name: 'Your data rights', path: '/privacy/request/' }
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <nav class="rr-jump" aria-label="On this page">
+          <a href="#withdraw">{t.withdraw.title}</a>
+          <a href="#request-form">{t.form.title}</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label={t.withdraw.title}>
+    <div class="container rr-grid">
+      <WithdrawForm />
+      <aside class="rr-next" aria-labelledby="next-title">
+        <h2 class="h4" id="next-title">{t.how.title}</h2>
+        <ol class="rr-steps">
+          {t.how.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <p><a href="/grievance/">Grievance Redressal</a> · <a href="/privacy/">Privacy Notice</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="request-title">
+    <div class="container rr-grid">
+      <div class="rr-main">
+        <h2 class="h2" id="request-title">{t.form.title}</h2>
+        <DataRequestForm />
+      </div>
+      <aside class="rr-next" aria-labelledby="other-title">
+        <h2 class="h4" id="other-title">{t.other.title}</h2>
+        <p>{t.other.body}</p>
+        <a class="btn btn--wa btn--block" href={waHref('Hi, I would like to make a data request: ')} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={20} />
+          WhatsApp {contact.phoneDisplay}<span class="visually-hidden"> (opens WhatsApp)</span>
+        </a>
+        <a class="link-arrow rr-mail" href={`${contact.mailHref}?subject=Data%20request`}><Icon name="mail" size={16} />{contact.email}</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rr-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rr-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .rr-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 960px) {
+    .rr-grid {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .rr-main {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+  .rr-next {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .section--alt .rr-next {
+    background: var(--white);
+  }
+  .rr-steps {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.3em;
+  }
+  .rr-mail {
+    overflow-wrap: anywhere;
+  }
+  :global(#withdraw),
+  :global(#request-form) {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+</style>

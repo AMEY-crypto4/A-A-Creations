@@ -1,0 +1,61 @@
+---
+// Client testimonials from src/content/testimonials (consentOnFile: true is required by the schema).
+// Renders nothing at all while the collection is empty: no placeholders, no invented quotes.
+import { getTestimonials } from '../lib/collections.ts';
+
+interface Props {
+  limit?: number;
+  alt?: boolean;
+}
+const { limit = 6, alt = false } = Astro.props;
+const items = (await getTestimonials()).slice(0, limit);
+---
+
+{
+  items.length > 0 && (
+    <section class:list={['section', { 'section--alt': alt }]} aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">In their words</p>
+          <h2 class="h2" id="testimonials-title">
+            What clients say
+          </h2>
+        </div>
+        <ul class="grid grid--3 quotes" role="list">
+          {items.map((t) => (
+            <li class="quote card">
+              <blockquote>
+                <p>{t.data.quote}</p>
+              </blockquote>
+              <p class="quote__by">
+                <strong>{t.data.name}</strong>
+                {t.data.role ? `, ${t.data.role}` : ''}, {t.data.business}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .quotes {
+    list-style: none;
+  }
+  .quote {
+    display: grid;
+    gap: var(--space-4);
+    align-content: space-between;
+    border-top: 6px solid var(--amber);
+  }
+  .quote blockquote {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.55;
+  }
+  .quote__by {
+    color: var(--slate);
+    font-size: 0.95rem;
+  }
+</style>

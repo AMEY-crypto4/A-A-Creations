@@ -1,0 +1,10 @@
+---
+// Renders a JSON-LD data block. Data blocks are not executed, so the strict CSP allows them.
+import { safeJsonLd } from '@aa/core';
+interface Props {
+  data: unknown;
+}
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={safeJsonLd(data)} />

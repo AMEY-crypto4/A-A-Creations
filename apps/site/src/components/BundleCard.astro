@@ -1,0 +1,162 @@
+---
+// One industry bundle with its parts and the saving, all computed from pricing.json.
+import Price from './Price.astro';
+import Icon from './Icon.astro';
+import { bundleBreakdown, demoFor, getIndustryName, industryHref } from '../lib/site.ts';
+import { copyFor } from '../copy/index.ts';
+
+interface Props {
+  id: string;
+  headingLevel?: 'h2' | 'h3';
+  showIndustryLink?: boolean;
+}
+const { id, headingLevel = 'h3', showIndustryLink = true } = Astro.props;
+const b = bundleBreakdown(id);
+const { pricingCopy } = copyFor();
+const t = pricingCopy.bundles;
+const Heading = headingLevel;
+const demo = b ? demoFor(b.bundle.industry) : null;
+---
+
+{
+  b && (
+    <article class="bundle" data-reveal>
+      <p class="bundle__industry">
+        {t.industry} {getIndustryName(b.bundle.industry).toLowerCase()}
+      </p>
+      <Heading class="bundle__name">{b.bundle.name}</Heading>
+      <p class="bundle__summary">{b.bundle.summary}</p>
+      <p class="bundle__price">
+        <Price amount={b.bundle.price} />
+        <span class="bundle__unit">one-time · {b.bundle.deliveryText}</span>
+      </p>
+      <div class="bundle__parts">
+        <p class="bundle__label">{t.parts}</p>
+        <ul role="list">
+          <li>
+            <span>{b.base.name} website</span>
+            <Price amount={b.base.price} />
+          </li>
+          {b.addons.map((a) => (
+            <li>
+              <span>{a.name}</span>
+              <Price amount={a.price} />
+            </li>
+          ))}
+          <li class="bundle__total">
+            <span>{t.partsTotal}</span>
+            <Price amount={b.partsTotal} />
+          </li>
+        </ul>
+        {b.saving > 0 && (
+          <p class="bundle__save">
+            {t.save} <Price amount={b.saving} />
+          </p>
+        )}
+      </div>
+      <div class="bundle__links">
+        <a class="btn btn--block" href={`/contact/?package=${b.bundle.id}#enquiry`}>
+          Ask about {b.bundle.name}
+        </a>
+        {demo && (
+          <a class="link-arrow" href={demo.href}>
+            {t.demo}
+            <span class="visually-hidden"> ({demo.name}, fictional business)</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        )}
+        {showIndustryLink && (
+          <a class="link-arrow" href={industryHref(b.bundle.industry)}>
+            For {getIndustryName(b.bundle.industry).toLowerCase()}
+            <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+      </div>
+    </article>
+  )
+}
+
+<style>
+  .bundle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--amber);
+  }
+  .bundle__industry {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .bundle__name {
+    font-size: var(--step-2);
+  }
+  .bundle__summary {
+    color: var(--slate);
+  }
+  .bundle__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    font-family: var(--font-display);
+    font-size: 2.3rem;
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .bundle__unit {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+  }
+  .bundle__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: var(--space-2);
+  }
+  .bundle__parts ul {
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .bundle__parts li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .bundle__total {
+    font-weight: 650;
+    color: var(--slate);
+  }
+  .bundle__total :global(.price-num) {
+    text-decoration: line-through;
+  }
+  .bundle__save {
+    display: inline-block;
+    margin-top: var(--space-3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-dark);
+    font-weight: 650;
+    font-size: 0.9rem;
+  }
+  .bundle__links {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+</style>

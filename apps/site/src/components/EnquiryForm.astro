@@ -1,0 +1,167 @@
+---
+// Enquiry / audit request form. Posts to the Netlify Function /api/enquiry, which validates,
+// filters spam and forwards to Netlify Forms. Works without JavaScript (303 to /thanks/);
+// with JavaScript it submits with fetch and shows inline errors.
+// Fields are limited to the brief: name, phone or email, business, website, message (+ consents).
+import { business } from '@aa/core';
+import Icon from './Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { packageMessages, waHref, contact, noticeDate } from '../lib/site.ts';
+
+interface Props {
+  type: 'audit' | 'contact';
+  id?: string;
+}
+const { type, id = 'enquiry' } = Astro.props;
+const { form: f, formNotice } = copyFor();
+const p = `${type}-`;
+const audit = type === 'audit';
+const noticeVersion = business.notices.privacyNoticeVersion;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const msg = audit ? f.message.audit : f.message.contact;
+---
+
+<div class="eform-wrap" id={id}>
+  <form
+    class="eform"
+    action="/api/enquiry"
+    method="post"
+    accept-charset="utf-8"
+    data-enquiry
+    data-sending={f.sending}
+    data-errors-title={f.errorsTitle}
+    data-network-error={f.networkError}
+    data-contact-message={f.contactHint}
+    data-quote-note={f.quotePrefilled}
+    data-package-note={f.packagePrefilled}
+    data-package-messages={JSON.stringify(packageMessages())}
+  >
+    <input type="hidden" name="form" value={type} />
+    <input type="hidden" name="source_page" value={Astro.url.pathname} />
+    <input type="hidden" name="notice_version" value={noticeVersion} />
+    <input type="hidden" name="started_at" value="" />
+
+    <div class="form-summary" data-form-summary role="alert" tabindex="-1" hidden></div>
+
+    <div class="hp" aria-hidden="true">
+      <label for={`${p}bot`}>{f.honeypot}</label>
+      <input id={`${p}bot`} type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for={`${p}name`}>{f.name.label} <span class="req">{f.required}</span></label>
+      <input id={`${p}name`} name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" aria-describedby={`${p}name-error`} />
+      <p class="field__error" id={`${p}name-error`} data-error-for="name" hidden></p>
+    </div>
+
+    <fieldset class="field-pair">
+      <legend>{f.contactHint}</legend>
+      <div class="field">
+        <label for={`${p}email`}>{f.email.label}</label>
+        <input id={`${p}email`} name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby={`${p}email-error`} />
+        <p class="field__error" id={`${p}email-error`} data-error-for="email" hidden></p>
+      </div>
+      <div class="field">
+        <label for={`${p}phone`}>{f.phone.label}</label>
+        <input
+          id={`${p}phone`}
+          name="phone"
+          type="tel"
+          maxlength="20"
+          autocomplete="tel"
+          inputmode="tel"
+          minlength="8"
+          aria-describedby={`${p}phone-hint ${p}phone-error`}
+        />
+        <p class="field__hint" id={`${p}phone-hint`}>{f.phone.hint}</p>
+        <p class="field__error" id={`${p}phone-error`} data-error-for="phone" hidden></p>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for={`${p}business`}>
+        {f.business.label} <span class="req">{audit ? f.required : f.optional}</span>
+      </label>
+      <input id={`${p}business`} name="business" type="text" maxlength="120" autocomplete="organization" required={audit} aria-describedby={`${p}business-error`} />
+      <p class="field__error" id={`${p}business-error`} data-error-for="business" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for={`${p}website`}>
+        {f.website.label} <span class="req">{audit ? f.required : f.optional}</span>
+      </label>
+      <input
+        id={`${p}website`}
+        name="website"
+        type="text"
+        inputmode="url"
+        maxlength="300"
+        autocomplete="url"
+        spellcheck="false"
+        required={audit}
+        aria-describedby={`${p}website-hint ${p}website-error`}
+      />
+      <p class="field__hint" id={`${p}website-hint`}>{f.website.hint}</p>
+      <p class="field__error" id={`${p}website-error`} data-error-for="website" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for={`${p}message`}>
+        {msg.label}
+        {!audit && <span class="req"> {f.required}</span>}
+      </label>
+      <p class="field__note" data-prefill-note hidden></p>
+      <textarea id={`${p}message`} name="message" rows="5" maxlength="2000" minlength={audit ? undefined : 5} required={!audit} aria-describedby={`${p}message-hint ${p}message-error`}></textarea>
+      <p class="field__hint" id={`${p}message-hint`}>{msg.hint}</p>
+      <p class="field__error" id={`${p}message-error`} data-error-for="message" hidden></p>
+    </div>
+
+    <div class="consent">
+      <div class="check">
+        <input id={`${p}consent-service`} name="consent_service" type="checkbox" value="yes" required aria-describedby={`${p}age-help ${p}consent_service-error`} />
+        <label for={`${p}consent-service`}>
+          {f.consentService} <a href="/privacy/">{f.consentServiceLink}</a> (version {noticeVersion}). <span class="req">{f.required}</span>
+        </label>
+      </div>
+      <p class="field__hint check__help" id={`${p}age-help`}>{f.ageHelp}</p>
+      <p class="field__error" id={`${p}consent_service-error`} data-error-for="consent_service" hidden></p>
+      <div class="check">
+        <input id={`${p}consent-marketing`} name="consent_marketing" type="checkbox" value="yes" />
+        <label for={`${p}consent-marketing`}>{f.consentMarketing}</label>
+      </div>
+    </div>
+
+    {
+      turnstileSiteKey && (
+        <>
+          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} />
+          <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+        </>
+      )
+    }
+
+    <button class="btn eform__submit" type="submit">
+      {audit ? f.submit.audit : f.submit.contact}
+      <Icon name="arrow-right" size={18} />
+    </button>
+  </form>
+
+  <aside class="notice-box" aria-labelledby={`${p}notice-title`}>
+    <h3 class="notice-box__title" id={`${p}notice-title`}>{formNotice.title}</h3>
+    <ul class="notice-box__list" role="list">
+      {formNotice.body.map((line) => <li>{line}</li>)}
+    </ul>
+    <p class="notice-box__links">
+      <a href="/privacy/">{formNotice.links.privacy}</a> (v{noticeVersion}, {noticeDate(noticeVersion)}) ·
+      <a href="/grievance/">{formNotice.links.grievance}</a>
+    </p>
+    <div class="notice-box__alt">
+      <p class="notice-box__alt-title">{f.orReach}</p>
+      <a class="btn btn--wa btn--block" href={waHref()} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" size={20} />
+        WhatsApp {contact.phoneDisplay}<span class="visually-hidden"> (opens WhatsApp)</span>
+      </a>
+      <a class="link-arrow" href={contact.mailHref}><Icon name="mail" size={16} />{contact.email}</a>
+    </div>
+  </aside>
+</div>

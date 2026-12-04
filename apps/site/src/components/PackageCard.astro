@@ -1,0 +1,138 @@
+---
+import type { PricePackage } from '@aa/core';
+import Price from './Price.astro';
+import Icon from './Icon.astro';
+import { unitLabel } from '../lib/site.ts';
+
+interface Props {
+  pkg: PricePackage;
+  compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { pkg, compact = false, headingLevel = 'h3' } = Astro.props;
+const featured = pkg.badge !== '';
+const Heading = headingLevel;
+const items = compact ? pkg.includes.slice(0, 4) : pkg.includes;
+const href = `/contact/?package=${pkg.id}#enquiry`;
+---
+
+<article class:list={['pkg', 'on-dark', { 'pkg--featured': featured }]} data-reveal>
+  <header class="pkg__head">
+    <div class="pkg__title-row">
+      <Heading class="pkg__name">{pkg.name}</Heading>
+      {pkg.badge && <span class="badge badge--amber">{pkg.badge}</span>}
+    </div>
+    <p class="pkg__tagline">{pkg.tagline}</p>
+  </header>
+  <p class="pkg__price">
+    {pkg.priceFrom && <span class="pkg__from">From </span>}
+    <Price amount={pkg.price} />
+  </p>
+  <p class="pkg__meta">{unitLabel(pkg.unit)} · {pkg.deliveryText} · {pkg.pages === '1' ? '1 page' : `${pkg.pages} pages`}</p>
+  <p class="pkg__summary">{pkg.summary}</p>
+  <ul class="ticks pkg__list" role="list">
+    {items.map((i) => <li>{i}</li>)}
+  </ul>
+  <div class="pkg__cta">
+    {
+      compact ? (
+        <a class="btn btn--ghost btn--block" href="/pricing/">
+          See details<span class="visually-hidden"> of the {pkg.name} package</span>
+        </a>
+      ) : (
+        <a class:list={['btn', 'btn--block', featured ? 'btn--amber' : 'btn--ghost']} href={href}>
+          {pkg.cta}
+          <Icon name="arrow-right" size={18} />
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .pkg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-lg);
+    background: var(--ink);
+    border: 1px solid var(--ink-3);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pkg:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-2);
+    }
+  }
+  /* Featured card: cobalt. Only near-white text on it (4.6:1 or better). */
+  .pkg--featured {
+    --text-muted: var(--on-dark);
+    --link: var(--white);
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(255 255 255 / 0.14), transparent 60%),
+      var(--cobalt);
+    border-color: var(--cobalt);
+  }
+  .pkg--featured :global(.ticks li::before) {
+    background: var(--amber);
+  }
+  .pkg__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .pkg__name {
+    font-size: var(--step-2);
+    font-weight: 760;
+  }
+  .pkg__tagline {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .pkg__price {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.8rem + 2.2vw, 3.3rem);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .pkg__from {
+    font-size: 0.45em;
+    letter-spacing: -0.01em;
+    font-weight: 650;
+  }
+  .pkg__meta {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .pkg__summary {
+    color: var(--text-muted);
+  }
+  .pkg__list {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.98rem;
+  }
+  .pkg--featured .pkg__list {
+    border-top-color: rgb(255 255 255 / 0.3);
+  }
+  .pkg__cta {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+  .pkg--featured :global(.btn--ghost) {
+    --btn-border: rgb(255 255 255 / 0.7);
+  }
+</style>

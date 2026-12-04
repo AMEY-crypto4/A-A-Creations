@@ -1,0 +1,47 @@
+---
+// A case study card (src/content/work). Only rendered when real, permitted case studies exist.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { CaseStudy } from '../lib/collections.ts';
+import { getIndustryName } from '../lib/site.ts';
+
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+const d = study.data;
+---
+
+<article class="study card card--lift" data-reveal>
+  {d.cover && <Image class="study__img" src={d.cover} alt={d.coverAlt ?? ''} widths={[400, 800]} sizes="(min-width: 1024px) 380px, 100vw" />}
+  <p class="study__industry">{getIndustryName(d.industry)}</p>
+  <h3 class="h4">
+    <a class="card-link" href={`/work/${study.id}/`}>{d.title}</a>
+  </h3>
+  <p class="muted">{d.summary}</p>
+  <span class="study__go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+</article>
+
+<style>
+  .study {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  .study__img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .study__industry {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .study__go {
+    color: var(--cobalt-deep);
+  }
+</style>

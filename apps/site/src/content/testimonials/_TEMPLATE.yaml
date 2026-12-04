@@ -1,0 +1,14 @@
+# HOW TO ADD A TESTIMONIAL (real clients only)
+# 1. Copy this file in the same folder and give it a name without a leading "_",
+#    e.g. "sharma-jewellers.yaml" (files starting with "_" are never published).
+# 2. Use the client's own words, exactly as they approved them. Do not edit their meaning.
+# 3. Keep their written consent (email or WhatsApp) with the project records. The build refuses a
+#    testimonial unless `consentOnFile: true` is set.
+# 4. Testimonials appear on the home page and the Work page as soon as one exists.
+quote: The words the client wrote, between 10 and 600 characters.
+name: Their name as they want it shown (e.g. "Priya S.")
+business: Example Jewellers
+role: Owner                     # optional
+industry: jewellers             # optional: an id from content/industries.json
+date: 2026-12-04
+consentOnFile: true

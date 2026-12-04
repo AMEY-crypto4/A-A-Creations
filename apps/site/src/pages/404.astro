@@ -1,0 +1,77 @@
+---
+// 404 page. Netlify serves it for unknown paths and for the retired internal-tool URLs (netlify.toml).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+
+const { notFound: t } = copyFor();
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/industries/', label: 'Industries' },
+  { href: '/audit/', label: 'Free website audit' },
+  { href: '/contact/', label: 'Contact' }
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} path="/404/" noindex>
+  <section class="page-hero nf">
+    <div class="container nf__inner">
+      <p class="nf__code mono" aria-hidden="true">404</p>
+      <h1 class="h1">{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <ul class="nf__links" role="list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.label}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf__inner {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 760px;
+  }
+  .nf__code {
+    font-size: 0.9rem;
+    color: var(--slate);
+    letter-spacing: 0.2em;
+  }
+  .nf__links {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  @media (min-width: 560px) {
+    .nf__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .nf__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nf__links a:hover {
+    border-color: var(--ink);
+  }
+</style>

@@ -1,0 +1,235 @@
+---
+// One insight article. Article + BreadcrumbList JSON-LD, reading time and related posts.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { getInsights, relatedInsights, readingMinutes, formatDate, isoDate, tagHref, tagLabel } from '../../lib/collections.ts';
+import type { Insight } from '../../lib/collections.ts';
+import { abs, business, getIndustryName, industryHref } from '../../lib/site.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getInsights();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Insight;
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const all = await getInsights();
+const related = relatedInsights(post, all);
+const minutes = readingMinutes(post.body);
+const path = `/insights/${post.id}/`;
+const authorIsBrand = d.author === business.brand.name;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: (d.updatedAt ?? d.publishedAt).toISOString(),
+  author: authorIsBrand ? { '@id': abs('/#organization') } : { '@type': 'Person', name: d.author },
+  publisher: { '@id': abs('/#organization') },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
+  image: abs('/og-image.png'),
+  inLanguage: 'en-IN',
+  keywords: d.tags.map(tagLabel).join(', '),
+  wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+  timeRequired: `PT${minutes}M`
+};
+---
+
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogType="article"
+  article={{ publishedTime: d.publishedAt, modifiedTime: d.updatedAt, tags: d.tags.map(tagLabel) }}
+  crumbs={[
+    { name: 'Insights', path: '/insights/' },
+    { name: d.title, path }
+  ]}
+  jsonLd={[articleLd]}
+>
+  <article class="post" aria-labelledby="post-title">
+    <header class="page-hero post__hero">
+      <div class="container">
+      <div class="post__head">
+        <p class="post__crumbs small eyebrow">
+          <a href="/insights/">Insights</a>
+        </p>
+        <h1 class="h1" id="post-title">{d.title}</h1>
+        <p class="lead">{d.description}</p>
+        <p class="post__meta mono">
+          <span>By {d.author}</span>
+          <span>
+            Published <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt)}</time>
+          </span>
+          {
+            d.updatedAt && (
+              <span>
+                Updated <time datetime={isoDate(d.updatedAt)}>{formatDate(d.updatedAt)}</time>
+              </span>
+            )
+          }
+          <span>{minutes} min read</span>
+        </p>
+      </div>
+      </div>
+    </header>
+
+    <div class="container post__body">
+      <div class="prose post__content">
+        <Content />
+      </div>
+      <aside class="post__aside" aria-label="About this article">
+        <p class="post__aside-title">Topics</p>
+        <ul class="post__tags" role="list">
+          {
+            d.tags.map((t) => (
+              <li>
+                <a href={tagHref(t)}>{tagLabel(t)}</a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          d.industry && (
+            <p>
+              <a class="link-arrow" href={industryHref(d.industry)}>
+                Websites for {getIndustryName(d.industry).toLowerCase()}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </p>
+          )
+        }
+        <div class="post__cta">
+          <p>Want a second opinion on your own website?</p>
+          <a class="btn btn--block" href="/audit/">Free website audit</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section section--alt" aria-labelledby="related-title">
+        <div class="container">
+          <h2 class="h2" id="related-title">
+            Related articles
+          </h2>
+          <div class="grid grid--3 related">
+            {related.map((p) => (
+              <InsightCard post={p} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<style>
+  .post__head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 880px;
+  }
+  .post__crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  .post__body {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: clamp(36px, 6vw, 72px) var(--section);
+  }
+  @media (min-width: 1024px) {
+    .post__body {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: var(--space-8);
+    }
+    .post__aside {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      align-self: start;
+    }
+  }
+  .post__content {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+  .post__content :global(h2) {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .post__content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .post__content :global(a) {
+    color: var(--link);
+  }
+  .post__aside {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .post__aside-title {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .post__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .post__tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .post__tags a:hover {
+    border-color: var(--ink);
+  }
+  .post__cta {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .related {
+    margin-top: var(--space-6);
+  }
+</style>

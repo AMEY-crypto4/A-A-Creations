@@ -1,0 +1,138 @@
+---
+// One case study (src/content/work). No pages are generated until a real, permitted case study exists.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { getCaseStudies } from '../../lib/collections.ts';
+import type { CaseStudy } from '../../lib/collections.ts';
+import { abs, getIndustryName, industryHref } from '../../lib/site.ts';
+
+export const getStaticPaths = (async () => {
+  const studies = await getCaseStudies();
+  return studies.map((study) => ({ params: { id: study.id }, props: { study } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+const d = study.data;
+const { Content } = await render(study);
+const path = `/work/${study.id}/`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  url: abs(path),
+  datePublished: d.publishedAt.toISOString(),
+  creator: { '@id': abs('/#organization') },
+  about: d.client
+};
+---
+
+<Base
+  title={d.title}
+  description={d.summary}
+  path={path}
+  crumbs={[
+    { name: 'Work', path: '/work/' },
+    { name: d.client, path }
+  ]}
+  jsonLd={[ld]}
+>
+  <article aria-labelledby="study-title">
+    <header class="page-hero">
+      <div class="container study-head">
+        <p class="eyebrow">Case study · {getIndustryName(d.industry)}</p>
+        <h1 class="h1" id="study-title">{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        {
+          d.url && (
+            <p>
+              <a class="link-arrow" href={d.url} rel="noopener">
+                Visit the live site <Icon name="arrow-up-right" size={16} />
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="container study-body">
+      {d.cover && <Image class="study-cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1200]} sizes="(min-width: 1200px) 1100px, 100vw" />}
+      <dl class="facts study-facts">
+        <div>
+          <dt>Client</dt>
+          <dd>{d.client}</dd>
+        </div>
+        <div>
+          <dt>The problem</dt>
+          <dd>{d.problem}</dd>
+        </div>
+        <div>
+          <dt>What we built</dt>
+          <dd>
+            <ul class="ticks">{d.built.map((b) => <li>{b}</li>)}</ul>
+          </dd>
+        </div>
+        {
+          d.results.length > 0 && (
+            <div>
+              <dt>Measured results</dt>
+              <dd>
+                <ul class="results" role="list">
+                  {d.results.map((r) => (
+                    <li>
+                      <strong>{r.value}</strong> {r.label}
+                      <span class="small muted"> ({r.measuredHow})</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <div class="prose">
+        <Content />
+      </div>
+      <p>
+        <a class="link-arrow" href={industryHref(d.industry)}>
+          More about websites for {getIndustryName(d.industry).toLowerCase()} <Icon name="arrow-right" size={16} />
+        </a>
+      </p>
+    </div>
+  </article>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .study-head {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .study-head > *,
+  .study-body > * {
+    max-width: 900px;
+  }
+  .study-body {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: clamp(36px, 6vw, 72px) var(--section);
+  }
+  .study-cover {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  .results {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>

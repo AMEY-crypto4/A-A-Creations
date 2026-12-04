@@ -1,0 +1,181 @@
+---
+// Layout for Terms, Privacy Notice, Cookie Policy and Grievance Redressal: version, contents, sections.
+import Base from './Base.astro';
+import type { LegalSection } from '../copy/en/index.ts';
+import { noticeDate, legalIdentity } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description: string;
+  path: string;
+  version: string;
+  intro: string;
+  disclaimer: string;
+  sections: LegalSection[];
+}
+const { title, metaTitle, description, path, version, intro, disclaimer, sections } = Astro.props;
+const identity = legalIdentity();
+---
+
+<Base title={metaTitle} description={description} path={path} crumbs={[{ name: title, path }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">Legal</p>
+        <h1 class="h1">{title}</h1>
+        <p class="legal-version mono">Version {version} · Effective {noticeDate(version)}</p>
+        <p class="lead" set:html={intro} />
+      </div>
+    </div>
+  </section>
+
+  <div class="container legal">
+    <nav class="legal__toc" aria-labelledby="toc-title">
+      <p class="legal__toc-title" id="toc-title">On this page</p>
+      <ol>
+        <slot name="toc-before" />
+        {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+      </ol>
+    </nav>
+
+    <div class="legal__body">
+      <slot name="before" />
+      {
+        sections.map((s, i) => (
+          <section class="legal__section prose" id={s.id} aria-labelledby={`${s.id}-title`}>
+            <h2 id={`${s.id}-title`}>
+              <span class="legal__num mono">{String(i + 1).padStart(2, '0')}</span>
+              {s.title}
+            </h2>
+            <Fragment set:html={s.html} />
+          </section>
+        ))
+      }
+      <slot />
+      <section class="legal__section" aria-labelledby="identity-title">
+        <h2 id="identity-title" class="h4">Who runs this website</h2>
+        <!-- TODO(real-content): registered name and Udyam number appear here once business.legal is filled in (Studio > Business profile). -->
+        <dl class="facts">
+          {
+            identity.map((r) => (
+              <div>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+      <p class="note note--amber legal__disclaimer">{disclaimer}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal-version {
+    font-size: var(--step--1);
+    color: var(--slate);
+  }
+  .legal {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: clamp(40px, 7vw, 88px) var(--section);
+  }
+  @media (min-width: 1024px) {
+    .legal {
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .legal__toc {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      align-self: start;
+      max-height: calc(100vh - var(--header-h) - 48px);
+      overflow-y: auto;
+    }
+  }
+  .legal__toc {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .legal__toc-title {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: var(--space-2);
+  }
+  .legal__toc ol {
+    list-style: none;
+    display: grid;
+  }
+  .legal__toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal__toc a:hover {
+    color: var(--cobalt-deep);
+  }
+  .legal__body {
+    display: grid;
+    gap: var(--space-7);
+    min-width: 0;
+  }
+  .legal__section {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .legal__section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 0;
+    font-size: var(--step-2);
+  }
+  .legal__num {
+    font-size: 0.8rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .legal__section :global(h3) {
+    font-size: var(--step-1);
+  }
+  .legal__section :global(.legal-table) {
+    width: 100%;
+    font-size: 0.95rem;
+    border: 1px solid var(--line);
+  }
+  .legal__section :global(.legal-table th),
+  .legal__section :global(.legal-table td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .legal__section :global(.legal-table thead th) {
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .legal__section :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--paper-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .legal__disclaimer {
+    max-width: var(--measure);
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { copyFor } from '../copy/index.ts';
+import { business } from '../lib/site.ts';
+
+const { terms: t } = copyFor();
+---
+
+<Legal
+  title={t.title}
+  metaTitle={t.meta.title}
+  description={t.meta.description}
+  path="/terms/"
+  version={business.notices.termsVersion}
+  intro={t.intro}
+  disclaimer={t.disclaimer}
+  sections={t.sections}
+/>

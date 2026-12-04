@@ -1,0 +1,154 @@
+---
+// Add-ons grouped website / onboarding / growth / monthly, straight from pricing.json.
+import { pricing } from '@aa/core';
+import type { AddonGroup } from '@aa/core';
+import Price from './Price.astro';
+import { addonGroups, availabilityText, includedIn, unitLabel } from '../lib/site.ts';
+import { copyFor } from '../copy/index.ts';
+
+interface Props {
+  groups?: AddonGroup[];
+  headingLevel?: 'h2' | 'h3';
+}
+const { groups = ['website', 'onboarding', 'growth', 'monthly'], headingLevel = 'h3' } = Astro.props;
+const { pricingCopy } = copyFor();
+const Heading = headingLevel;
+const shown = addonGroups.filter((g) => groups.includes(g.id));
+---
+
+<div class="addon-groups">
+  {
+    shown.map((g) => (
+      <section class="addon-group" aria-labelledby={`addons-${g.id}`} data-reveal>
+        <div class="addon-group__head">
+          <Heading class="h3" id={`addons-${g.id}`}>
+            {g.title}
+          </Heading>
+          <p class="muted">{g.lead}</p>
+        </div>
+        <ul class="addon-list" role="list">
+          {pricing.addons
+            .filter((a) => a.group === g.id)
+            .map((a) => {
+              const incl = includedIn(a.id);
+              return (
+                <li class="addon">
+                  <div class="addon__main">
+                    <p class="addon__name">{a.name}</p>
+                    <p class="addon__desc">{a.description}</p>
+                    <p class="addon__meta">
+                      {availabilityText(a)}
+                      {incl.length > 0 && (
+                        <span class="addon__incl">
+                          {' · '}
+                          {pricingCopy.addons.included} {incl.join(' and ')}
+                        </span>
+                      )}
+                    </p>
+                    {a.id === 'food-platforms' && pricingCopy.addons.foodNote && <p class="addon__note">{pricingCopy.addons.foodNote}</p>}
+                  </div>
+                  <p class="addon__price">
+                    {a.priceFrom && <span class="addon__from">From </span>}
+                    <Price amount={a.price} />
+                    <span class="addon__unit">{unitLabel(a.unit)}</span>
+                  </p>
+                </li>
+              );
+            })}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .addon-groups {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 1024px) {
+    .addon-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+  .addon-group {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .addon-group__head {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--ink);
+  }
+  .addon-list {
+    list-style: none;
+  }
+  .addon {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .addon:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .addon__name {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .addon__desc {
+    margin-top: 2px;
+    color: var(--slate);
+    font-size: 0.95rem;
+  }
+  .addon__meta {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .addon__incl {
+    color: var(--cobalt-deep);
+  }
+  .addon__note {
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--amber);
+    background: var(--amber-tint);
+    font-size: 0.9rem;
+  }
+  .addon__price {
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    text-align: right;
+    font-family: var(--font-display);
+    font-weight: 760;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .addon__from {
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .addon__unit {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+  }
+</style>

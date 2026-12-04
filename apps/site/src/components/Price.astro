@@ -1,0 +1,11 @@
+---
+// A rupee amount that the INR/USD toggle can convert (data-inr). Renders INR in the HTML.
+import { formatINR } from '@aa/core';
+interface Props {
+  amount: number;
+  class?: string;
+}
+const { amount, class: className } = Astro.props;
+---
+
+<span class:list={['price-num', className]} data-inr={amount}>{formatINR(amount)}</span>

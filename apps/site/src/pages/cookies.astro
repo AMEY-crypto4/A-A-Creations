@@ -1,0 +1,85 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { copyFor } from '../copy/index.ts';
+import { business } from '../lib/site.ts';
+
+const { cookies: t } = copyFor();
+const table = t.storageTable;
+---
+
+<Legal
+  title={t.title}
+  metaTitle={t.meta.title}
+  description={t.meta.description}
+  path="/cookies/"
+  version={business.notices.cookiePolicyVersion}
+  intro={t.intro}
+  disclaimer={t.disclaimer}
+  sections={t.sections}
+>
+  <li slot="toc-before"><a href="#storage">{table.caption}</a></li>
+  <section slot="before" class="storage" id="storage" aria-labelledby="storage-title">
+    <h2 class="h3" id="storage-title">{table.caption}</h2>
+    <div class="table-scroll" role="region" aria-labelledby="storage-title" tabindex="0">
+      <table class="storage-table">
+        <caption class="visually-hidden">{table.caption}</caption>
+        <thead>
+          <tr>{table.headers.map((h) => <th scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            table.rows.map((row) => (
+              <tr>
+                {row.map((cell, i) => (i === 0 ? <th scope="row"><code>{cell}</code></th> : <td>{cell}</td>))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Cookies set: none. Analytics: none. Third-party scripts: none.</p>
+  </section>
+</Legal>
+
+<style>
+  .storage {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .table-scroll {
+    /* Containing block for visually-hidden text in cells, so it is clipped with the table. */
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .storage-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .storage-table th,
+  .storage-table td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .storage-table thead th {
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .storage-table code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+</style>

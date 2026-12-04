@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PackageCard from '../components/PackageCard.astro';
+import AddonGroups from '../components/AddonGroups.astro';
+import DemoCards from '../components/DemoCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { pricing } from '../lib/site.ts';
+
+const { services: s } = copyFor();
+---
+
+<Base title={s.meta.title} description={s.meta.description} crumbs={[{ name: 'Services', path: '/services/' }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{s.hero.eyebrow}</p>
+        <h1 class="h1">{s.hero.title}</h1>
+        <p class="lead">{s.hero.lead}</p>
+        <div class="btn-row">
+          <a class="btn" href="/pricing/">See pricing <Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--ghost" href="/audit/">Free website audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="std-title">
+    <div class="container">
+      <SectionHead eyebrow={s.standard.eyebrow} title={s.standard.title} id="std-title" />
+      <div class="feature-groups">
+        {
+          s.standard.groups.map((g, gi) => (
+            <section class="fgroup" aria-labelledby={`fg-${gi}`} data-reveal>
+              <h3 class="fgroup__title" id={`fg-${gi}`}>
+                <span class="mono fgroup__num">{String(gi + 1).padStart(2, '0')}</span>
+                {g.title}
+              </h3>
+              <ul class="fgroup__list" role="list">
+                {g.items.map((item) => (
+                  <li>
+                    <p class="fgroup__item-title">{item.title}</p>
+                    <p class="muted">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark on-dark--glow" id="catalogue" aria-labelledby="cat-title">
+    <div class="container">
+      <SectionHead eyebrow={s.catalogue.eyebrow} title={s.catalogue.title} lead={s.catalogue.lead} id="cat-title" />
+      <ol class="cat-steps" role="list">
+        {
+          s.catalogue.steps.map((step, i) => (
+            <li class="cat-step" data-reveal>
+              <span class="cat-step__num">{i + 1}</span>
+              <h3 class="h4">{step.title}</h3>
+              <p class="muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="cat-demo">
+        <p>{s.catalogue.demoLead}</p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href="/demos/jeweller/">Jeweller demo <Icon name="arrow-up-right" size={16} /></a>
+          <a class="btn btn--ghost" href="/demos/shop/">Shop demo <Icon name="arrow-up-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pk-title">
+    <div class="container">
+      <SectionHead eyebrow={s.packages.eyebrow} title={s.packages.title} lead={s.packages.lead} id="pk-title" />
+      <div class="grid grid--3">
+        {pricing.packages.map((p) => <PackageCard pkg={p} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="beyond-title">
+    <div class="container">
+      <SectionHead eyebrow={s.beyond.eyebrow} title={s.beyond.title} lead={s.beyond.lead} id="beyond-title" />
+      <AddonGroups groups={['onboarding']} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="growth-title">
+    <div class="container">
+      <SectionHead eyebrow={s.growth.eyebrow} title={s.growth.title} lead={s.growth.lead} id="growth-title" />
+      <AddonGroups groups={['growth', 'monthly']} />
+      <p class="services-more">
+        <a class="link-arrow" href="/pricing/#addons">Every add-on and its price <Icon name="arrow-right" size={16} /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="demo-title">
+    <div class="container">
+      <SectionHead eyebrow="Live demos" title="See the toolkit on three fictional businesses" id="demo-title" />
+      <DemoCards />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .feature-groups {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 1024px) {
+    .feature-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .fgroup {
+    padding-top: var(--space-5);
+    border-top: 3px solid var(--ink);
+  }
+  .fgroup:nth-child(2) {
+    border-top-color: var(--cobalt);
+  }
+  .fgroup:nth-child(3) {
+    border-top-color: var(--amber);
+  }
+  .fgroup__title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: var(--step-2);
+    margin-bottom: var(--space-4);
+  }
+  .fgroup__num {
+    font-size: 0.8rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .fgroup__list {
+    list-style: none;
+    display: grid;
+  }
+  .fgroup__list li {
+    display: grid;
+    gap: 4px;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fgroup__item-title {
+    font-weight: 700;
+  }
+  .cat-steps {
+    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 720px) {
+    .cat-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .cat-steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .cat-step {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--ink-2);
+    border: 1px solid var(--line-dark);
+  }
+  .cat-step__num {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+  .services-more {
+    margin-top: var(--space-5);
+  }
+  .cat-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-dark);
+  }
+</style>

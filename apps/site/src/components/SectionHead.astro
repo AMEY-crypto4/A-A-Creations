@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  center?: boolean;
+  level?: 'h1' | 'h2';
+  id?: string;
+}
+const { eyebrow, title, lead, center = false, level = 'h2', id } = Astro.props;
+const Heading = level;
+---
+
+<div class:list={['section-head', { 'section-head--center': center }]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Heading class="h2" id={id}>{title}</Heading>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>

@@ -1,0 +1,369 @@
+---
+// "Build your quote" estimator. Runs estimate() from @aa/core in the browser (scripts/estimator.ts)
+// and produces a non-binding request: it pre-fills the enquiry form or opens WhatsApp.
+// Needs JavaScript; noscript.css hides it and shows a message instead.
+import { pricing, business, formatINR } from '@aa/core';
+import { addonGroups, unitLabel, waHref } from '../lib/site.ts';
+import { copyFor } from '../copy/index.ts';
+import Icon from './Icon.astro';
+
+const { pricingCopy } = copyFor();
+const t = pricingCopy.estimator;
+const QTY_UNITS = new Set(['per page', 'per round', 'per language']);
+const labels = {
+  oneTime: t.oneTime,
+  monthly: t.monthly,
+  included: t.included,
+  unavailable: t.unavailable,
+  empty: t.empty,
+  messageHead: t.messageHead,
+  messageTotal: t.messageTotal,
+  messageMonthly: t.messageMonthly,
+  messageFrom: t.messageFrom,
+  messageGst: t.messageGst,
+  website: 'website'
+};
+---
+
+<div class="est" data-estimator data-wa={business.contact.whatsapp} data-labels={JSON.stringify(labels)}>
+  <noscript><p class="note">{t.noscript}</p></noscript>
+  <form class="est__ui" data-est-form aria-label="Quote builder">
+    <fieldset class="est__step">
+      <legend class="est__legend"><span class="est__num">1</span>{t.step1}</legend>
+      <div class="est__pkgs">
+        {
+          pricing.packages.map((p) => (
+            <label class="opt">
+              <input type="radio" name="est-package" value={p.id} checked={p.id === 'growth'} />
+              <span class="opt__body">
+                <span class="opt__name">{p.name}</span>
+                <span class="opt__price">
+                  {p.priceFrom ? 'From ' : ''}
+                  {formatINR(p.price)}
+                </span>
+              </span>
+            </label>
+          ))
+        }
+        <label class="opt">
+          <input type="radio" name="est-package" value="" />
+          <span class="opt__body">
+            <span class="opt__name">{t.none}</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="est__step">
+      <legend class="est__legend"><span class="est__num">2</span>{t.step2}</legend>
+      {
+        addonGroups.map((g) => (
+          <div class="est__group">
+            <p class="est__group-title">{g.title}</p>
+            <ul class="est__addons" role="list">
+              {pricing.addons
+                .filter((a) => a.group === g.id)
+                .map((a) => (
+                  <li class="addon-opt" data-addon-row={a.id}>
+                    <input type="checkbox" id={`est-addon-${a.id}`} value={a.id} data-addon />
+                    <label for={`est-addon-${a.id}`} class="addon-opt__label">
+                      <span class="addon-opt__name">{a.name}</span>
+                      <span class="addon-opt__price">
+                        {a.priceFrom ? 'From ' : ''}
+                        {formatINR(a.price)} <span class="addon-opt__unit">{unitLabel(a.unit)}</span>
+                      </span>
+                    </label>
+                    {QTY_UNITS.has(a.unit) && (
+                      <span class="addon-opt__qty">
+                        <label for={`est-qty-${a.id}`} class="visually-hidden">
+                          {t.qty} ({a.name})
+                        </label>
+                        <input type="number" id={`est-qty-${a.id}`} min="1" max="20" value="1" inputmode="numeric" data-qty-for={a.id} />
+                      </span>
+                    )}
+                    <span class="addon-opt__state" data-state-for={a.id} />
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))
+      }
+    </fieldset>
+  </form>
+
+  <aside class="est__summary on-dark" aria-labelledby="est-summary-title">
+    <h3 class="est__summary-title" id="est-summary-title">{t.summary}</h3>
+    <ul class="est__lines" role="list" data-est-lines></ul>
+    <div class="est__totals">
+      <p class="est__total-row">
+        <span>{t.total}</span>
+        <strong class="est__total" data-est-total>{formatINR(pricing.packages.find((p) => p.id === 'growth')?.price ?? 0)}</strong>
+      </p>
+      <p class="est__total-row est__total-row--monthly" data-est-monthly-row hidden>
+        <span>{t.monthlyTotal}</span>
+        <strong data-est-monthly></strong>
+      </p>
+    </div>
+    <p class="est__from small" data-est-from hidden>{t.from}</p>
+    <p class="visually-hidden" aria-live="polite" data-est-live></p>
+    <p class="est__disclaimer small">{t.disclaimer}</p>
+    <div class="est__actions">
+      <a class="btn btn--amber btn--block" href="/contact/?from=quote#enquiry" data-est-send>
+        {t.send}
+        <Icon name="arrow-right" size={18} />
+      </a>
+      <a class="btn btn--wa btn--block" href={waHref()} target="_blank" rel="noopener noreferrer" data-est-wa>
+        <Icon name="whatsapp" size={20} />
+        {t.whatsapp}<span class="visually-hidden"> (opens WhatsApp)</span>
+      </a>
+      <button type="button" class="btn btn--ghost btn--block" data-est-reset>{t.reset}</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+  import '../scripts/estimator.ts';
+</script>
+
+<style>
+  .est {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 1024px) {
+    .est {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .est > noscript {
+    grid-column: 1 / -1;
+  }
+  .est__ui {
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(18px, 3vw, 32px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .est__step {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .est__legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 720;
+  }
+  .est__num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .est__pkgs {
+    display: grid;
+    gap: var(--space-2);
+  }
+  @media (min-width: 560px) {
+    .est__pkgs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color var(--dur-1) ease, background-color var(--dur-1) ease;
+  }
+  .opt:hover {
+    border-color: var(--ink);
+  }
+  .opt:has(input:checked) {
+    border-color: var(--cobalt);
+    background: var(--cobalt-tint);
+    box-shadow: inset 0 0 0 1px var(--cobalt);
+  }
+  .opt input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--cobalt);
+    flex: none;
+  }
+  .opt__body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 10px;
+    width: 100%;
+  }
+  .opt__name {
+    font-weight: 650;
+  }
+  .opt__price {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--slate);
+  }
+  .est__group + .est__group {
+    margin-top: var(--space-5);
+  }
+  .est__group-title {
+    margin-bottom: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .est__addons {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+  .addon-opt {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .addon-opt input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--cobalt);
+  }
+  .addon-opt__label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 10px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .addon-opt__name {
+    font-weight: 600;
+  }
+  .addon-opt__price {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .addon-opt__unit {
+    font-size: 0.75rem;
+  }
+  .addon-opt__qty input {
+    width: 72px;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1.5px solid #8a8f9b;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    text-align: center;
+  }
+  .addon-opt__state {
+    grid-column: 2 / -1;
+    font-size: 0.82rem;
+    color: var(--cobalt-deep);
+    font-weight: 600;
+  }
+  .addon-opt__state:empty {
+    display: none;
+  }
+  .addon-opt.is-off .addon-opt__label {
+    color: var(--slate);
+    cursor: not-allowed;
+  }
+  .addon-opt.is-off .addon-opt__state {
+    color: var(--slate);
+  }
+
+  .est__summary {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+  }
+  @media (min-width: 1024px) {
+    .est__summary {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+  }
+  .est__summary-title {
+    font-size: var(--step-1);
+  }
+  .est__lines {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    font-size: 0.95rem;
+  }
+  .est__lines :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line-dark);
+  }
+  .est__lines :global(.est__line-price) {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .est__lines :global(.est__empty) {
+    color: var(--on-dark-muted);
+    border: 0;
+  }
+  .est__totals {
+    display: grid;
+    gap: 6px;
+  }
+  .est__total-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .est__total {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    color: var(--amber);
+  }
+  .est__total-row--monthly strong {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+  .est__from,
+  .est__disclaimer {
+    color: var(--on-dark-muted);
+  }
+  .est__actions {
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+// Static, hidden form definition so Netlify Forms detects the "enquiry" form at deploy time.
+// Visitors never submit it: the real forms post to /api/enquiry, and the function forwards these
+// exact field names. Studio imports the Netlify CSV export using the same columns (docs/COMPLIANCE.md).
+// Fallback (if function-to-Forms forwarding fails on the Deploy Preview): point the visible forms'
+// action at "/thanks/" with data-netlify="true" and name="enquiry"; the field names already match.
+import { ENQUIRY_FIELDS, NETLIFY_FORM_NAME, HONEYPOT_FIELD } from '../lib/enquiry-fields.ts';
+---
+
+<form name={NETLIFY_FORM_NAME} method="post" data-netlify="true" netlify-honeypot={HONEYPOT_FIELD} hidden aria-hidden="true">
+  <input type="hidden" name="form-name" value={NETLIFY_FORM_NAME} />
+  {ENQUIRY_FIELDS.map((name) => (name === 'message' ? <textarea name={name} tabindex="-1" /> : <input type="text" name={name} tabindex="-1" />))}
+  <input type="text" name={HONEYPOT_FIELD} tabindex="-1" />
+</form>

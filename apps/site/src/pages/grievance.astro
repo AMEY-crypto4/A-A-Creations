@@ -1,0 +1,95 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { copyFor } from '../copy/index.ts';
+import { business } from '../lib/site.ts';
+
+const { grievance: t } = copyFor();
+// The grievance process is part of the Privacy Notice, so it carries the same version.
+---
+
+<Legal
+  title={t.title}
+  metaTitle={t.meta.title}
+  description={t.meta.description}
+  path="/grievance/"
+  version={business.notices.privacyNoticeVersion}
+  intro={t.intro}
+  disclaimer={t.disclaimer}
+  sections={t.sections}
+>
+  <li slot="toc-before"><a href="#officer">{t.officer.title}</a></li>
+  <section slot="before" class="officer" id="officer" aria-labelledby="officer-title">
+    <div class="officer__card">
+      <h2 class="h3" id="officer-title">{t.officer.title}</h2>
+      <dl class="facts">
+        {
+          t.officer.rows.map((r) => (
+            <div>
+              <dt>{r.label}</dt>
+              <dd>{'href' in r && r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <ol class="timeline" role="list">
+      {
+        t.timeline.map((s) => (
+          <li>
+            <span class="timeline__value">{s.value}</span>
+            <span class="timeline__label">{s.label}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Legal>
+
+<style>
+  .officer {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  @media (min-width: 900px) {
+    .officer {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .officer__card {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--cobalt);
+  }
+  .officer__card a {
+    overflow-wrap: anywhere;
+  }
+  .timeline {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .timeline li {
+    display: grid;
+    gap: 2px;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+  .timeline__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--amber);
+    line-height: 1.1;
+  }
+  .timeline__label {
+    color: var(--on-dark);
+  }
+</style>

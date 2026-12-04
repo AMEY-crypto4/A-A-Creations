@@ -1,0 +1,62 @@
+---
+// Responsible disclosure policy. Linked from /.well-known/security.txt (Policy:).
+import Base from '../layouts/Base.astro';
+import { copyFor } from '../copy/index.ts';
+import { contact } from '../lib/site.ts';
+
+const { security: t } = copyFor();
+---
+
+<Base title={t.meta.title} description={t.meta.description} crumbs={[{ name: 'Security', path: '/security/' }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="btn-row">
+          <a class="btn" href={`${contact.mailHref}?subject=Security%20report`}>Email a security report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container sec">
+    {
+      t.sections.map((s) => (
+        <section class="sec__section prose" id={s.id} aria-labelledby={`${s.id}-title`}>
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+      ))
+    }
+    <p class="small muted">
+      A machine-readable version of this contact is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .sec {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: clamp(40px, 7vw, 88px) var(--section);
+  }
+  .sec > * {
+    max-width: 860px;
+  }
+  .sec__section h2 {
+    margin-top: 0;
+    font-size: var(--step-2);
+  }
+  .sec__section :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--paper-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .sec :global(a) {
+    overflow-wrap: anywhere;
+  }
+</style>

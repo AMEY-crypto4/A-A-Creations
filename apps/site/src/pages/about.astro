@@ -1,0 +1,181 @@
+---
+// About: the honest solo-founder story. No invented clients, numbers or awards.
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Logo from '../components/Logo.astro';
+import { copyFor } from '../copy/index.ts';
+import { business, contact, legalIdentity } from '../lib/site.ts';
+
+const { about: t } = copyFor();
+const identity = legalIdentity();
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `About ${business.brand.name}`,
+  about: { '@id': new URL('/#organization', business.site.url).toString() }
+};
+---
+
+<Base title={t.meta.title} description={t.meta.description} crumbs={[{ name: 'About', path: '/about/' }]} jsonLd={[personLd]}>
+  <section class="page-hero">
+    <div class="container about-hero">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+      </div>
+      <div class="about-mark on-dark" aria-hidden="true">
+        <Logo variant="dark" size={56} href={null} />
+        <p class="about-mark__line mono">{business.brand.tagline}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <h2 class="h2" id="story-title">{t.story.title}</h2>
+      <div class="prose story__body">
+        {t.story.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="principles-title">
+    <div class="container">
+      <SectionHead eyebrow={t.principles.eyebrow} title={t.principles.title} id="principles-title" />
+      <ol class="principles" role="list">
+        {
+          t.principles.items.map((p, i) => (
+            <li class="principle" data-reveal>
+              <span class="principle__num mono">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h4">{p.title}</h3>
+              <p class="muted">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="toolkit-title">
+    <div class="container two">
+      <div>
+        <h2 class="h3" id="toolkit-title">{t.toolkit.title}</h2>
+        <p class="lead toolkit__body">{t.toolkit.body}</p>
+        <p><a class="link-arrow" href="/work/">See the three demo sites</a></p>
+      </div>
+      <div>
+        <h2 class="h3" id="details-title">{t.details.title}</h2>
+        <!-- TODO(real-content): registered name and Udyam number appear here once business.legal is filled in. Owner full name to be confirmed before launch. -->
+        <dl class="facts details">
+          <div>
+            <dt>Founder</dt>
+            <dd>{business.owner.fullName}, {business.owner.role.toLowerCase()}</dd>
+          </div>
+          {
+            identity.map((r) => (
+              <div>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            ))
+          }
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              <a href={contact.mailHref}>{contact.email}</a> · <a href={contact.telHref}>{contact.phoneDisplay}</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .about-hero {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .about-hero {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+  .about-mark {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: var(--radius-lg);
+    background-image:
+      linear-gradient(var(--line-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .about-mark__line {
+    font-size: 0.85rem;
+    color: var(--on-dark-muted);
+  }
+  .story {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: var(--space-8);
+    }
+  }
+  .story__body {
+    font-size: 1.08rem;
+  }
+  .principles {
+    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 720px) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .principles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .principle {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--ink);
+  }
+  .principle__num {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  .two {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .toolkit__body {
+    margin-block: var(--space-4);
+  }
+  .details {
+    margin-top: var(--space-4);
+  }
+  .details a {
+    overflow-wrap: anywhere;
+  }
+</style>

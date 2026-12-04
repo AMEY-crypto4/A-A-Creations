@@ -1,0 +1,127 @@
+---
+// Work: no invented clients. Real case studies come from src/content/work/ (permission: true is
+// required by the schema); until one exists the page is an honest "be our first case study" page.
+// TODO(real-content): add real case studies only with the client's written permission (docs/DECISIONS.md).
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import DemoCards from '../../components/DemoCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import { copyFor } from '../../copy/index.ts';
+import { getCaseStudies } from '../../lib/collections.ts';
+
+const { work: t } = copyFor();
+const studies = await getCaseStudies();
+const has = studies.length > 0;
+const meta = has ? t.withStudies.meta : t.meta;
+const hero = has ? t.withStudies.hero : t.hero;
+---
+
+<Base title={meta.title} description={meta.description} crumbs={[{ name: 'Work', path: '/work/' }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{hero.eyebrow}</p>
+        <h1 class="h1">{hero.title}</h1>
+        <p class="lead">{hero.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    studies.length > 0 && (
+      <section class="section" aria-labelledby="studies-title">
+        <div class="container">
+          <h2 class="h2" id="studies-title">Case studies</h2>
+          <div class="grid grid--3 studies">
+            {studies.map((s) => (
+              <CaseStudyCard study={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Testimonials />
+
+  <section class:list={['section', { 'section--alt': studies.length > 0 }]} aria-labelledby="empty-title">
+    <div class="container slots-wrap">
+      <div>
+        <h2 class="h2" id="empty-title">{has ? t.withStudies.nextTitle : t.empty.title}</h2>
+        <ul class="ticks slots-list" role="list">
+          {t.empty.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <ul class="slots" role="list">
+        {
+          [1, 2, 3].map((n) => (
+            <li class="slot">
+              <span class="slot__num mono">{String(n).padStart(2, '0')}</span>
+              <span class="slot__label">{t.empty.slots}</span>
+              <a class="link-arrow" href="/audit/">
+                Claim it
+                <span class="visually-hidden"> (request a free audit)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="demos-title">
+    <div class="container">
+      <SectionHead eyebrow={t.demos.eyebrow} title={t.demos.title} lead={t.demos.lead} id="demos-title" />
+      <DemoCards />
+    </div>
+  </section>
+
+  <CtaBand eyebrow={has ? t.withStudies.ctaEyebrow : t.cta.eyebrow} title={t.cta.title} body={t.cta.body} />
+</Base>
+
+<style>
+  .studies {
+    margin-top: var(--space-6);
+  }
+  .slots-wrap {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .slots-wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .slots-list {
+    margin-top: var(--space-5);
+  }
+  .slots {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .slot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    min-height: 96px;
+    padding: var(--space-4) var(--space-5);
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(20, 22, 31, 0.025) 12px 24px);
+  }
+  .slot__num {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  .slot__label {
+    flex: 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+</style>

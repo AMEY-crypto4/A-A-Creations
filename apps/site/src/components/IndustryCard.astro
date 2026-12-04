@@ -1,0 +1,84 @@
+---
+import type { Industry } from '@aa/core';
+import Icon from './Icon.astro';
+import { industryHref, demoFor } from '../lib/site.ts';
+interface Props {
+  industry: Industry;
+  headingLevel?: 'h2' | 'h3';
+  large?: boolean;
+}
+const { industry, headingLevel = 'h3', large = false } = Astro.props;
+const Heading = headingLevel;
+const demo = demoFor(industry.id);
+---
+
+<article class:list={['ind card card--lift', { 'ind--large': large }]} data-reveal>
+  <div class="ind__top">
+    <p class="ind__label">{industry.name}</p>
+    {demo && <span class="badge">Live demo</span>}
+  </div>
+  <Heading class="ind__title">
+    <a class="card-link" href={industryHref(industry)}>{industry.headline}<span class="visually-hidden"> ({industry.name})</span></a>
+  </Heading>
+  {large && <p class="muted ind__intro">{industry.intro}</p>}
+  <span class="ind__go" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
+</article>
+
+<style>
+  .ind {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-height: 100%;
+  }
+  .ind__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .ind__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .ind__title {
+    font-size: var(--step-1);
+    padding-right: 36px;
+  }
+  .ind--large .ind__title {
+    font-size: var(--step-2);
+  }
+  .ind__intro {
+    font-size: 0.98rem;
+  }
+  .ind__go {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--on-dark);
+    transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2) ease;
+  }
+  .ind:hover .ind__go {
+    background: var(--cobalt);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ind:hover .ind__go {
+      transform: rotate(0deg) translate(2px, -2px);
+    }
+  }
+  .ind--large {
+    padding-bottom: 72px;
+  }
+  .ind:not(.ind--large) {
+    padding-bottom: 72px;
+  }
+</style>

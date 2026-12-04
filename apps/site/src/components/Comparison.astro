@@ -1,0 +1,347 @@
+---
+// Animated package comparison: "at a glance" bars (SVG, grow into view) and the full table from
+// pricing.comparison. Motion only when the user has not asked for reduced motion; with JS off
+// everything is shown at full size.
+import { pricing } from '@aa/core';
+import Icon from './Icon.astro';
+import { copyFor } from '../copy/index.ts';
+
+const { pricingCopy } = copyFor();
+const c = pricingCopy.compare;
+const pkgs = pricing.packages;
+const cols = ['starter', 'growth', 'custom'] as const;
+
+const pagesNum = (p: string) => Number((p.match(/\d+/) ?? ['0'])[0]);
+const metrics = [
+  { title: 'Pages', values: pkgs.map((p) => ({ id: p.id, name: p.name, n: pagesNum(p.pages), label: p.pages })) },
+  { title: c.revisions, values: pkgs.map((p) => ({ id: p.id, name: p.name, n: p.revisionRounds, label: String(p.revisionRounds) })) },
+  { title: c.support, values: pkgs.map((p) => ({ id: p.id, name: p.name, n: p.supportDays, label: `${p.supportDays}` })) }
+];
+---
+
+<div class="compare-block">
+  <div class="glance" data-animate>
+    <h3 class="glance__heading eyebrow">{c.glance}</h3>
+    <div class="glance__grid">
+      {
+        metrics.map((m) => {
+          const max = Math.max(...m.values.map((v) => v.n), 1);
+          return (
+            <div class="glance__metric">
+              <p class="glance__title">{m.title}</p>
+              <dl class="glance__rows">
+                {m.values.map((v) => (
+                  <div class:list={['glance__row', `glance__row--${v.id}`]}>
+                    <dt>{v.name}</dt>
+                    <dd>
+                      <svg class="glance__svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <rect class="glance__track" x="0" y="0" width="100" height="12" />
+                        <rect class="glance__bar" x="0" y="0" width={Math.max(3, (v.n / max) * 100).toFixed(1)} height="12" />
+                      </svg>
+                      <span class="glance__val">{v.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <div class="highlight" data-highlight-group="compare-table" hidden>
+    <span class="highlight__label" id="highlight-label">{c.highlight}</span>
+    <div class="highlight__btns" role="group" aria-labelledby="highlight-label">
+      {pkgs.map((p) => <button type="button" class="highlight__btn" data-highlight={p.id} aria-pressed="false">{p.name}</button>)}
+    </div>
+  </div>
+
+  <div class="table-scroll" role="region" aria-labelledby="compare-caption" tabindex="0">
+    <table id="compare-table" class="ctable" data-animate>
+      <caption id="compare-caption" class="visually-hidden">{c.tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="ctable__feature">Feature</th>
+          {pkgs.map((p) => <th scope="col" data-col={p.id}>{p.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          pricing.comparison.map((row) => (
+            <tr>
+              <th scope="row" class="ctable__feature">{row.feature}</th>
+              {cols.map((col) => {
+                const v = row[col];
+                return (
+                  <td data-col={col}>
+                    {v === true ? (
+                      <span class="ctable__yes">
+                        <Icon name="check" size={20} class="ctable__check" />
+                        <span class="visually-hidden">{c.yes}</span>
+                      </span>
+                    ) : v === false ? (
+                      <span class="ctable__no">
+                        <Icon name="minus" size={18} />
+                        <span class="visually-hidden">{c.no}</span>
+                      </span>
+                    ) : v === 'Add-on' ? (
+                      <span class="ctable__addon">{c.addon}</span>
+                    ) : (
+                      <span class="ctable__text">{v}</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted table-hint">{c.scroll}</p>
+</div>
+
+<style>
+  .compare-block {
+    display: grid;
+    gap: var(--space-6);
+  }
+  /* At a glance */
+  .glance {
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .glance__heading {
+    margin-bottom: var(--space-5);
+    font-family: var(--font-mono);
+    font-weight: 560;
+  }
+  .glance__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 900px) {
+    .glance__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .glance__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    margin-bottom: var(--space-3);
+  }
+  .glance__rows {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .glance__row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glance__row dt {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .glance__row dd {
+    display: grid;
+    grid-template-columns: 1fr 44px;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .glance__svg {
+    width: 100%;
+    height: 12px;
+  }
+  .glance__track {
+    fill: var(--paper-2);
+  }
+  .glance__bar {
+    fill: var(--ink);
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+  .glance__row--growth .glance__bar {
+    fill: var(--cobalt);
+  }
+  .glance__val {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-align: right;
+  }
+  .will-animate .glance__bar {
+    transform: scaleX(0);
+  }
+  .is-animated .glance__bar {
+    transform: scaleX(1);
+    transition: transform 900ms var(--ease-out);
+  }
+  .is-animated .glance__row--growth .glance__bar {
+    transition-delay: 120ms;
+  }
+  .is-animated .glance__row--custom .glance__bar {
+    transition-delay: 240ms;
+  }
+
+  /* Highlight chips */
+  .highlight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .highlight__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .highlight__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .highlight__btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .highlight__btn[aria-pressed='true'] {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: var(--white);
+  }
+
+  /* Table */
+  .table-scroll {
+    /* Containing block for visually-hidden text in cells, so it is clipped with the table. */
+    position: relative;
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+  .ctable {
+    width: 100%;
+    min-width: 560px;
+    font-size: 0.97rem;
+  }
+  .ctable th,
+  .ctable td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .ctable tbody tr:last-child th,
+  .ctable tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .ctable thead th {
+    position: sticky;
+    top: 0;
+    background: var(--ink);
+    color: var(--on-dark);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+  .ctable thead th[data-col='growth'] {
+    background: var(--cobalt);
+  }
+  .ctable__feature {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    text-align: left !important;
+    font-weight: 600;
+    background: var(--white);
+    width: 40%;
+    min-width: 180px;
+  }
+  .ctable thead .ctable__feature {
+    background: var(--ink);
+    z-index: 2;
+  }
+  .ctable tbody tr:hover th,
+  .ctable tbody tr:hover td {
+    background: var(--paper);
+  }
+  .ctable td[data-col='growth'] {
+    background: rgb(47 95 255 / 0.05);
+  }
+  .ctable__yes {
+    display: inline-flex;
+    color: var(--cobalt-deep);
+  }
+  .ctable__no {
+    display: inline-flex;
+    color: var(--slate);
+  }
+  .ctable__addon {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .ctable__text {
+    font-weight: 600;
+  }
+  :global([data-highlight='starter']) td[data-col='starter'],
+  :global([data-highlight='growth']) td[data-col='growth'],
+  :global([data-highlight='custom']) td[data-col='custom'] {
+    background: var(--cobalt-tint);
+    box-shadow: inset 2px 0 0 var(--cobalt), inset -2px 0 0 var(--cobalt);
+  }
+  .ctable td {
+    transition: background-color var(--dur-2) ease;
+  }
+  .ctable__check :global(path) {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+  }
+  .will-animate .ctable__check :global(path) {
+    stroke-dashoffset: 24;
+  }
+  .is-animated .ctable__check :global(path) {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 600ms var(--ease-out) 200ms;
+  }
+  .is-animated td[data-col='growth'] .ctable__check :global(path) {
+    transition-delay: 350ms;
+  }
+  .is-animated td[data-col='custom'] .ctable__check :global(path) {
+    transition-delay: 500ms;
+  }
+  .table-hint {
+    margin-top: calc(var(--space-4) * -1);
+  }
+  @media (min-width: 760px) {
+    .table-hint {
+      display: none;
+    }
+  }
+</style>

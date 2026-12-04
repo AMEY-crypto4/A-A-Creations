@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import IndustryCard from '../../components/IndustryCard.astro';
+import BundleCard from '../../components/BundleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { copyFor } from '../../copy/index.ts';
+import { focusIndustries, otherIndustries } from '../../lib/site.ts';
+
+const { industriesPage: t } = copyFor();
+---
+
+<Base title={t.meta.title} description={t.meta.description} crumbs={[{ name: 'Industries', path: '/industries/' }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="focus-title">
+    <div class="container">
+      <SectionHead title={t.focusTitle} id="focus-title" />
+      <div class="grid grid--3">
+        {focusIndustries.map((i) => <IndustryCard industry={i} large />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="bundles-title">
+    <div class="container">
+      <SectionHead eyebrow="Industry bundles" title="A ready bundle for each" id="bundles-title" />
+      <div class="grid grid--3">
+        {focusIndustries.filter((i) => i.bundle).map((i) => <BundleCard id={i.bundle} showIndustryLink={false} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="other-title">
+    <div class="container">
+      <SectionHead title={t.otherTitle} id="other-title" lead="Same toolkit, shaped for your trade. Priced from our standard packages and add-ons." />
+      <div class="grid grid--3">
+        {otherIndustries.map((i) => <IndustryCard industry={i} large />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

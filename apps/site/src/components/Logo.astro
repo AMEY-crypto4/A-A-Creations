@@ -1,0 +1,88 @@
+---
+// Brand mark (two squares + up-right "upgrade" arrow) and wordmark.
+import { business } from '../lib/site.ts';
+interface Props {
+  variant?: 'light' | 'dark';
+  href?: string | null;
+  size?: number;
+  tagline?: boolean;
+}
+const { variant = 'light', href = '/', size = 36, tagline = false } = Astro.props;
+const Tag = href ? 'a' : 'span';
+const attrs = href ? { href } : {};
+---
+
+<Tag class:list={['logo', `logo--${variant}`]} {...attrs}>
+  <svg class="logo__mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#14161f" stroke={variant === 'dark' ? '#3a3f55' : '#14161f'}></rect>
+    <rect class="logo__sq logo__sq--a" x="7" y="7" width="11.5" height="11.5" rx="2.6" fill="#ffb338"></rect>
+    <rect class="logo__sq logo__sq--b" x="21.5" y="21.5" width="11.5" height="11.5" rx="2.6" fill="#2f5fff"></rect>
+    <g class="logo__arrow" stroke="#f5f6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M14.5 25.5 25.5 14.5"></path>
+      <path d="M19.2 14.5h6.3v6.3"></path>
+    </g>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__word">{business.brand.name}</span>
+    {tagline && <span class="logo__tag">Websites for local business</span>}
+  </span>
+  {href && <span class="visually-hidden"> (home page)</span>}
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo--dark {
+    color: var(--on-dark);
+  }
+  .logo__text {
+    display: grid;
+    line-height: 1;
+  }
+  .logo__word {
+    font-family: var(--font-display);
+    font-weight: 760;
+    font-size: 1.22rem;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .logo__tag {
+    margin-top: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+  .logo--light .logo__tag {
+    color: var(--slate);
+  }
+  .logo__arrow,
+  .logo__sq {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .logo__arrow {
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .logo__sq {
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    a.logo:hover .logo__arrow {
+      transform: translate(1.5px, -1.5px);
+    }
+    a.logo:hover .logo__sq--a {
+      transform: translate(-1px, -1px);
+    }
+    a.logo:hover .logo__sq--b {
+      transform: translate(1px, 1px);
+    }
+  }
+</style>

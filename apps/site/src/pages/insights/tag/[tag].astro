@@ -1,0 +1,62 @@
+---
+// One static page per insight tag (/insights/tag/<tag>/), so filtering works without JavaScript.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import InsightCard from '../../../components/InsightCard.astro';
+import TagNav from '../../../components/TagNav.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { getInsights, tagCounts, tagHref, tagLabel } from '../../../lib/collections.ts';
+import { business } from '../../../lib/site.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getInsights();
+  return tagCounts(posts).map(({ tag }) => ({ params: { tag }, props: { tag } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  tag: string;
+}
+const { tag } = Astro.props;
+const all = await getInsights();
+const posts = all.filter((p) => p.data.tags.includes(tag));
+const label = tagLabel(tag);
+const path = tagHref(tag);
+---
+
+<Base
+  title={`Insights on ${label}`}
+  description={`Practical articles on ${label} for small business owners in India, from ${business.brand.name}.`}
+  path={path}
+  crumbs={[
+    { name: 'Insights', path: '/insights/' },
+    { name: label, path }
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">Insights · topic</p>
+        <h1 class="h1">{label}</h1>
+        <p class="lead">{posts.length} {posts.length === 1 ? 'article' : 'articles'} on this topic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="posts-title">Articles about {label}</h2>
+      <TagNav posts={all} current={tag} />
+      <div class="grid grid--3 posts">
+        {posts.map((p) => <InsightCard post={p} headingLevel="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .posts {
+    margin-top: var(--space-6);
+  }
+</style>

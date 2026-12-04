@@ -1,0 +1,372 @@
+---
+// One page per industry in content/industries.json. Jewellers, clinics and shops also get their
+// bundle (content/pricing.json) and a link to the live demo site (fictional business).
+import type { GetStaticPaths } from 'astro';
+import type { Industry } from '@aa/core';
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import BundleCard from '../../components/BundleCard.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { copyFor } from '../../copy/index.ts';
+import { industries, pricing, demoFor, industryHref, abs, bundleBreakdown, priceText } from '../../lib/site.ts';
+
+export const getStaticPaths = (() => industries.map((industry) => ({ params: { id: industry.id }, props: { industry } }))) satisfies GetStaticPaths;
+
+interface Props {
+  industry: Industry;
+}
+const { industry } = Astro.props;
+const { industriesPage: t, demoLabel } = copyFor();
+const L = t.labels;
+const demo = demoFor(industry.id);
+const bundle = industry.bundle ? bundleBreakdown(industry.bundle) : null;
+const path = industryHref(industry);
+const others = industries.filter((i) => i.id !== industry.id);
+const starterPkgs = pricing.packages.filter((p) => p.id !== 'custom');
+const lowest = Math.min(...pricing.packages.map((p) => p.price));
+
+const description = bundle
+  ? `${industry.intro} ${bundle.bundle.name} bundle: ${priceText(bundle.bundle.price)}.`
+  : `${industry.intro} Packages from ${priceText(lowest)}.`;
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Websites for ${industry.name.toLowerCase()}`,
+  description: industry.intro,
+  serviceType: 'Website design',
+  url: abs(path),
+  provider: { '@id': abs('/#organization') },
+  areaServed: { '@type': 'Country', name: 'India' },
+  ...(bundle
+    ? { offers: { '@type': 'Offer', name: bundle.bundle.name, price: bundle.bundle.price, priceCurrency: 'INR' } }
+    : {})
+};
+---
+
+<Base
+  title={`Websites for ${industry.name.toLowerCase()}`}
+  description={description}
+  path={path}
+  crumbs={[
+    { name: 'Industries', path: '/industries/' },
+    { name: industry.name, path }
+  ]}
+  jsonLd={[serviceLd]}
+>
+  <section class="page-hero">
+    <div class="container ind-hero">
+      <div class="page-hero__inner">
+        <p class="eyebrow">For {industry.name.toLowerCase()}</p>
+        <h1 class="h1">{industry.headline}</h1>
+        <p class="lead">{industry.intro}</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit/">Free website audit <Icon name="arrow-up-right" size={18} /></a>
+          {
+            demo ? (
+              <a class="btn btn--ghost" href={demo.href}>
+                {L.demo}
+                <span class="visually-hidden"> ({demoLabel})</span>
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            ) : (
+              <a class="btn btn--ghost" href="/pricing/">
+                See pricing
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <figure class="ind-cat" aria-labelledby="ind-cat-cap">
+        <p class="ind-cat__label mono">{L.catalogue}</p>
+        <dl class="ind-cat__list">
+          <div>
+            <dt>{L.itemLabel}</dt>
+            <dd>{industry.catalogue.itemLabel}</dd>
+          </div>
+          <div>
+            <dt>{L.categories}</dt>
+            <dd>
+              <ul class="chips" role="list">
+                {industry.catalogue.categories.map((c) => <li>{c}</li>)}
+              </ul>
+            </dd>
+          </div>
+          {
+            industry.catalogue.attributes.length > 0 && (
+              <div>
+                <dt>{L.attributes}</dt>
+                <dd>
+                  <ul class="chips chips--soft" role="list">
+                    {industry.catalogue.attributes.map((a) => (
+                      <li>{a}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>{L.priceMode}</dt>
+            <dd>{L.priceModes[industry.catalogue.priceMode] ?? ''}</dd>
+          </div>
+        </dl>
+        <figcaption id="ind-cat-cap" class="small muted">How a {industry.singular}'s catalogue is set up. Every detail can be changed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pains-title">
+    <div class="container two-col">
+      <div>
+        <h2 class="h2" id="pains-title">{L.pains}</h2>
+        <ul class="pains" role="list">
+          {
+            industry.pains.map((p) => (
+              <li data-reveal>
+                <span class="pains__mark" aria-hidden="true">
+                  <Icon name="close" size={16} />
+                </span>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="h2" id="features-title">{L.features}</h2>
+        <ul class="feats" role="list">
+          {
+            industry.features.map((f) => (
+              <li data-reveal>
+                <span class="feats__mark" aria-hidden="true">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{f}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    bundle ? (
+      <section class="section section--alt" aria-labelledby="bundle-title">
+        <div class="container two-col two-col--bundle">
+          <div class="section-head">
+            <p class="eyebrow">{L.bundle}</p>
+            <h2 class="h2" id="bundle-title">
+              {bundle.bundle.name}
+            </h2>
+            <p class="lead">{bundle.bundle.summary}</p>
+            {demo && (
+              <div class="demo-box">
+                <p class="badge">{demoLabel}</p>
+                <p>See how this works on a live demo site, built with the same toolkit we use for real clients.</p>
+                <a class="link-arrow" href={demo.href}>
+                  {L.demo}
+                  <span class="visually-hidden"> ({demo.name})</span>
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </div>
+            )}
+          </div>
+          <BundleCard id={bundle.bundle.id} showIndustryLink={false} />
+        </div>
+      </section>
+    ) : (
+      <section class="section on-dark on-dark--glow" aria-labelledby="start-title">
+        <div class="container">
+          <SectionHead eyebrow={L.startsAt} title={`Most ${industry.singular} sites start here`} lead="Pick a package, then add only what you need." id="start-title" />
+          <div class="grid grid--2 start-grid">
+            {starterPkgs.map((p) => (
+              <PackageCard pkg={p} compact />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="platforms-title">
+    <div class="container">
+      <SectionHead title={L.platforms} lead={L.platformsNote} id="platforms-title" />
+      <ul class="chips chips--lg" role="list">
+        {industry.platforms.map((p) => <li>{p}</li>)}
+      </ul>
+      <p class="platforms-link">
+        <a class="link-arrow" href="/pricing/#addons">Listing services and prices <Icon name="arrow-right" size={16} /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="others-title">
+    <div class="container">
+      <h2 class="h3" id="others-title">Other industries</h2>
+      <ul class="others" role="list">
+        {
+          others.map((o) => (
+            <li>
+              <a href={industryHref(o)}>{o.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .ind-hero {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .ind-hero {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+  .ind-cat {
+    margin: 0;
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-2);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .ind-cat__label {
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .ind-cat__list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .ind-cat__list dt {
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ind-cat__list dd {
+    margin: 0;
+  }
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chips li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--cobalt-tint);
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+  .chips--soft li {
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .chips--lg li {
+    padding: 10px 18px;
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .two-col {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .two-col--bundle {
+      align-items: start;
+    }
+  }
+  .pains,
+  .feats {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .pains li,
+  .feats li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .pains__mark,
+  .feats__mark {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .pains__mark {
+    background: var(--paper-2);
+    color: var(--slate);
+  }
+  .feats__mark {
+    background: var(--cobalt);
+    color: var(--white);
+  }
+  .demo-box {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    margin-top: var(--space-5);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    border: 1px dashed var(--line-strong);
+    background: var(--white);
+  }
+  .start-grid {
+    max-width: 860px;
+  }
+  .platforms-link {
+    margin-top: var(--space-5);
+  }
+  .others {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: var(--space-4);
+  }
+  .others a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .others a:hover {
+    border-color: var(--ink);
+  }
+</style>

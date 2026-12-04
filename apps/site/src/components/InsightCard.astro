@@ -1,0 +1,51 @@
+---
+import type { Insight } from '../lib/collections.ts';
+import { formatDate, isoDate, readingMinutes, tagLabel } from '../lib/collections.ts';
+
+interface Props {
+  post: Insight;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+const d = post.data;
+---
+
+<article class="insight card card--lift" data-reveal>
+  <p class="insight__meta mono">
+    <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt)}</time> · {readingMinutes(post.body)} min read
+  </p>
+  <Heading class="insight__title">
+    <a class="card-link" href={`/insights/${post.id}/`}>{d.title}</a>
+  </Heading>
+  <p class="muted">{d.description}</p>
+  <p class="insight__tags">
+    {
+      d.tags.map((t) => (
+        <span class="badge">{tagLabel(t)}</span>
+      ))
+    }
+  </p>
+</article>
+
+<style>
+  .insight {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  .insight__meta {
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+  .insight__title {
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .insight__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

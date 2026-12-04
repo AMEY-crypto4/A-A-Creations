@@ -1,0 +1,217 @@
+---
+// Pricing: every figure is rendered from content/pricing.json (via @aa/core). Nothing is typed here.
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PackageCard from '../components/PackageCard.astro';
+import CurrencyToggle from '../components/CurrencyToggle.astro';
+import Comparison from '../components/Comparison.astro';
+import AddonGroups from '../components/AddonGroups.astro';
+import BundleCard from '../components/BundleCard.astro';
+import Estimator from '../components/Estimator.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { pricing, priceText } from '../lib/site.ts';
+
+const { pricingCopy: t, gstNote, footer } = copyFor();
+
+// Offer catalogue for search engines: the three packages with their INR prices.
+const offers = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Website packages',
+  itemListElement: pricing.packages.map((p) => ({
+    '@type': 'Offer',
+    name: `${p.name} website package`,
+    description: p.tagline,
+    price: p.price,
+    priceCurrency: 'INR',
+    ...(p.priceFrom ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'INR' } } : {})
+  }))
+};
+const description = `${t.meta.description} Starter ${priceText(pricing.packages[0]?.price ?? 0)}.`;
+---
+
+<Base title={t.meta.title} description={description} crumbs={[{ name: 'Pricing', path: '/pricing/' }]} jsonLd={[offers]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="pricing-tools">
+          <CurrencyToggle />
+          <nav class="jump" aria-label="On this page">
+            <a href="#packages">Packages</a>
+            <a href="#compare">Compare</a>
+            <a href="#addons">Add-ons</a>
+            <a href="#bundles">Bundles</a>
+            <a href="#estimator">Build your quote</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark on-dark--glow" id="packages" aria-labelledby="packages-title">
+    <div class="container">
+      <SectionHead eyebrow={t.packages.eyebrow} title={t.packages.title} lead={t.packages.lead} id="packages-title" />
+      <div class="grid grid--3 pkg-grid">
+        {pricing.packages.map((p) => <PackageCard pkg={p} />)}
+      </div>
+      <div class="pkg-foot">
+        <div>
+          <h3 class="h4">{t.notIncluded}</h3>
+          <ul class="excl" role="list">
+            {
+              pricing.terms.notIncluded.map((item) => (
+                <li>
+                  <Icon name="minus" size={18} />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="pkg-foot__notes">
+          <p>{gstNote}</p>
+          <p>
+            A {pricing.terms.depositPercent}% deposit starts the work; the balance is due before final files and domain handover. Quotes are valid for {
+              pricing.terms.quoteValidDays
+            } days. <a href="/terms/#payment">Payment terms</a>
+          </p>
+          <p class="muted">{footer.priceNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <SectionHead eyebrow={t.compare.eyebrow} title={t.compare.title} id="compare-title" />
+      <Comparison />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="addons" aria-labelledby="addons-title">
+    <div class="container">
+      <SectionHead eyebrow={t.addons.eyebrow} title={t.addons.title} id="addons-title" />
+      <AddonGroups />
+    </div>
+  </section>
+
+  <section class="section" id="bundles" aria-labelledby="bundles-title">
+    <div class="container">
+      <SectionHead eyebrow={t.bundles.eyebrow} title={t.bundles.title} id="bundles-title" />
+      <div class="grid grid--3">
+        {pricing.bundles.map((b) => <BundleCard id={b.id} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="estimator" aria-labelledby="estimator-title">
+    <div class="container">
+      <SectionHead eyebrow={t.estimator.eyebrow} title={t.estimator.title} lead={t.estimator.lead} id="estimator-title" />
+      <Estimator />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guarantees-title">
+    <div class="container">
+      <SectionHead eyebrow={t.guarantees.eyebrow} title={t.guarantees.title} id="guarantees-title" />
+      <ul class="grid grid--3 guarantees" role="list">
+        {
+          t.guarantees.items.map((g) => (
+            <li class="card" data-reveal>
+              <h3 class="h4">{g.title}</h3>
+              <p class="muted">{g.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand eyebrow="Free, no obligation" title={t.cta.title} body={t.cta.body} primaryHref="/contact/#enquiry" primaryLabel="Ask which package fits" />
+</Base>
+
+<style>
+  .pricing-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+    background: var(--white);
+  }
+  .jump a:hover {
+    border-color: var(--ink);
+  }
+  .pkg-grid {
+    align-items: stretch;
+  }
+  .pkg-foot {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-7);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line-dark);
+  }
+  @media (min-width: 900px) {
+    .pkg-foot {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .pkg-foot h3 {
+    margin-bottom: var(--space-3);
+  }
+  .excl {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .excl li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .excl :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--amber);
+  }
+  .pkg-foot__notes {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    font-size: 0.95rem;
+  }
+  .pkg-foot__notes a {
+    color: var(--cobalt-soft);
+  }
+  .guarantees {
+    list-style: none;
+  }
+  .guarantees .card {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+</style>

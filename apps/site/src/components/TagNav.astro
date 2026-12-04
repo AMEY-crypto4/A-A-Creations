@@ -1,0 +1,64 @@
+---
+// Tag filter for the insights list: plain links to static tag pages, so it works without JavaScript.
+import { tagCounts, tagHref, tagLabel } from '../lib/collections.ts';
+import type { Insight } from '../lib/collections.ts';
+
+interface Props {
+  posts: Insight[];
+  current?: string;
+}
+const { posts, current } = Astro.props;
+const tags = tagCounts(posts);
+---
+
+<nav class="tagnav" aria-label="Filter insights by topic">
+  <ul role="list">
+    <li>
+      <a href="/insights/" aria-current={current ? undefined : 'page'}>All topics <span class="tagnav__n">{posts.length}</span></a>
+    </li>
+    {
+      tags.map(({ tag, count }) => (
+        <li>
+          <a href={tagHref(tag)} aria-current={current === tag ? 'page' : undefined}>
+            {tagLabel(tag)} <span class="tagnav__n">{count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .tagnav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tagnav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .tagnav a:hover {
+    border-color: var(--ink);
+  }
+  .tagnav a[aria-current='page'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-dark);
+  }
+  .tagnav__n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.85;
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { waHref } from '../lib/site.ts';
+
+const { audit: t } = copyFor();
+const waAudit = waHref("Hi, I'd like a free website audit. My website or Instagram is: ");
+---
+
+<Base title={t.meta.title} description={t.meta.description} crumbs={[{ name: 'Free website audit', path: '/audit/' }]}>
+  <section class="page-hero audit-hero">
+    <div class="container audit-hero__grid">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="btn-row">
+          <a class="btn" href="#enquiry">Request my free audit <Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--wa" href={waAudit} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={20} />
+            Send the link on WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+          </a>
+        </div>
+      </div>
+      <section class="audit-card" aria-labelledby="checks-title">
+        <h2 class="h4" id="checks-title">{t.checks.title}</h2>
+        <ol class="audit-checks" role="list">
+          {
+            t.checks.items.map((c, i) => (
+              <li>
+                <span class="audit-checks__num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="how-title">
+    <div class="container">
+      <h2 class="h2" id="how-title">{t.steps.title}</h2>
+      <ol class="audit-steps" role="list">
+        {
+          t.steps.items.map((s, i) => (
+            <li class="audit-step" data-reveal>
+              <span class="audit-step__num">{i + 1}</span>
+              <h3 class="h4">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="form-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" id="form-title">{t.form.title}</h2>
+        <p class="lead">{t.form.lead}</p>
+      </div>
+      <EnquiryForm type="audit" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .audit-hero__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .audit-hero__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+  .audit-card {
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--cobalt);
+    box-shadow: var(--shadow-2);
+  }
+  .audit-checks {
+    list-style: none;
+    display: grid;
+    margin-top: var(--space-4);
+  }
+  .audit-checks li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .audit-checks__num {
+    flex: none;
+    font-size: 0.8rem;
+    color: var(--slate);
+    padding-top: 3px;
+  }
+  .audit-steps {
+    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 800px) {
+    .audit-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .audit-step {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .audit-step__num {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--amber);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+// Shown after a data-rights request is sent. Not indexed, not in the sitemap.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { copyFor } from '../../../copy/index.ts';
+
+const { requestReceived: t, rightsRequest } = copyFor();
+---
+
+<Base title={t.meta.title} description={t.meta.description} noindex>
+  <section class="page-hero">
+    <div class="container rcv">
+      <span class="rcv__mark" aria-hidden="true"><Icon name="check" size={32} /></span>
+      <h1 class="h1">{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <div class="rcv__card">
+        <h2 class="h4">{rightsRequest.how.title}</h2>
+        <ol class="rcv__steps">
+          {rightsRequest.how.steps.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="/privacy/">{t.back}</a>
+        <a class="btn btn--ghost" href="/">Home</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rcv {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .rcv > * {
+    max-width: 760px;
+  }
+  .rcv__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--cobalt);
+    color: var(--white);
+  }
+  .rcv__card {
+    width: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .rcv__steps {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-left: 1.3em;
+  }
+</style>

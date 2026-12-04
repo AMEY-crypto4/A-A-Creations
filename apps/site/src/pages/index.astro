@@ -1,0 +1,443 @@
+---
+import Base from '../layouts/Base.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PackageCard from '../components/PackageCard.astro';
+import IndustryCard from '../components/IndustryCard.astro';
+import DemoCards from '../components/DemoCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { copyFor } from '../copy/index.ts';
+import { pricing, focusIndustries, otherIndustries } from '../lib/site.ts';
+
+const { home, gstNote } = copyFor();
+---
+
+<Base title={home.meta.title} description={home.meta.description} path="/" appendBrand={false}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow hero__in hero__in--1">{home.hero.eyebrow}</p>
+        <h1 class="display hero__title" id="hero-title">
+          <span class="hero__line hero__in hero__in--2">{home.hero.titleA}</span>
+          <span class="hero__line hero__line--accent hero__in hero__in--3">{home.hero.titleB}</span>
+        </h1>
+        <p class="lead hero__lead hero__in hero__in--4">{home.hero.lead}</p>
+        <div class="btn-row hero__in hero__in--5">
+          <a class="btn" href="/audit/">
+            {home.hero.primary}
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+          <a class="btn btn--ghost" href="/pricing/">{home.hero.secondary}</a>
+        </div>
+        <p class="hero__small mono hero__in hero__in--5">{home.hero.small}</p>
+      </div>
+      <div class="hero__art hero__in hero__in--art">
+        <BeforeAfter />
+      </div>
+    </div>
+    <div class="container">
+      <ul class="trust" role="list">
+        {
+          home.trust.map((t, i) => (
+            <li class="trust__item">
+              <span class="trust__num mono">{String(i + 1).padStart(2, '0')}</span>
+              <p class="trust__title">{t.title}</p>
+              <p class="trust__body">{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="signs-title">
+    <div class="container">
+      <SectionHead eyebrow={home.signs.eyebrow} title={home.signs.title} lead={home.signs.lead} id="signs-title" />
+      <ol class="signs" role="list">
+        {
+          home.signs.items.map((s, i) => (
+            <li class="sign" data-reveal>
+              <span class="sign__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="sign__title">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="offer-title">
+    <div class="container">
+      <SectionHead eyebrow={home.offer.eyebrow} title={home.offer.title} id="offer-title" />
+      <div class="grid grid--3">
+        {
+          home.offer.items.map((o, i) => (
+            <article class:list={['offer card card--lift', `offer--${i}`]} data-reveal>
+              <span class="offer__icon" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+              <h3 class="h4">{o.title}</h3>
+              <p class="muted">{o.body}</p>
+              <a class="link-arrow offer__link" href={o.href}>
+                {o.link}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ind-title">
+    <div class="container">
+      <SectionHead eyebrow={home.industries.eyebrow} title={home.industries.title} lead={home.industries.lead} id="ind-title" />
+      <div class="grid grid--3 ind-focus">
+        {focusIndustries.map((i) => <IndustryCard industry={i} large />)}
+      </div>
+      <div class="grid grid--4 ind-other">
+        {otherIndustries.map((i) => <IndustryCard industry={i} />)}
+      </div>
+      <p class="mt-ind">
+        <a class="link-arrow" href="/industries/">
+          {home.industries.all}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section on-dark on-dark--glow" aria-labelledby="pricing-title">
+    <div class="container">
+      <SectionHead eyebrow={home.pricing.eyebrow} title={home.pricing.title} lead={home.pricing.lead} id="pricing-title" />
+      <div class="grid grid--3 pkg-grid">
+        {pricing.packages.map((p) => <PackageCard pkg={p} compact />)}
+      </div>
+      <div class="pricing-foot">
+        <p class="muted small">{gstNote}</p>
+        <a class="link-arrow" href="/pricing/">
+          {home.pricing.link}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-title">
+    <div class="container">
+      <SectionHead eyebrow={home.process.eyebrow} title={home.process.title} id="process-title" />
+      <ol class="process" role="list">
+        {
+          home.process.steps.map((s, i) => (
+            <li class="step" data-reveal>
+              <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h4">{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="demos-title">
+    <div class="container">
+      <SectionHead eyebrow={home.demos.eyebrow} title={home.demos.title} lead={home.demos.lead} id="demos-title" />
+      <DemoCards />
+      <p class="mt-ind">
+        <a class="link-arrow" href="/work/">
+          {home.demos.workLink}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <Testimonials limit={3} />
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(36px, 7vw, 96px) clamp(40px, 6vw, 72px);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+  .hero::before {
+    /* fade the grid towards the bottom */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, var(--paper) 100%);
+    pointer-events: none;
+  }
+  .hero > * {
+    position: relative;
+  }
+  .hero__grid {
+    display: grid;
+    gap: clamp(36px, 6vw, 64px);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    }
+  }
+  .hero__text {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .hero__title {
+    display: grid;
+  }
+  .hero__line--accent {
+    color: var(--cobalt-deep);
+    position: relative;
+    justify-self: start;
+    isolation: isolate;
+  }
+  .hero__line--accent::after {
+    /* amber "highlighter" under the second line */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.14em;
+    background: var(--amber);
+    z-index: -1;
+    border-radius: 2px;
+  }
+  .hero__lead {
+    max-width: 54ch;
+  }
+  .hero__small {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__in {
+      animation: hero-in 800ms var(--ease-out) both;
+    }
+    .hero__in--2 {
+      animation-delay: 60ms;
+    }
+    .hero__in--3 {
+      animation-delay: 160ms;
+    }
+    .hero__in--4 {
+      animation-delay: 260ms;
+    }
+    .hero__in--5 {
+      animation-delay: 340ms;
+    }
+    .hero__in--art {
+      animation: hero-art 1000ms var(--ease-out) 200ms both;
+    }
+    .hero__line--accent::after {
+      animation: highlight 700ms var(--ease-out) 700ms both;
+      transform-origin: left;
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0.01;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hero-art {
+    from {
+      opacity: 0.01;
+      transform: translateY(24px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes highlight {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .trust {
+    list-style: none;
+    display: grid;
+    margin-top: clamp(40px, 6vw, 72px);
+    border-top: 1px solid var(--line-strong);
+  }
+  @media (min-width: 640px) {
+    .trust {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .trust {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .trust__item {
+    display: grid;
+    gap: 4px;
+    padding: var(--space-5) var(--space-4) var(--space-5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .trust__num {
+    font-size: 0.72rem;
+    color: var(--slate);
+  }
+  .trust__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+  .trust__body {
+    color: var(--slate);
+    font-size: 0.95rem;
+  }
+
+  .signs {
+    list-style: none;
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 720px) {
+    .signs {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--space-7);
+    }
+  }
+  @media (min-width: 1024px) {
+    .signs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .sign {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) 0 var(--space-6);
+    border-bottom: 1px solid var(--line);
+  }
+  .sign__num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--cobalt);
+  }
+  .sign__title {
+    font-size: var(--step-1);
+  }
+
+  .offer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .offer__icon {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-2);
+  }
+  .offer__icon i {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+  .offer__icon i:first-child {
+    left: 0;
+    top: 0;
+    background: var(--amber);
+  }
+  .offer__icon i:last-child {
+    right: 0;
+    bottom: 0;
+    background: var(--cobalt);
+  }
+  .offer--1 .offer__icon i:first-child {
+    background: var(--ink);
+  }
+  .offer--2 .offer__icon i:last-child {
+    background: var(--ink);
+  }
+  .offer__link {
+    margin-top: auto;
+  }
+
+  .ind-focus {
+    margin-bottom: var(--space-5);
+  }
+  .mt-ind {
+    margin-top: var(--space-5);
+  }
+
+  .pricing-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .pkg-grid {
+    align-items: stretch;
+  }
+
+  .process {
+    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+    counter-reset: step;
+  }
+  @media (min-width: 720px) {
+    .process {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .process {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .step {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-5);
+    border-top: 3px solid var(--ink);
+  }
+  .step:nth-child(2) {
+    border-top-color: var(--cobalt);
+  }
+  .step:nth-child(4) {
+    border-top-color: var(--amber);
+  }
+  .step__num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+</style>

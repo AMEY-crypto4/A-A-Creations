@@ -1,0 +1,64 @@
+---
+// Insights: short, practical articles from src/content/insights (see _TEMPLATE.md there).
+import Base from '../../layouts/Base.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import TagNav from '../../components/TagNav.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getInsights } from '../../lib/collections.ts';
+import { abs, business } from '../../lib/site.ts';
+
+const posts = await getInsights();
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${business.brand.name} insights`,
+  url: abs('/insights/'),
+  publisher: { '@id': abs('/#organization') },
+  inLanguage: 'en-IN',
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs(`/insights/${p.id}/`), datePublished: p.data.publishedAt.toISOString() }))
+};
+---
+
+<Base
+  title="Insights: practical website and listing advice"
+  description="Short, practical guides for small business owners in India: websites, WhatsApp catalogues, Google Business Profile and getting found online."
+  crumbs={[{ name: 'Insights', path: '/insights/' }]}
+  jsonLd={[listLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">Insights</p>
+        <h1 class="h1">Practical advice, no jargon</h1>
+        <p class="lead">Short guides for business owners: websites, WhatsApp catalogues and getting found on Google. No statistics we cannot source, no tricks.</p>
+        <p class="small"><a href="/rss.xml">Follow with RSS</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="posts-title">All articles</h2>
+      <TagNav posts={posts} />
+      {
+        posts.length ? (
+          <div class="grid grid--3 posts">
+            {posts.map((p) => (
+              <InsightCard post={p} headingLevel="h3" />
+            ))}
+          </div>
+        ) : (
+          <p class="muted posts">New articles are on the way.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .posts {
+    margin-top: var(--space-6);
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { contact, waHref } from '../lib/site.ts';
+
+const { nav } = copyFor();
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo />
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle__icon nav-toggle__icon--open"><Icon name="menu" size={22} /></span>
+      <span class="nav-toggle__icon nav-toggle__icon--close"><Icon name="close" size={22} /></span>
+      <span class="nav-toggle__label">{nav.menu}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label={nav.label} data-nav>
+      <ul class="site-nav__list" role="list">
+        {
+          nav.items.map((item) => (
+            <li>
+              <a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn site-nav__cta" href="/audit/" aria-current={path === '/audit/' ? 'page' : undefined}>
+        {nav.cta}
+        <Icon name="arrow-up-right" size={18} />
+      </a>
+      <div class="site-nav__contact">
+        <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={20} />
+          WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+        </a>
+        <a class="btn btn--ghost" href={contact.telHref}>
+          <Icon name="phone" size={18} />
+          {contact.phoneDisplay}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(245 246 243 / 0.92);
+    border-bottom: 1px solid var(--line);
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header {
+      background: rgb(245 246 243 / 0.8);
+      backdrop-filter: saturate(1.4) blur(12px);
+    }
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .nav-toggle__icon {
+    display: inline-flex;
+  }
+  .nav-toggle__icon--close {
+    display: none;
+  }
+  .site-header[data-open] .nav-toggle__icon--open {
+    display: none;
+  }
+  .site-header[data-open] .nav-toggle__icon--close {
+    display: inline-flex;
+  }
+
+  /* Mobile: the menu is a panel under the header. noscript.css shows it when JS is off. */
+  .site-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto 0;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-2);
+  }
+  .site-header[data-open] .site-nav {
+    display: block;
+  }
+  .site-nav__list {
+    list-style: none;
+    display: grid;
+  }
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .site-nav__link[aria-current='page'] {
+    color: var(--cobalt-deep);
+  }
+  .site-nav__link:hover {
+    color: var(--cobalt-deep);
+  }
+  .site-nav__cta {
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+  .site-nav__contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  .site-nav__contact .btn {
+    padding-inline: 0.6em;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 1180px) {
+    .nav-toggle {
+      display: none;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+    .site-nav__list {
+      display: flex;
+      gap: 2px;
+    }
+    .site-nav__link {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      position: relative;
+    }
+    .site-nav__link::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .site-nav__link:hover::after,
+    .site-nav__link[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+    .site-nav__cta {
+      width: auto;
+      margin: 0;
+      min-height: 44px;
+      padding-block: 0.5em;
+    }
+    .site-nav__contact {
+      display: none;
+    }
+  }
+</style>

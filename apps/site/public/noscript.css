@@ -1,0 +1,37 @@
+/* Loaded only when JavaScript is off (<noscript> in the page head). Shows everything that the site
+   script would otherwise reveal or enable, and hides widgets that need JavaScript. */
+.nav-toggle {
+  display: none !important;
+}
+.site-nav {
+  display: block !important;
+  position: static !important;
+  max-height: none !important;
+  box-shadow: none !important;
+  padding: 0 0 16px !important;
+  width: 100%;
+}
+.site-header__inner {
+  flex-wrap: wrap;
+}
+@media (min-width: 1180px) {
+  .site-nav {
+    display: flex !important;
+    width: auto;
+    padding: 0 !important;
+  }
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+}
+.site-header {
+  position: static !important;
+}
+.reveal-pending {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.est__ui,
+.est__summary {
+  display: none !important;
+}

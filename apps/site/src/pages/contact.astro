@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import NetlifyFormDefinition from '../components/NetlifyFormDefinition.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { contact, waHref } from '../lib/site.ts';
+
+const { contactPage: t } = copyFor();
+---
+
+<Base title={t.meta.title} description={t.meta.description} crumbs={[{ name: 'Contact', path: '/contact/' }]}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="h1">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+      </div>
+      <ul class="ways" role="list">
+        <li class="way way--wa">
+          <span class="way__icon" aria-hidden="true"><Icon name="whatsapp" size={22} /></span>
+          <p class="way__label">{t.cards.whatsapp}</p>
+          <a class="way__link" href={waHref()} target="_blank" rel="noopener noreferrer">
+            {t.cards.whatsappCta}<span class="visually-hidden"> on WhatsApp with {contact.phoneDisplay} (opens WhatsApp)</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+        <li class="way">
+          <span class="way__icon" aria-hidden="true"><Icon name="phone" size={22} /></span>
+          <p class="way__label">{t.cards.phone}</p>
+          <a class="way__link" href={contact.telHref}>{contact.phoneDisplay}</a>
+        </li>
+        <li class="way">
+          <span class="way__icon" aria-hidden="true"><Icon name="mail" size={22} /></span>
+          <p class="way__label">{t.cards.email}</p>
+          <a class="way__link way__link--wrap" href={contact.mailHref}>{contact.email}</a>
+        </li>
+        <li class="way">
+          <span class="way__icon" aria-hidden="true"><Icon name="clock" size={22} /></span>
+          <p class="way__label">{t.cards.hours}</p>
+          <p class="way__text">{contact.hours}</p>
+          <p class="way__small">{contact.replyPromise}</p>
+        </li>
+        <li class="way">
+          <span class="way__icon" aria-hidden="true"><Icon name="pin" size={22} /></span>
+          <p class="way__label">{t.cards.based}</p>
+          <p class="way__small">{t.cards.basedBody}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="form-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" id="form-title">{t.form.title}</h2>
+        <p class="lead">{t.form.lead}</p>
+      </div>
+      <EnquiryForm type="contact" />
+    </div>
+  </section>
+
+  <NetlifyFormDefinition />
+</Base>
+
+<style>
+  .ways {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+  }
+  @media (min-width: 640px) {
+    .ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .ways {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .way {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .way__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-2);
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--amber);
+  }
+  .way--wa .way__icon {
+    background: var(--wa);
+    color: var(--white);
+  }
+  .way__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .way__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration-color: var(--cobalt);
+    text-underline-offset: 4px;
+  }
+  .way__link--wrap {
+    overflow-wrap: anywhere;
+  }
+  .way__text {
+    font-weight: 700;
+  }
+  .way__small {
+    font-size: 0.9rem;
+    color: var(--slate);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { business, contact, waHref, industries, industryHref, currentYear, legalIdentity } from '../lib/site.ts';
+
+const { footer } = copyFor();
+const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo variant="dark" tagline />
+        <p class="muted">{footer.blurb}</p>
+        <p class="muted small">{footer.based}</p>
+      </div>
+      <nav class="site-footer__col" aria-labelledby="footer-site">
+        <h2 id="footer-site" class="site-footer__title">{footer.columns.site}</h2>
+        <ul role="list">
+          {footer.siteLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="footer-industries">
+        <h2 id="footer-industries" class="site-footer__title">{footer.columns.industries}</h2>
+        <ul role="list">
+          {industries.map((i) => <li><a href={industryHref(i)}>{i.name}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <nav aria-labelledby="footer-legal">
+          <h2 id="footer-legal" class="site-footer__title">{footer.columns.legal}</h2>
+          <ul role="list">
+            {footer.legalLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <h2 class="site-footer__title site-footer__title--spaced">{footer.columns.contact}</h2>
+        <ul role="list" class="site-footer__contact">
+          <li><a href={contact.mailHref}><Icon name="mail" size={16} />{contact.email}</a></li>
+          <li><a href={contact.telHref}><Icon name="phone" size={16} />{contact.phoneDisplay}</a></li>
+          <li>
+            <a href={waHref()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16} />WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span></a>
+          </li>
+          <li class="muted small site-footer__hours"><Icon name="clock" size={16} />{contact.hours}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>© {currentYear} {business.legal.tradeName}. {footer.rights}</p>
+      <p>{footer.priceNote}</p>
+      <!-- TODO(real-content): Udyam number appears here once business.legal.udyamNumber is filled in (Studio > Business profile). -->
+      {udyam && <p>Udyam: {udyam.value}</p>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(56px, 8vw, 96px) 96px;
+    font-size: 0.97rem;
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+  }
+  @media (min-width: 720px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    }
+  }
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    max-width: 34ch;
+  }
+  .site-footer__title {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+    margin-bottom: var(--space-2);
+  }
+  .site-footer__title--spaced {
+    margin-top: var(--space-5);
+  }
+  .site-footer ul {
+    list-style: none;
+  }
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--on-dark);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .site-footer a:hover {
+    color: var(--cobalt-soft);
+    text-decoration: underline;
+  }
+  .site-footer__hours {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-dark);
+    color: var(--on-dark-muted);
+    font-size: var(--step--1);
+  }
+</style>

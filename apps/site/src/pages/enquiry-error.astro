@@ -1,0 +1,57 @@
+---
+// Shown when a form is submitted without JavaScript and the server rejects it (303 from /api/enquiry).
+// With JavaScript, errors appear inline instead. Not indexed, not in the sitemap.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { copyFor } from '../copy/index.ts';
+import { contact, waHref } from '../lib/site.ts';
+
+const { enquiryError: t } = copyFor();
+---
+
+<Base title={t.meta.title} description={t.meta.description} noindex>
+  <section class="page-hero">
+    <div class="container ee">
+      <h1 class="h1">{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <div class="ee__card">
+        <h2 class="h4">{t.reasons.title}</h2>
+        <ul class="ticks">
+          {t.reasons.items.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/contact/#enquiry">{t.back}</a>
+        <a class="btn btn--ghost" href="/audit/#enquiry">Free audit form</a>
+      </div>
+      <p>{t.other}</p>
+      <div class="btn-row">
+        <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={20} />
+          WhatsApp {contact.phoneDisplay}<span class="visually-hidden"> (opens WhatsApp)</span>
+        </a>
+        <a class="link-arrow" href={contact.mailHref}>{contact.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ee {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 800px;
+  }
+  .ee__card {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--danger);
+  }
+  .ee a.link-arrow {
+    overflow-wrap: anywhere;
+  }
+</style>
