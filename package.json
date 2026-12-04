@@ -3,11 +3,16 @@
   "private": true,
   "type": "module",
   "description": "A&A Creations: public agency site, Studio (private dashboard) and the client-site generator.",
-  "engines": { "node": ">=24.11" },
-  "workspaces": ["packages/*", "apps/*"],
+  "engines": {
+    "node": ">=24.11"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev:site": "npm run dev -w @aa/site",
-    "build:site": "npm run build -w @aa/site",
+    "build:site": "npm run demos && npm run build -w @aa/site",
     "preview:site": "npm run preview -w @aa/site",
     "studio": "npm run start -w @aa/studio",
     "dev:studio": "npm run dev -w @aa/studio",
@@ -15,7 +20,8 @@
     "demos": "node packages/sitegen/src/build-demos.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test -c tests/e2e/site.config.ts && playwright test -c tests/e2e/demos.config.ts && playwright test -c tests/e2e/studio.config.ts",
+    "check": "npm run typecheck && npm test"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

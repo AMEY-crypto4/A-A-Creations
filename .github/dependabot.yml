@@ -1,0 +1,23 @@
+# Weekly dependency updates (ISO/IEC 27001 A.8.8). Review and merge within 14 days; critical in 3.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      react-vite:
+        patterns: ["react", "react-dom", "@types/react*", "vite", "@vitejs/*"]
+      testing:
+        patterns: ["vitest", "@playwright/*", "@axe-core/*", "typescript", "@types/node"]
+      fonts:
+        patterns: ["@fontsource*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

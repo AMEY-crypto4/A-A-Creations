@@ -29,3 +29,5 @@ clients/
 *.sqlite
 *.sqlite-*
 *.db
+# private notes and sales playbooks (repo is public)
+private/
