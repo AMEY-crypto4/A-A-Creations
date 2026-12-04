@@ -1,0 +1,67 @@
+{
+  "$comment": "DEMO: fictional clinic for A&A Creations' sales demos. The clinic and doctors are invented (qualifications only, no registration numbers). WhatsApp and phone point to A&A Creations. Build with: npm run demos",
+  "version": 1,
+  "slug": "clinic",
+  "demo": true,
+  "industry": "clinics",
+  "business": {
+    "name": "Neem Tree Family Clinic",
+    "tagline": "Unhurried care for the whole family",
+    "about": "Neem Tree is a neighbourhood family clinic in Kandivali East. Our doctors see children and adults for everyday illness, check-ups, vaccinations and long-term conditions such as diabetes and high blood pressure.\n\nWe keep things simple: clear timings, a calm waiting room and appointments you can request on WhatsApp with just your name and a preferred time.",
+    "phoneE164": "+918454021541",
+    "phoneDisplay": "+91 84540 21541",
+    "whatsapp": "918454021541",
+    "address": "Thakur Village, Kandivali East",
+    "city": "Mumbai",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kandivali+East%2C+Mumbai",
+    "hours": [
+      { "days": "Monday to Saturday, morning", "time": "9:30 am to 1:30 pm" },
+      { "days": "Monday to Friday, evening", "time": "5:30 pm to 9:00 pm" },
+      { "days": "Sunday", "time": "Closed" }
+    ],
+    "trustPoints": ["Morning and evening OPD", "Appointment requests on WhatsApp", "Children and adults"]
+  },
+  "theme": { "primary": "#0e6b68", "accent": "#e8a33d", "style": "modern" },
+  "sections": {
+    "services": [
+      { "title": "Everyday illness", "description": "Fever, cough, stomach upsets and infections, seen the same day whenever possible." },
+      { "title": "Child health", "description": "Growth checks, vaccinations and practical advice for new parents." },
+      { "title": "Long-term conditions", "description": "Regular reviews for diabetes, blood pressure and thyroid, with a plan you can follow at home." },
+      { "title": "Preventive check-ups", "description": "Health check packages with blood tests and an unhurried review of your reports." }
+    ],
+    "team": [
+      { "name": "Dr. Ira Venkatraman", "role": "General physician · MBBS, MD (General Medicine)", "bio": "Sees adults for everyday illness and long-term conditions. Speaks English, Hindi, Marathi and Tamil." },
+      { "name": "Dr. Kabir Fernandes", "role": "Paediatrician · MBBS, DCH", "bio": "Looks after newborns to teenagers, including vaccinations and growth checks." },
+      { "name": "Dr. Naina Bhosale", "role": "Family physician · MBBS", "bio": "Runs the evening OPD and follow-ups, with an interest in women's health and nutrition." }
+    ],
+    "testimonials": [],
+    "faq": [
+      { "q": "Do I need an appointment?", "a": "Walk-ins are welcome during OPD hours. Requesting an appointment on WhatsApp helps us keep your waiting time short." },
+      { "q": "What should I send on WhatsApp?", "a": "Only your name and a preferred day and time. Please do not send symptoms, reports or other medical details on WhatsApp; share them with the doctor at your visit." },
+      { "q": "Do you see children?", "a": "Yes. Dr. Kabir Fernandes sees children from newborns to teenagers, including vaccinations." },
+      { "q": "What if it is an emergency?", "a": "Call 112 or go to the nearest hospital emergency department. We are an outpatient clinic and are not set up for emergencies." }
+    ]
+  },
+  "catalogue": {
+    "enabled": true,
+    "itemLabel": "service",
+    "priceMode": "optional",
+    "categories": ["Consultations", "Tests", "Procedures", "Packages"],
+    "items": [
+      { "code": "SV-01", "name": "General consultation", "category": "Consultations", "price": 600, "description": "Consultation with a general physician for adults.", "attrs": { "duration": "15 min", "doctor": "Dr. Ira Venkatraman" } },
+      { "code": "SV-02", "name": "Child consultation", "category": "Consultations", "price": 700, "description": "Consultation with our paediatrician for children up to 16 years.", "attrs": { "duration": "20 min", "doctor": "Dr. Kabir Fernandes" } },
+      { "code": "SV-03", "name": "Follow-up visit", "category": "Consultations", "price": 300, "description": "A review within 7 days of your first visit for the same problem.", "attrs": { "duration": "10 min" } },
+      { "code": "SV-04", "name": "ECG", "category": "Tests", "price": 450, "description": "A resting 12-lead ECG, done at the clinic and read by the doctor.", "attrs": { "duration": "10 min" } },
+      { "code": "SV-05", "name": "Blood sugar test", "category": "Tests", "price": 150, "description": "Fasting or after-meal glucose with a finger-prick test.", "attrs": { "duration": "5 min" } },
+      { "code": "SV-06", "name": "Vaccination visit", "category": "Procedures", "price": 400, "description": "Doctor's visit for a vaccine. The vaccine itself is charged separately at its printed price.", "attrs": { "duration": "15 min", "doctor": "Dr. Kabir Fernandes" } },
+      { "code": "SV-07", "name": "Wound dressing", "category": "Procedures", "price": 350, "description": "Cleaning and dressing of minor cuts and wounds.", "attrs": { "duration": "15 min" } },
+      { "code": "SV-08", "name": "Nebulisation", "category": "Procedures", "price": 300, "description": "Nebuliser treatment at the clinic when the doctor advises it.", "attrs": { "duration": "20 min" } },
+      { "code": "SV-09", "name": "Basic health check", "category": "Packages", "price": 1999, "badge": "Popular", "description": "Blood count, sugar, lipid profile, thyroid (TSH) and urine tests, with a doctor's review of the reports.", "attrs": { "duration": "2 visits" } },
+      { "code": "SV-10", "name": "Senior citizen check", "category": "Packages", "price": 3499, "description": "The basic check plus kidney and liver function, vitamin B12, vitamin D and an ECG, with a doctor's review.", "attrs": { "duration": "2 visits" } }
+    ]
+  },
+  "seo": {
+    "description": "Family clinic in Kandivali East, Mumbai: general physician and paediatrician, morning and evening OPD, appointment requests on WhatsApp."
+  },
+  "privacy": {}
+}

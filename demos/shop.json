@@ -1,0 +1,76 @@
+{
+  "$comment": "DEMO: fictional neighbourhood store for A&A Creations' sales demos. The store and products are invented (no real brands). WhatsApp and phone point to A&A Creations. Build with: npm run demos",
+  "version": 1,
+  "slug": "shop",
+  "demo": true,
+  "industry": "shops",
+  "business": {
+    "name": "Gulmohar Home & General Store",
+    "tagline": "Daily needs, delivered to your door",
+    "about": "Gulmohar is a neighbourhood store in Malad West for groceries, household essentials, kitchenware and pooja items.\n\nPick what you need on this site, set the quantities and send your list on WhatsApp. We pack it, confirm the total and deliver nearby, usually the same day.",
+    "phoneE164": "+918454021541",
+    "phoneDisplay": "+91 84540 21541",
+    "whatsapp": "918454021541",
+    "address": "S.V. Road, Malad West",
+    "city": "Mumbai",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Malad+West%2C+Mumbai",
+    "hours": [{ "days": "Every day", "time": "7:30 am to 10:30 pm" }],
+    "trustPoints": ["Free delivery within 2 km above ₹500", "UPI, cards and cash", "Open every day"]
+  },
+  "theme": { "primary": "#d9480f", "accent": "#2f9e44", "style": "warm" },
+  "sections": {
+    "services": [
+      { "title": "Home delivery", "description": "Within 2 km of the store, usually within two hours. Free on orders above ₹500, ₹30 below that." },
+      { "title": "Monthly ration list", "description": "Send your regular list once. We keep it and pack it on the same date every month." },
+      { "title": "Pay how you like", "description": "UPI, cards or cash on delivery. We share the final bill on WhatsApp before we deliver." }
+    ],
+    "testimonials": [],
+    "faq": [
+      { "q": "How do I order?", "a": "Add products to your basket on the Products page, set the quantities and tap 'Send order on WhatsApp'. We confirm availability and the total before delivery." },
+      { "q": "Is there a minimum order?", "a": "No. Delivery is free above ₹500 and ₹30 below that, within 2 km of the store." },
+      { "q": "Can I return something?", "a": "Unopened items can be returned within 3 days with the bill." }
+    ]
+  },
+  "catalogue": {
+    "enabled": true,
+    "itemLabel": "product",
+    "priceMode": "shown",
+    "categories": ["Staples", "Snacks & drinks", "Household & cleaning", "Kitchenware", "Personal care", "Pooja essentials"],
+    "items": [
+      { "code": "ST-01", "name": "Toor dal", "category": "Staples", "price": 165, "mrp": 180, "badge": "Offer", "description": "Unpolished toor dal, cleaned and packed in the store.", "attrs": { "size": "1 kg" } },
+      { "code": "ST-02", "name": "Basmati rice", "category": "Staples", "price": 649, "description": "Long-grain aged basmati for biryani and pulao.", "attrs": { "size": "5 kg" } },
+      { "code": "ST-03", "name": "Whole wheat atta", "category": "Staples", "price": 469, "mrp": 499, "badge": "Offer", "description": "Stone-ground whole wheat flour for soft rotis.", "attrs": { "size": "10 kg" } },
+      { "code": "ST-04", "name": "Groundnut oil", "category": "Staples", "price": 189, "description": "Filtered groundnut oil for everyday cooking.", "attrs": { "size": "1 litre" } },
+      { "code": "ST-05", "name": "Sugar", "category": "Staples", "price": 48, "attrs": { "size": "1 kg" } },
+      { "code": "ST-06", "name": "Iodised salt", "category": "Staples", "price": 28, "attrs": { "size": "1 kg" } },
+      { "code": "ST-07", "name": "Moong dal", "category": "Staples", "price": 142, "description": "Split yellow moong dal.", "attrs": { "size": "1 kg" } },
+      { "code": "SN-01", "name": "Assam tea", "category": "Snacks & drinks", "price": 260, "description": "Strong CTC leaf for kadak chai.", "attrs": { "size": "500 g" } },
+      { "code": "SN-02", "name": "Filter coffee powder", "category": "Snacks & drinks", "price": 175, "badge": "New", "description": "Coffee and chicory blend for South Indian filter coffee.", "attrs": { "size": "200 g" } },
+      { "code": "SN-03", "name": "Salted banana chips", "category": "Snacks & drinks", "price": 90, "description": "Thin, crisp chips fried in coconut oil.", "attrs": { "size": "200 g" } },
+      { "code": "SN-04", "name": "Glucose biscuits", "category": "Snacks & drinks", "price": 60, "attrs": { "size": "Family pack" } },
+      { "code": "SN-05", "name": "Roasted makhana", "category": "Snacks & drinks", "price": 120, "mrp": 140, "badge": "Offer", "description": "Lightly salted roasted fox nuts.", "attrs": { "size": "100 g" } },
+      { "code": "HH-01", "name": "Dishwash liquid", "category": "Household & cleaning", "price": 145, "description": "Lemon dishwash liquid, cuts through grease.", "attrs": { "size": "750 ml" } },
+      { "code": "HH-02", "name": "Detergent powder", "category": "Household & cleaning", "price": 230, "mrp": 260, "badge": "Offer", "description": "For bucket and machine wash.", "attrs": { "size": "2 kg" } },
+      { "code": "HH-03", "name": "Floor cleaner", "category": "Household & cleaning", "price": 185, "description": "Pine-scented floor cleaner.", "attrs": { "size": "1 litre" } },
+      { "code": "HH-04", "name": "Garbage bags, medium", "category": "Household & cleaning", "price": 99, "inStock": false, "description": "Leak-proof bags for a 15-litre bin.", "attrs": { "size": "30 bags" } },
+      { "code": "HH-05", "name": "Steel scrubbers", "category": "Household & cleaning", "price": 60, "attrs": { "size": "Pack of 3" } },
+      { "code": "KW-01", "name": "Steel kadhai", "category": "Kitchenware", "price": 649, "badge": "New", "description": "Heavy-bottom stainless steel kadhai with handles.", "attrs": { "size": "24 cm" } },
+      { "code": "KW-02", "name": "Pressure cooker", "category": "Kitchenware", "price": 1499, "mrp": 1799, "badge": "Offer", "description": "Aluminium pressure cooker with an inner lid.", "attrs": { "size": "3 litre" } },
+      { "code": "KW-03", "name": "Steel water bottles", "category": "Kitchenware", "price": 399, "description": "Leak-proof stainless steel bottles.", "attrs": { "size": "Set of 2, 1 litre" } },
+      { "code": "KW-04", "name": "Wooden chopping board", "category": "Kitchenware", "price": 299, "attrs": { "size": "35 × 25 cm" } },
+      { "code": "KW-05", "name": "Glass storage jars", "category": "Kitchenware", "price": 449, "description": "Airtight jars for dals, spices and snacks.", "attrs": { "size": "Set of 3" } },
+      { "code": "PC-01", "name": "Neem bathing soap", "category": "Personal care", "price": 140, "attrs": { "size": "Pack of 4" } },
+      { "code": "PC-02", "name": "Herbal shampoo", "category": "Personal care", "price": 210, "attrs": { "size": "340 ml" } },
+      { "code": "PC-03", "name": "Coconut hair oil", "category": "Personal care", "price": 199, "mrp": 225, "badge": "Offer", "description": "Pure cold-pressed coconut oil.", "attrs": { "size": "500 ml" } },
+      { "code": "PC-04", "name": "Toothpaste", "category": "Personal care", "price": 95, "attrs": { "size": "150 g" } },
+      { "code": "PJ-01", "name": "Brass diya", "category": "Pooja essentials", "price": 249, "description": "A classic brass oil lamp for daily pooja.", "attrs": { "size": "Medium" } },
+      { "code": "PJ-02", "name": "Sandalwood agarbatti", "category": "Pooja essentials", "price": 85, "attrs": { "size": "100 sticks" } },
+      { "code": "PJ-03", "name": "Camphor tablets", "category": "Pooja essentials", "price": 120, "attrs": { "size": "100 g" } },
+      { "code": "PJ-04", "name": "Cotton wicks, round", "category": "Pooja essentials", "price": 40, "attrs": { "size": "200 wicks" } }
+    ]
+  },
+  "seo": {
+    "description": "Neighbourhood general store in Malad West, Mumbai: staples, snacks, cleaning supplies, kitchenware and pooja items. Order on WhatsApp for home delivery."
+  },
+  "privacy": {}
+}

@@ -1,0 +1,20 @@
+/* modern: clean and confident. Bricolage Grotesque headings, Instrument Sans text (self-hosted,
+   OFL), soft brand washes, rounded cards. */
+:root{--font-display:"Bricolage Grotesque Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-body:"Instrument Sans Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--heading-weight:700;--heading-tracking:-.022em;--radius:16px;--radius-sm:10px;--radius-lg:24px;--radius-btn:12px;--shadow-lg:0 24px 48px -30px rgba(16,24,40,.45)}
+.brand img{border-radius:10px}
+.hero{background:radial-gradient(52rem 28rem at 100% 0%,var(--primary-soft),transparent 70%),radial-gradient(40rem 26rem at 0% 100%,var(--accent-soft),transparent 72%),var(--paper)}
+.hero h1{font-weight:760}
+.hero .eyebrow{display:inline-flex;padding:.4rem .85rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--primary-ink);letter-spacing:.02em;text-transform:none;font-size:.86rem;box-shadow:0 2px 8px -4px rgba(16,24,40,.15)}
+.hero .eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:999px;background:var(--accent-raw)}
+.trust li::before{width:1.1rem;height:1.1rem;border-radius:999px;transform:none;background:var(--primary-soft) radial-gradient(circle,var(--primary-ink) 0 28%,transparent 32%)}
+.quick{background:var(--surface)}
+.svc{border-radius:var(--radius);transition:box-shadow .25s,border-color .25s}
+.svc:hover{box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.svc .num{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--primary-soft);color:var(--primary-ink);font-size:1rem}
+.card{border-radius:var(--radius)}
+.badge{border-radius:999px;background:var(--primary);color:var(--on-primary);box-shadow:none}
+.section-alt{background:var(--paper-2)}
+.page-head{background:radial-gradient(40rem 18rem at 100% 0%,var(--primary-soft),transparent 70%),var(--paper-2)}
+.steps li{border-radius:var(--radius)}
+.person{border-radius:var(--radius)}
+.avatar{border-radius:18px}

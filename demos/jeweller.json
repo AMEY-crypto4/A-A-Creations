@@ -1,0 +1,78 @@
+{
+  "$comment": "DEMO: fictional business for A&A Creations' sales demos. Names, address and designs are invented. WhatsApp and phone point to A&A Creations. Build with: npm run demos",
+  "version": 1,
+  "slug": "jeweller",
+  "demo": true,
+  "industry": "jewellers",
+  "business": {
+    "name": "Saanjh Fine Jewellery",
+    "tagline": "Jewellery for the moments you keep forever",
+    "about": "Saanjh is a family-run jewellery showroom in Borivali West. We design and source gold, diamond and silver jewellery for weddings, festivals and everyday wear, and we help you choose without any pressure.\n\nBrowse our designs here, add the ones you like to your enquiry list and send it to us on WhatsApp. We reply with today's price, availability and a time to visit the showroom and try them on.",
+    "phoneE164": "+918454021541",
+    "phoneDisplay": "+91 84540 21541",
+    "whatsapp": "918454021541",
+    "address": "L.T. Road, Borivali West",
+    "city": "Mumbai",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Borivali+West%2C+Mumbai",
+    "hours": [
+      { "days": "Monday to Saturday", "time": "10:30 am to 8:30 pm" },
+      { "days": "Sunday", "time": "11:00 am to 6:00 pm" }
+    ],
+    "trustPoints": [
+      "Weight and purity listed for every design",
+      "Enquiry list straight to WhatsApp",
+      "Try on at the showroom, no obligation"
+    ]
+  },
+  "theme": { "primary": "#6b1d2f", "accent": "#b8913a", "style": "classic" },
+  "sections": {
+    "services": [
+      { "title": "Bridal consultations", "description": "Book a quiet slot to see bridal sets with your family. We keep the designs from your enquiry list ready when you arrive." },
+      { "title": "Made to your size", "description": "Most rings and bangles can be made in your size. Bring a photo of a design you love and we will tell you what is possible." },
+      { "title": "Old gold exchange", "description": "Exchange old gold towards a new design. Purity is tested in front of you before any value is agreed." }
+    ],
+    "testimonials": [],
+    "faq": [
+      { "q": "Why are prices not shown online?", "a": "Gold rates change every day and making charges depend on the design. Send us your enquiry list and we reply with today's price for each design code." },
+      { "q": "Can I see a design before I visit?", "a": "Yes. Ask on WhatsApp with the design code and we send more photos or a short video." },
+      { "q": "Is the weight shown exact?", "a": "Weights are approximate because every handmade piece is slightly different. We confirm the exact weight before billing." },
+      { "q": "Can you keep a design for me?", "a": "We can hold a design for a day after you confirm on WhatsApp, so it is ready when you come in." }
+    ]
+  },
+  "catalogue": {
+    "enabled": true,
+    "itemLabel": "design",
+    "priceMode": "on-request",
+    "categories": ["Rings", "Necklaces", "Earrings", "Bangles", "Pendants", "Chains"],
+    "items": [
+      { "code": "RG-101", "name": "Floral solitaire ring", "category": "Rings", "badge": "New", "description": "A single sparkling stone held in five gold petals. Light enough for every day.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "3.8 g", "stone": "Cubic zirconia" } },
+      { "code": "RG-102", "name": "Rose gold twist band", "category": "Rings", "description": "Two strands of rose gold twisted into a slim, comfortable band.", "attrs": { "metal": "Rose gold", "purity": "18K", "weight": "2.9 g" } },
+      { "code": "RG-103", "name": "Ruby cocktail ring", "category": "Rings", "badge": "Festive", "description": "A bold oval ruby framed by a milgrain gold border.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "6.2 g", "stone": "Ruby" } },
+      { "code": "RG-104", "name": "Classic diamond band", "category": "Rings", "description": "A row of channel-set diamonds in white gold. A timeless anniversary ring.", "attrs": { "metal": "White gold", "purity": "18K", "weight": "3.1 g", "stone": "Diamond" } },
+      { "code": "NK-201", "name": "Temple Lakshmi necklace", "category": "Necklaces", "badge": "Bridal", "description": "Traditional temple work with a Lakshmi motif and a matte antique finish.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "32.5 g" } },
+      { "code": "NK-202", "name": "Emerald drop necklace", "category": "Necklaces", "description": "Fine gold beads leading to a single emerald drop.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "18.4 g", "stone": "Emerald" } },
+      { "code": "NK-203", "name": "Pearl choker", "category": "Necklaces", "description": "Three rows of freshwater pearls with a gold clasp.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "21 g", "stone": "Pearl" } },
+      { "code": "NK-204", "name": "Diamond line necklace", "category": "Necklaces", "badge": "New", "description": "A slim line of diamonds in white gold for evenings and receptions.", "attrs": { "metal": "White gold", "purity": "18K", "weight": "12.6 g", "stone": "Diamond" } },
+      { "code": "ER-301", "name": "Jhumkas with pearl drops", "category": "Earrings", "badge": "Festive", "description": "Bell-shaped jhumkas finished with a fringe of small pearls.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "9.8 g", "stone": "Pearl" } },
+      { "code": "ER-302", "name": "Ruby chandbalis", "category": "Earrings", "description": "Crescent chandbalis set with rubies, for weddings and festivals.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "11.2 g", "stone": "Ruby" } },
+      { "code": "ER-303", "name": "Diamond studs", "category": "Earrings", "description": "Four-prong diamond studs in white gold with screw backs.", "attrs": { "metal": "White gold", "purity": "18K", "weight": "2.4 g", "stone": "Diamond" } },
+      { "code": "ER-304", "name": "Rose gold hoops", "category": "Earrings", "description": "Small polished hoops that go with everything.", "attrs": { "metal": "Rose gold", "purity": "18K", "weight": "3.6 g" } },
+      { "code": "BG-401", "name": "Plain gold bangles, pair", "category": "Bangles", "description": "A pair of classic round bangles with a mirror polish.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "24 g" } },
+      { "code": "BG-402", "name": "Kundan kada", "category": "Bangles", "badge": "Bridal", "description": "A broad openable kada with kundan work and enamel on the inside.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "28.6 g", "stone": "Kundan" } },
+      { "code": "BG-403", "name": "Oxidised silver bangles", "category": "Bangles", "description": "A set of four engraved bangles in oxidised sterling silver.", "attrs": { "metal": "Silver", "purity": "925", "weight": "38 g" } },
+      { "code": "BG-404", "name": "Emerald studded bangle", "category": "Bangles", "description": "A slim bangle with a row of small emeralds across the front.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "19.5 g", "stone": "Emerald" } },
+      { "code": "PD-501", "name": "Om pendant", "category": "Pendants", "description": "A small Om in polished gold, a popular gift.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "2.2 g" } },
+      { "code": "PD-502", "name": "Solitaire heart pendant", "category": "Pendants", "badge": "New", "description": "A single diamond inside an open heart in white gold.", "attrs": { "metal": "White gold", "purity": "18K", "weight": "1.8 g", "stone": "Diamond" } },
+      { "code": "PD-503", "name": "Pearl drop pendant", "category": "Pendants", "description": "A freshwater pearl hanging from a delicate gold bail.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "3.1 g", "stone": "Pearl" } },
+      { "code": "PD-504", "name": "Sapphire halo pendant", "category": "Pendants", "description": "A blue sapphire with a halo of tiny diamonds.", "attrs": { "metal": "White gold", "purity": "18K", "weight": "2.6 g", "stone": "Sapphire" } },
+      { "code": "CH-601", "name": "Rope chain, 20 inch", "category": "Chains", "description": "A sturdy rope chain that holds most pendants.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "10.5 g" } },
+      { "code": "CH-602", "name": "Box chain, 18 inch", "category": "Chains", "description": "Square links with a smooth, fluid drape.", "attrs": { "metal": "Gold", "purity": "22K", "weight": "7.8 g" } },
+      { "code": "CH-603", "name": "Rose gold Singapore chain", "category": "Chains", "description": "A twisted chain that catches the light from every side.", "attrs": { "metal": "Rose gold", "purity": "18K", "weight": "5.4 g" } },
+      { "code": "CH-604", "name": "Silver curb chain", "category": "Chains", "description": "A flat curb chain in sterling silver, for men and women.", "attrs": { "metal": "Silver", "purity": "925", "weight": "12 g" } }
+    ]
+  },
+  "seo": {
+    "description": "Gold, diamond and silver jewellery in Borivali West, Mumbai. Browse 24 designs with weight and purity, then send your enquiry list on WhatsApp."
+  },
+  "privacy": {}
+}

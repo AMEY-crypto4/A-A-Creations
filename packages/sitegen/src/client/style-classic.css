@@ -1,0 +1,44 @@
+/* classic: a quiet luxury boutique. Refined system serif (no web fonts), fine gold rules,
+   deep velvet hero, square-cut buttons with tracked capitals. */
+:root{--font-display:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",P052,Georgia,serif;--font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;--heading-weight:500;--heading-tracking:.004em;--radius:3px;--radius-sm:2px;--radius-lg:6px;--radius-btn:2px;--shadow-lg:0 22px 44px -28px rgba(60,24,20,.45)}
+.btn{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding-inline:1.5rem}
+.card-actions .btn{font-size:.72rem;letter-spacing:.08em;padding-inline:.5rem}
+.mbar .btn,.filters-btn{font-size:.74rem;letter-spacing:.07em;padding-inline:.6rem}
+.brand-name{font-size:1.12rem;letter-spacing:.02em}
+.eyebrow::before{content:"";width:1.75rem;height:1px;background:currentColor;flex:none}
+.section-head.center .eyebrow::after{content:"";width:1.75rem;height:1px;background:currentColor;flex:none}
+.section-head h2{font-weight:400}
+h1{font-weight:400}
+
+.hero{background:radial-gradient(110% 80% at 88% 12%,color-mix(in srgb,var(--accent-raw) 22%,transparent),transparent 62%),radial-gradient(80% 70% at 0% 100%,color-mix(in srgb,var(--primary-raw) 45%,transparent),transparent 70%),var(--deep);color:var(--on-deep)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-raw),transparent)}
+.hero h1{color:var(--on-deep);font-weight:400;letter-spacing:-.01em}
+.hero .lead{color:var(--on-deep-soft)}
+.hero .eyebrow{color:var(--accent-on-deep)}
+.hero .btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hero .btn-primary:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-raw) 30%,transparent)}
+.hero .btn-outline{background:transparent;color:var(--on-deep);border-color:var(--on-deep-soft)}
+.hero .btn-outline:hover{border-color:var(--on-deep)}
+.hero .trust{color:var(--on-deep-soft);font-weight:400;letter-spacing:.02em}
+.hero .trust li::before{background:var(--accent-on-deep)}
+
+.quick{background:var(--paper)}
+.quick strong{letter-spacing:.16em}
+.split h2{font-weight:400}
+.prose-lg p:first-child::first-letter{float:left;margin:.06em .12em 0 0;font-family:var(--font-display);font-size:3.6em;line-height:.82;color:var(--primary-ink)}
+
+.svc{background:transparent;border:0;border-top:1px solid var(--accent-raw);border-radius:0;padding:1.4rem 0 .5rem}
+.svc .num{font-size:.95rem;font-style:italic;letter-spacing:.06em}
+.svc h3{font-weight:500}
+
+.card{border-color:var(--line)}
+.card-title{font-family:var(--font-display);font-size:1.06rem;font-weight:500}
+.code{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
+.price-ask{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:.96rem;letter-spacing:.01em}
+.badge{font-size:.62rem;letter-spacing:.16em;background:var(--deep);color:var(--accent-on-deep);box-shadow:none}
+.group-title{font-weight:400}
+.chips a,.chips button{border-radius:2px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.page-head{background:var(--paper-2)}
+.panel{border-color:var(--line)}
+.faq summary{font-family:var(--font-display);font-weight:500;font-size:1.12rem}
+.footer-brand{letter-spacing:.02em}
