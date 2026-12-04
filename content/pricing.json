@@ -1,0 +1,178 @@
+{
+  "$comment": "Single source of truth for every price. The public site, the quote estimator, Studio quotes/invoices and the margin calculator all read this file. Changing a price is a one-line edit here. Decisions behind each value: docs/DECISIONS.md (P-codes).",
+  "currency": "INR",
+  "usd": {
+    "inrPerUsd": 88,
+    "note": "USD figures are an approximate reference conversion, not a live exchange rate. Final invoices are issued in INR unless agreed otherwise.",
+    "$comment": "P-27: one stated rate. Review it every few months."
+  },
+  "gstNote": "Prices exclude GST. If GST applies, it is shown as a separate line on your quote and invoice.",
+  "internal": {
+    "costRatePerHour": 300,
+    "marginFloor": 0.45,
+    "$comment": "From the owner's pricing workbook (Pricing & Margins sheet). Used only by Studio's margin calculator. Never shown publicly."
+  },
+  "packages": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "tagline": "One-page relaunch",
+      "summary": "A credible, mobile-friendly one-page site for a business that just needs to be found and contacted.",
+      "price": 7999,
+      "priceFrom": false,
+      "unit": "one-time",
+      "deliveryText": "5–7 days",
+      "estHours": 6,
+      "pages": "1",
+      "revisionRounds": 1,
+      "supportDays": 7,
+      "badge": "",
+      "cta": "Start with Starter",
+      "includes": [
+        "Modern, mobile-first single page",
+        "Enquiry form, click-to-call and WhatsApp button",
+        "Google Maps and business hours",
+        "SEO foundations: titles, descriptions, sitemap and business schema",
+        "Free help connecting your domain",
+        "1 round of revisions",
+        "7 days of free support after launch"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "tagline": "Multi-page business site",
+      "summary": "A multi-page site built to bring in enquiries, with your services, gallery and Google Business Profile set up properly.",
+      "price": 19999,
+      "priceFrom": false,
+      "unit": "one-time",
+      "deliveryText": "10–14 days",
+      "estHours": 14,
+      "pages": "Up to 6",
+      "revisionRounds": 3,
+      "supportDays": 30,
+      "badge": "Recommended",
+      "cta": "Start with Growth",
+      "includes": [
+        "Everything in Starter",
+        "Up to 6 pages (services, about, gallery, reviews, contact)",
+        "Booking or quote request form",
+        "Basic SEO setup: keywords, Search Console and per-page optimisation",
+        "Google Business Profile setup and consistency check",
+        "Photo gallery or portfolio section",
+        "3 rounds of revisions",
+        "30 days of free support after launch"
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Custom",
+      "tagline": "Bookings, payments, catalogues",
+      "summary": "For businesses that need a system, not just pages. Scoped after a free audit call; the base price covers one major system.",
+      "price": 34999,
+      "priceFrom": true,
+      "unit": "one-time",
+      "deliveryText": "3–4 weeks",
+      "estHours": 30,
+      "pages": "12+",
+      "revisionRounds": 5,
+      "supportDays": 60,
+      "badge": "",
+      "cta": "Book a free call",
+      "includes": [
+        "Everything in Growth",
+        "One major system included: online payments, appointment booking or a large catalogue",
+        "AI search visibility package included",
+        "Multi-location support",
+        "5 rounds of revisions",
+        "60 days of free support after launch"
+      ]
+    }
+  ],
+  "comparison": [
+    { "feature": "Number of pages", "starter": "1", "growth": "Up to 6", "custom": "12+" },
+    { "feature": "Mobile-first responsive design", "starter": true, "growth": true, "custom": true },
+    { "feature": "Enquiry form, click-to-call and WhatsApp button", "starter": true, "growth": true, "custom": true },
+    { "feature": "Google Maps and business hours", "starter": true, "growth": true, "custom": true },
+    { "feature": "SEO foundations (titles, sitemap, business schema)", "starter": true, "growth": true, "custom": true },
+    { "feature": "Basic SEO setup (keywords, Search Console)", "starter": "Add-on", "growth": true, "custom": true },
+    { "feature": "Google Business Profile setup", "starter": "Add-on", "growth": true, "custom": true },
+    { "feature": "Photo gallery / portfolio", "starter": false, "growth": true, "custom": true },
+    { "feature": "Booking or quote request form", "starter": false, "growth": true, "custom": true },
+    { "feature": "WhatsApp catalogue (up to 50 items)", "starter": "Add-on", "growth": "Add-on", "custom": true },
+    { "feature": "AI search visibility package", "starter": "Add-on", "growth": "Add-on", "custom": true },
+    { "feature": "Online payments / appointment system", "starter": false, "growth": "Add-on", "custom": "1 included" },
+    { "feature": "Additional language", "starter": "Add-on", "growth": "Add-on", "custom": "Add-on" },
+    { "feature": "Revision rounds included", "starter": "1", "growth": "3", "custom": "5" },
+    { "feature": "Typical delivery time", "starter": "5–7 days", "growth": "10–14 days", "custom": "3–4 weeks" },
+    { "feature": "Free post-launch support", "starter": "7 days", "growth": "30 days", "custom": "60 days" },
+    { "feature": "Source code ownership once paid in full", "starter": true, "growth": true, "custom": true }
+  ],
+  "addons": [
+    { "id": "whatsapp-catalogue", "group": "website", "name": "WhatsApp Catalogue", "description": "Up to 50 products or designs on your site, each with an 'Enquire on WhatsApp' button and an enquiry basket that sends the whole list in one message.", "price": 4999, "unit": "one-time", "estHours": 4, "availableFor": ["starter", "growth"], "popular": true },
+    { "id": "catalogue-extra-50", "group": "website", "name": "Extra 50 catalogue items", "description": "Add another 50 products or designs to your WhatsApp catalogue.", "price": 1999, "unit": "one-time", "estHours": 1.5, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "basic-seo", "group": "website", "name": "Basic SEO Setup", "description": "Keyword targeting, per-page optimisation and Google Search Console setup. Already included in Growth and Custom.", "price": 2999, "unit": "one-time", "estHours": 3, "availableFor": ["starter"], "popular": true },
+    { "id": "ai-visibility", "group": "website", "name": "AI Search Visibility", "description": "FAQ and service structured data plus answer-ready content, so AI search tools can read your business clearly. Nobody can guarantee rankings or recommendations.", "price": 3999, "unit": "one-time", "estHours": 4, "availableFor": ["starter", "growth"], "popular": true },
+    { "id": "booking", "group": "website", "name": "Booking / Appointment System", "description": "Online scheduling with calendar sync.", "price": 4999, "unit": "one-time", "estHours": 5, "availableFor": ["growth", "custom"], "popular": true },
+    { "id": "payments", "group": "website", "name": "Online Payments", "description": "Cart and checkout for up to 20 products, through a hosted payment page (we never see card details).", "price": 7999, "unit": "one-time", "estHours": 8, "availableFor": ["growth", "custom"], "popular": true },
+    { "id": "extra-page", "group": "website", "name": "Extra Page", "description": "One page beyond your package's page count.", "price": 1999, "unit": "per page", "estHours": 1.5, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "copywriting", "group": "website", "name": "Copywriting", "description": "We write the words for a page; you approve them.", "price": 1499, "unit": "per page", "estHours": 1, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "extra-revision", "group": "website", "name": "Extra Revision Round", "description": "One more round of changes beyond what your package includes.", "price": 1499, "unit": "per round", "estHours": 1, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "rush", "group": "website", "name": "Rush Delivery", "description": "Cuts delivery time roughly in half.", "price": 4999, "unit": "one-time", "estHours": 3, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "language", "group": "website", "name": "Additional Language", "description": "Each extra language (for example Hindi or Marathi), translated and localised.", "price": 3999, "unit": "per language", "estHours": 4, "availableFor": ["starter", "growth", "custom"], "popular": false },
+    { "id": "gbp", "group": "onboarding", "name": "Google Business Profile", "description": "Profile set up, categories, hours, photos and a consistency check for Maps. Google controls verification.", "price": 1999, "unit": "one-time", "estHours": 2, "availableFor": ["standalone", "starter"], "popular": false },
+    { "id": "whatsapp-business", "group": "onboarding", "name": "WhatsApp Business Setup", "description": "Business profile, greeting and away messages, quick replies and the in-app catalogue set up on your phone. The click-to-chat button on your site is already standard.", "price": 1999, "unit": "one-time", "estHours": 2, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "social-activation", "group": "onboarding", "name": "Social Media Activation", "description": "Instagram and Facebook business profiles set up and connected.", "price": 1999, "unit": "one-time", "estHours": 2, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "directory-listings", "group": "onboarding", "name": "Local Directory Listings", "description": "Justdial, Practo, Urban Company or IndiaMART: whichever fit your business. Each platform approves listings itself.", "price": 1999, "unit": "one-time", "estHours": 2, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "food-platforms", "group": "onboarding", "name": "Zomato + Swiggy Onboarding", "description": "Restaurants: menu structure and pricing advice, and we guide you through both partner sign-ups. You upload your own licence and KYC documents straight to each platform; we never collect them.", "price": 12999, "priceFrom": true, "unit": "one-time", "estHours": 10, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "logo-brand-kit", "group": "growth", "name": "Logo & Brand Kit", "description": "A proper logo plus a small set of brand colours and fonts.", "price": 3999, "unit": "one-time", "estHours": 4, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "ads-setup", "group": "growth", "name": "Meta / Google Ads Setup", "description": "One-time campaign setup. You pay the ad budget directly to Meta or Google.", "price": 4499, "unit": "one-time", "estHours": 4, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "review-setup", "group": "growth", "name": "Review Management Setup", "description": "Review-request QR and message templates, response templates and a simple monitoring routine.", "price": 1999, "unit": "one-time", "estHours": 2, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "content-calendar", "group": "growth", "name": "Social Content Calendar", "description": "A month of post ideas and templates, planned out.", "price": 2999, "unit": "one-time", "estHours": 3, "availableFor": ["standalone", "starter", "growth", "custom"], "popular": false },
+    { "id": "care-plan", "group": "monthly", "name": "Care Plan", "description": "Hosting management, backups, uptime checks and up to 30 minutes of edits a month.", "price": 799, "unit": "per month", "estHours": 1, "availableFor": ["starter", "growth", "custom"], "popular": true },
+    { "id": "growth-plan", "group": "monthly", "name": "Growth Plan", "description": "Everything in the Care Plan plus 2 hours of updates a month and a monthly performance report.", "price": 2499, "unit": "per month", "estHours": 3, "availableFor": ["starter", "growth", "custom"], "popular": false }
+  ],
+  "bundles": [
+    {
+      "id": "jeweller-showcase",
+      "industry": "jewellers",
+      "name": "Jeweller Showcase",
+      "summary": "A Growth site with a WhatsApp catalogue of up to 50 designs, filters by metal and category, and an enquiry basket.",
+      "basePackage": "growth",
+      "addons": ["whatsapp-catalogue"],
+      "price": 22999,
+      "deliveryText": "10–14 days"
+    },
+    {
+      "id": "clinic-care",
+      "industry": "clinics",
+      "name": "Clinic Care",
+      "summary": "A Growth site with doctor profiles, timings, services and WhatsApp appointment requests, plus a directory listing (for example Practo).",
+      "basePackage": "growth",
+      "addons": ["directory-listings"],
+      "price": 20999,
+      "deliveryText": "10–14 days"
+    },
+    {
+      "id": "shop-starter",
+      "industry": "shops",
+      "name": "Shop Starter",
+      "summary": "A Starter site with a WhatsApp catalogue of up to 50 products and Google Business Profile setup.",
+      "basePackage": "starter",
+      "addons": ["whatsapp-catalogue", "gbp"],
+      "price": 12999,
+      "deliveryText": "7–10 days"
+    }
+  ],
+  "terms": {
+    "depositPercent": 50,
+    "quoteValidDays": 30,
+    "invoiceDueDays": 7,
+    "notIncluded": [
+      "Domain registration and renewal (billed at cost, or you buy it in your own name)",
+      "Third-party subscriptions such as paid hosting, plugins or booking tools",
+      "Stock photos and licensed fonts, if you want them",
+      "Advertising budget (paid by you directly to Meta or Google)"
+    ]
+  }
+}

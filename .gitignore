@@ -22,3 +22,10 @@ test-results/
 Thumbs.db
 *.log
 .claude/settings.local.json
+
+# private business data: never commit (this repo is public on GitHub)
+studio-data/
+clients/
+*.sqlite
+*.sqlite-*
+*.db

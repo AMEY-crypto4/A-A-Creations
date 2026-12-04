@@ -1,0 +1,27 @@
+{
+  "name": "aa-creations",
+  "private": true,
+  "type": "module",
+  "description": "A&A Creations: public agency site, Studio (private dashboard) and the client-site generator.",
+  "engines": { "node": ">=24.11" },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev:site": "npm run dev -w @aa/site",
+    "build:site": "npm run build -w @aa/site",
+    "preview:site": "npm run preview -w @aa/site",
+    "studio": "npm run start -w @aa/studio",
+    "dev:studio": "npm run dev -w @aa/studio",
+    "sitegen": "node packages/sitegen/src/cli.ts",
+    "demos": "node packages/sitegen/src/build-demos.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

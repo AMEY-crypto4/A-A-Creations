@@ -1,0 +1,66 @@
+{
+  "$comment": "Single source of truth for A&A Creations' public business details. Everything here is PUBLIC (this repo is public on GitHub). Never put bank details, home address, PAN or client data in this file; those live only in the Studio database. Studio > Business profile edits this file. Values starting with TODO(real-content) are placeholders the owner must confirm.",
+  "brand": {
+    "name": "A&A Creations",
+    "shortName": "A&A",
+    "tagline": "We rebuild the websites you outgrew",
+    "description": "Fast, modern, mobile-first websites and WhatsApp catalogues for local businesses in India: jewellers, clinics, shops, restaurants, salons and service businesses. Fixed price, agreed before we start."
+  },
+  "owner": {
+    "displayName": "Amey",
+    "fullName": "Amey Parab",
+    "role": "Founder and developer",
+    "$comment": "fullName appears on the About page, the Grievance page and documents. Confirm before launch."
+  },
+  "contact": {
+    "email": "aacreations114119201@gmail.com",
+    "phoneE164": "+918454021541",
+    "phoneDisplay": "+91 84540 21541",
+    "whatsapp": "918454021541",
+    "whatsappDefaultMessage": "Hi A&A Creations, I'd like a free website audit for my business.",
+    "hours": "Mon–Sat, 10am–7pm IST",
+    "replyPromise": "We reply within one working day."
+  },
+  "location": {
+    "city": "Mumbai",
+    "region": "Maharashtra",
+    "country": "IN",
+    "areaServed": "India",
+    "publishStreetAddress": false,
+    "$comment": "TODO(real-content): confirm Mumbai is the base. A street address is never published unless publishStreetAddress is true and Studio holds one."
+  },
+  "site": {
+    "url": "https://aacreations.netlify.app",
+    "$comment": "TODO(real-content): switch to a custom domain once bought. Everything (canonical, sitemap, OG, JSON-LD) reads this one value."
+  },
+  "legal": {
+    "tradeName": "A&A Creations",
+    "legalName": "TODO(real-content): registered business name as on Udyam",
+    "entityType": "Sole proprietorship",
+    "udyamNumber": "TODO(real-content): UDYAM-MH-00-0000000",
+    "gstRegistered": false,
+    "gstin": "",
+    "jurisdictionCity": "Mumbai",
+    "$comment": "Udyam and GSTIN are public registration numbers and are shown on invoices and the Terms page. Keep the format exact."
+  },
+  "grievance": {
+    "officerName": "Amey Parab",
+    "officerRole": "Grievance Officer",
+    "email": "aacreations114119201@gmail.com",
+    "acknowledgeWithinDays": 2,
+    "resolveWithinDays": 30,
+    "$comment": "SPDI Rules 2011 r.5(9) (in force today) require resolution within one month. DPDP Rules 2025 r.14(3) (from 13 May 2027) allow at most 90 days. 30 days meets both."
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "linkedin": "",
+    "googleBusinessProfile": "",
+    "$comment": "Leave empty until real profiles exist. Empty values are never rendered and never put in JSON-LD sameAs."
+  },
+  "notices": {
+    "privacyNoticeVersion": "2026-12-04.v1",
+    "termsVersion": "2026-12-04.v1",
+    "cookiePolicyVersion": "2026-12-04.v1"
+  }
+}

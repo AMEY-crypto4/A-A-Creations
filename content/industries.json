@@ -1,0 +1,154 @@
+{
+  "$comment": "Industries A&A serves. Used by the public site (industry landing pages), the client-site generator (vertical presets) and Studio (lead categories, outreach templates). No statistics or outcome promises here; copy must stay factual.",
+  "industries": [
+    {
+      "id": "jewellers",
+      "name": "Jewellers",
+      "singular": "jeweller",
+      "focus": true,
+      "headline": "Show every design. Take every enquiry on WhatsApp.",
+      "intro": "Customers want to see designs before they visit. A catalogue website lets them browse by metal and category, save the pieces they like and send you the whole list on WhatsApp in one tap.",
+      "pains": [
+        "Designs are scattered across Instagram posts and WhatsApp status updates that disappear.",
+        "Customers ask 'price?' on every photo and you answer the same questions all day.",
+        "There is no single link to share that shows your shop, your designs and how to reach you."
+      ],
+      "features": [
+        "Catalogue by category (rings, necklaces, earrings, bangles) and metal (gold, silver, diamond, platinum)",
+        "Design code, purity and weight on every item; price shown or 'price on request', your choice",
+        "Enquiry basket: customers pick several designs and send one WhatsApp message with the codes",
+        "Shop timings, map, directions and certifications you already hold (for example BIS hallmarking)",
+        "You update designs from a simple spreadsheet; we publish it"
+      ],
+      "bundle": "jeweller-showcase",
+      "catalogue": {
+        "itemLabel": "design",
+        "categories": ["Rings", "Necklaces", "Earrings", "Bangles", "Pendants", "Chains"],
+        "attributes": ["metal", "purity", "weight", "stone"],
+        "priceMode": "on-request"
+      },
+      "platforms": ["Google Business Profile", "Instagram", "Justdial", "IndiaMART"]
+    },
+    {
+      "id": "clinics",
+      "name": "Clinics & doctors",
+      "singular": "clinic",
+      "focus": true,
+      "headline": "Patients find your timings, your doctors and a way to book.",
+      "intro": "Most patients check a clinic online before they call. A clear site shows who you are, when you are open and how to request an appointment, without collecting medical details on a web form.",
+      "pains": [
+        "Patients call just to ask your timings or whether the doctor is in today.",
+        "Your listing shows an old phone number or wrong hours.",
+        "There is no simple way to request an appointment outside clinic hours."
+      ],
+      "features": [
+        "Doctor profiles with qualifications and registration details you provide",
+        "Services, consultation timings and holiday notices you can change quickly",
+        "Appointment requests on WhatsApp: name and preferred time only, no medical history on the site",
+        "Map, parking and directions, and links to your Practo or Google listing",
+        "A privacy notice written for a clinic, because health data needs extra care"
+      ],
+      "bundle": "clinic-care",
+      "catalogue": {
+        "itemLabel": "service",
+        "categories": ["Consultations", "Procedures", "Tests", "Packages"],
+        "attributes": ["duration", "doctor"],
+        "priceMode": "optional"
+      },
+      "platforms": ["Google Business Profile", "Practo", "Justdial"]
+    },
+    {
+      "id": "shops",
+      "name": "Shops & retail",
+      "singular": "shop",
+      "focus": true,
+      "headline": "Your shop window, open on every phone.",
+      "intro": "A product catalogue with prices, offers and a WhatsApp order button turns 'do you have this?' messages into ready orders, without the cost of a full online store.",
+      "pains": [
+        "Customers message to ask whether an item is in stock, then never reply.",
+        "Your offers live in WhatsApp forwards that nobody can find later.",
+        "A full e-commerce store feels too expensive and too much work."
+      ],
+      "features": [
+        "Product catalogue with photos, prices, sizes and offers",
+        "Order basket that sends the full list and quantities on WhatsApp",
+        "Categories, search and 'new arrivals'",
+        "Store timings, map and home-delivery area",
+        "Upgrade to online payments later without rebuilding"
+      ],
+      "bundle": "shop-starter",
+      "catalogue": {
+        "itemLabel": "product",
+        "categories": ["New arrivals", "Best value", "Offers"],
+        "attributes": ["size", "colour"],
+        "priceMode": "shown"
+      },
+      "platforms": ["Google Business Profile", "Instagram", "Justdial"]
+    },
+    {
+      "id": "restaurants",
+      "name": "Restaurants & cafés",
+      "singular": "restaurant",
+      "focus": false,
+      "headline": "Your menu, your timings, your order button.",
+      "intro": "A fast menu site with dishes, prices and a WhatsApp order or table-booking button, plus help getting listed on the food platforms.",
+      "pains": ["Your menu is a blurry photo on Google.", "Orders only come through platforms that take a commission."],
+      "features": ["Menu with categories, veg/non-veg marks and prices", "WhatsApp ordering and table requests", "Timings, map and delivery area", "Help with Zomato and Swiggy sign-up"],
+      "bundle": "",
+      "catalogue": { "itemLabel": "dish", "categories": ["Starters", "Mains", "Breads", "Desserts", "Beverages"], "attributes": ["veg"], "priceMode": "shown" },
+      "platforms": ["Google Business Profile", "Zomato", "Swiggy"]
+    },
+    {
+      "id": "salons",
+      "name": "Salons & spas",
+      "singular": "salon",
+      "focus": false,
+      "headline": "Services, prices and bookings in one place.",
+      "intro": "A service menu with prices and a WhatsApp booking button, so customers book instead of just asking.",
+      "pains": ["Customers ask for the rate card on every chat.", "Bookings are lost when nobody answers the phone."],
+      "features": ["Service menu with durations and prices", "WhatsApp booking requests", "Gallery of your work", "Timings and map"],
+      "bundle": "",
+      "catalogue": { "itemLabel": "service", "categories": ["Hair", "Skin", "Nails", "Bridal"], "attributes": ["duration"], "priceMode": "shown" },
+      "platforms": ["Google Business Profile", "Urban Company", "Instagram"]
+    },
+    {
+      "id": "home-services",
+      "name": "Home services",
+      "singular": "home-services business",
+      "focus": false,
+      "headline": "Get called first when something breaks.",
+      "intro": "Plumbers, electricians, AC repair and pest control: a fast site with your services, service area and a one-tap call or WhatsApp button.",
+      "pains": ["Customers can't tell which areas you cover.", "Your number is hard to find on mobile."],
+      "features": ["Services and service areas", "Call and WhatsApp buttons on every screen", "Quote request form", "Google Business Profile setup"],
+      "bundle": "",
+      "catalogue": { "itemLabel": "service", "categories": ["Repairs", "Installation", "Maintenance"], "attributes": [], "priceMode": "optional" },
+      "platforms": ["Google Business Profile", "Urban Company", "Justdial"]
+    },
+    {
+      "id": "professional-services",
+      "name": "Professional services",
+      "singular": "practice",
+      "focus": false,
+      "headline": "Look as established online as you are in person.",
+      "intro": "CAs, lawyers, consultants and architects: a clear, credible site with your services, team and a consultation request form.",
+      "pains": ["Referrals look you up and find nothing.", "Your old site doesn't work on phones."],
+      "features": ["Services and team profiles", "Consultation request form", "Insights or updates section", "Google Business Profile setup"],
+      "bundle": "",
+      "catalogue": { "itemLabel": "service", "categories": [], "attributes": [], "priceMode": "optional" },
+      "platforms": ["Google Business Profile", "LinkedIn", "Justdial"]
+    },
+    {
+      "id": "education",
+      "name": "Coaching & education",
+      "singular": "institute",
+      "focus": false,
+      "headline": "Courses, batches and admissions, clearly laid out.",
+      "intro": "Coaching classes and tutors: courses, batch timings, fees and an enquiry button that reaches you on WhatsApp. Forms ask for the parent's details, not the child's.",
+      "pains": ["Parents can't find batch timings or fees.", "Enquiries arrive scattered across calls and chats."],
+      "features": ["Courses, batches and fees", "Admission enquiries on WhatsApp", "Results and faculty pages with your real data only", "Timings and map"],
+      "bundle": "",
+      "catalogue": { "itemLabel": "course", "categories": [], "attributes": ["duration", "batch"], "priceMode": "optional" },
+      "platforms": ["Google Business Profile", "Justdial", "Instagram"]
+    }
+  ]
+}

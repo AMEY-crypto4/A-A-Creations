@@ -1,0 +1,17 @@
+{
+  "name": "@aa/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared business data loaders, pricing, money, invoice/GST maths and WhatsApp helpers.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./content": "./src/content.ts",
+    "./pricing": "./src/pricing.ts",
+    "./money": "./src/money.ts",
+    "./invoice": "./src/invoice.ts",
+    "./whatsapp": "./src/whatsapp.ts",
+    "./escape": "./src/escape.ts",
+    "./types": "./src/types.ts"
+  }
+}

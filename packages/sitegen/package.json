@@ -1,0 +1,9 @@
+{
+  "name": "@aa/sitegen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Config-driven client site generator (jeweller, clinic, shop and more) with WhatsApp catalogue.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@aa/core": "1.0.0", "fflate": "0.8.3" }
+}
