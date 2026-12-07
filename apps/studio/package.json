@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch server/main.ts --dev",
+    "ui": "vite",
     "build": "vite build",
-    "start": "vite build && node server/main.ts"
+    "serve": "node server/main.ts",
+    "start": "vite build && node server/main.ts",
+    "reset-auth": "node server/reset-auth.ts"
   },
   "dependencies": {
     "@aa/core": "1.0.0",

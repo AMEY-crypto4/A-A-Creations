@@ -1,0 +1,330 @@
+/* Quote and invoice print view: an A4 sheet on screen, and only the sheet when printed (Save as PDF). */
+
+.print-page {
+  padding: 20px 24px 48px;
+  background: var(--chrome);
+  min-height: 100%;
+}
+.print-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: 210mm;
+  margin: 0 auto 14px;
+}
+
+.sheet {
+  position: relative;
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 16mm 15mm 14mm;
+  background: #fff;
+  color: #14161f;
+  box-shadow: 0 2px 14px rgba(20, 22, 31, 0.12);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.sheet .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b616e;
+  margin-bottom: 4px;
+}
+.sheet .strong {
+  font-weight: 650;
+  color: #14161f;
+}
+.sheet .pre {
+  white-space: pre-line;
+}
+.sheet .mono {
+  font-family: var(--mono);
+  font-size: 0.95em;
+}
+.sheet-small {
+  font-size: 11.5px;
+  color: #3b404c;
+}
+
+.watermark {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: 110px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(47, 95, 255, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+.watermark.void {
+  color: rgba(180, 35, 24, 0.1);
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #14161f;
+}
+.seller {
+  max-width: 55%;
+}
+.sheet-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sheet-brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #14161f;
+  letter-spacing: -0.01em;
+}
+.sheet-tagline {
+  font-size: 11.5px;
+  color: #5b616e;
+}
+.doc-meta {
+  text-align: right;
+}
+.doc-title {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #14161f;
+  margin-bottom: 8px;
+}
+.doc-meta dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  gap: 2px 12px;
+  margin: 0;
+}
+.doc-meta dt {
+  color: #5b616e;
+}
+.doc-meta dd {
+  margin: 0;
+  text-align: right;
+}
+
+.bill-to {
+  margin: 16px 0 14px;
+}
+.bill-to .subject {
+  margin-top: 10px;
+}
+.bill-to .subject .label {
+  display: inline;
+  margin-right: 6px;
+}
+
+.sheet-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-lines th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5b616e;
+  border-bottom: 1px solid #cdd1d8;
+  padding: 6px 6px;
+}
+.sheet-lines td {
+  padding: 7px 6px;
+  border-bottom: 1px solid #e3e5e8;
+  vertical-align: top;
+}
+.sheet-lines .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.sheet-lines .c-n {
+  width: 26px;
+  color: #5b616e;
+}
+
+.sheet-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+}
+.sheet-sum .words {
+  flex: 1;
+  max-width: 55%;
+}
+.sheet-totals {
+  width: 260px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-totals .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e3e5e8;
+}
+.sheet-totals .row.grand {
+  font-size: 15px;
+  font-weight: 750;
+  color: #14161f;
+  border-bottom: 2px solid #14161f;
+}
+.void-note {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.pay-box {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #cdd1d8;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+.pay-box img {
+  width: 116px;
+  height: 116px;
+  image-rendering: pixelated;
+  flex: none;
+}
+.pay-box .bank {
+  margin-top: 4px;
+}
+.sheet-notes,
+.sheet-terms {
+  margin-top: 16px;
+  break-inside: avoid;
+}
+.sheet-notes p {
+  margin: 0;
+}
+.sheet-terms ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11px;
+  color: #3b404c;
+}
+.sheet-foot {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid #e3e5e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.thanks {
+  font-weight: 650;
+  color: #14161f;
+}
+
+@media (max-width: 900px) {
+  .sheet {
+    width: 100%;
+    min-height: 0;
+    padding: 20px 18px;
+  }
+  .sheet-head,
+  .sheet-sum {
+    flex-direction: column;
+  }
+  .seller,
+  .sheet-sum .words {
+    max-width: none;
+  }
+  .doc-meta {
+    text-align: left;
+  }
+  .doc-meta dl {
+    justify-content: start;
+  }
+  .doc-meta dd {
+    text-align: left;
+  }
+  .sheet-totals {
+    width: 100%;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff;
+  }
+  .workbench {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .titlebar,
+  .sidebar,
+  .tabbar,
+  .statusbar,
+  .banner,
+  .toaster,
+  .skip-link,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+  .main,
+  .panels {
+    display: block;
+    position: static;
+    overflow: visible;
+  }
+  .panel {
+    position: static;
+    overflow: visible;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .print-page {
+    padding: 0;
+    background: #fff;
+  }
+  .sheet {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .sheet-lines tr {
+    break-inside: avoid;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
