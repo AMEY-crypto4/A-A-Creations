@@ -171,6 +171,8 @@ export interface ClientSiteSpec {
     hours?: Array<{ days: string; time: string }>;
     /** Only facts the client has confirmed, e.g. "BIS hallmarked jewellery". Never defaults. */
     trustPoints?: string[];
+    /** The client's logo, a path in the assets folder (e.g. "images/logo.svg"). Shown in the header instead of the monogram. */
+    logo?: string;
   };
   theme: {
     /** Hex colours, e.g. "#7a1f3d". Validated and adjusted for contrast by the generator. */
@@ -193,11 +195,17 @@ export interface ClientSiteSpec {
     priceMode?: PriceMode;
     categories?: string[];
     items: CatalogueItem[];
+    /** Label of the per-item WhatsApp button, e.g. "Ask on WhatsApp". Defaults to the industry wording. */
+    askLabel?: string;
   };
   seo?: {
     /** Final public URL, e.g. "https://www.sharmajewellers.in". Required for a production build. */
     siteUrl?: string;
     description?: string;
+    /** Home page title. Defaults to "<name> · <Industry> in <city>". */
+    title?: string;
+    /** Local search phrases, e.g. "gold jewellery Borivali" (meta keywords and JSON-LD). */
+    keywords?: string[];
   };
   /** The client is the Data Fiduciary for their visitors' data; A&A is the processor. */
   privacy?: {

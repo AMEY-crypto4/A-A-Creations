@@ -14,6 +14,14 @@ import profileRoutes from './profile.ts';
 import settingsRoutes from './settings.ts';
 import outreachRoutes from './outreach.ts';
 import dataRequestRoutes from './data-requests.ts';
+import sitegenRoutes from './sitegen.ts';
+import finderRoutes from './finder.ts';
+import auditRoutes from './audits.ts';
+import complianceRoutes from './compliance.ts';
+import proposalRoutes from './proposals.ts';
+import brandRoutes from './brand.ts';
+import qrRoutes from './qr.ts';
+import templateRoutes from './templates.ts';
 
 export const routeModules: Array<(r: Router) => void> = [
   authRoutes,
@@ -27,7 +35,15 @@ export const routeModules: Array<(r: Router) => void> = [
   projectRoutes,
   profileRoutes,
   settingsRoutes,
-  dataRequestRoutes
+  dataRequestRoutes,
+  sitegenRoutes,
+  finderRoutes,
+  auditRoutes,
+  complianceRoutes,
+  proposalRoutes,
+  brandRoutes,
+  qrRoutes,
+  templateRoutes
   // wave 2: add tool modules here (logo, qr, templates, audit, sitegen, compliance, proposals)
 ];
 

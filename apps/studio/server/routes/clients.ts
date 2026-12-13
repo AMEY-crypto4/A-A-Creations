@@ -9,6 +9,7 @@ import { emailField, paramId, parse, phoneField, urlField, v } from '../validate
 import { audit } from '../audit.ts';
 import { isoNow, logActivity } from '../util.ts';
 import { setStage } from '../pipeline.ts';
+import { pruneSitePhotos } from '../sitegen/repo.ts';
 import { GSTIN_RE, INDIAN_STATES, PIPELINE_STAGES } from '../../shared/constants.ts';
 import type { PipelineStage } from '../../shared/constants.ts';
 
@@ -173,6 +174,7 @@ export default function clientRoutes(r: Router): void {
       run(app.db, 'DELETE FROM clients WHERE id = ?', id);
       audit(app.db, isoNow(app), { actor: me, action: 'client_delete', targetType: 'client', targetId: id });
     });
+    pruneSitePhotos(app);
     return { ok: true };
   });
 

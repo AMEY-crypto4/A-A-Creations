@@ -1,23 +1,19 @@
-// Data requests (DPDP / SPDI rights) that arrive through the website's data-request form. The Netlify Forms
-// export mixes them with enquiries (column "form" = "data-request"); they are logged in dsr_requests, never
-// turned into leads. A withdraw-consent request also withdraws marketing consent on every lead and client
-// with the same phone or email, on their timelines. Wave 2's compliance centre lists and resolves them.
+// Data requests (DPDP / SPDI rights) that arrive through the website's data-request form, or that the owner
+// logs from email, WhatsApp or a call (Compliance centre). The Netlify Forms export mixes them with enquiries
+// (column "form" = "data-request"); they are logged in dsr_requests, never turned into leads. A
+// withdraw-consent request also withdraws marketing consent on every lead and client with the same phone or
+// email, on their timelines. server/dsr-workflow.ts works through them (export, correction, erasure, close).
 import { createHash } from 'node:crypto';
 import { all, run } from './db.ts';
 import type { AppContext } from './router.ts';
 import { isoNow, logActivity, phoneKey } from './util.ts';
 import { EMAIL_RE } from '../shared/constants.ts';
+import { DSR_TYPES, DSR_TYPE_LABEL } from '../shared/compliance.ts';
+import type { DsrChannel, DsrType } from '../shared/compliance.ts';
 
-export const DSR_TYPES = ['access', 'correction', 'erasure', 'withdraw-consent', 'nominate', 'grievance'] as const;
-export type DsrType = (typeof DSR_TYPES)[number];
-export const DSR_TYPE_LABEL: Record<DsrType, string> = {
-  access: 'Access to data',
-  correction: 'Correction',
-  erasure: 'Erasure',
-  'withdraw-consent': 'Withdraw consent',
-  nominate: 'Nominate someone',
-  grievance: 'Grievance'
-};
+// The type list and labels live in shared/compliance.ts so the UI uses the same ones.
+export { DSR_TYPES, DSR_TYPE_LABEL };
+export type { DsrType };
 
 export interface DataRequest {
   request_type: DsrType;
@@ -29,6 +25,8 @@ export interface DataRequest {
   form_name: string;
   source_page: string;
   notice_version: string;
+  /** How it arrived; imports from the website form are 'web'. */
+  channel?: DsrChannel;
 }
 
 /** "data-request", "data_request", "Data Request" -> true. */
@@ -97,13 +95,17 @@ interface Match {
   marketing_withdrawn_at: string | null;
 }
 
-function matches(rows: Match[], r: DataRequest): Match[] {
+/** Records with the same phone (last 10 digits) or the same email as the request. Never by name. */
+export function matches<T extends { phone: string; email: string }>(rows: T[], r: { phone: string; email: string }): T[] {
   const pk = phoneKey(r.phone);
-  return rows.filter((x) => (pk.length >= 7 && phoneKey(x.phone) === pk) || (!!r.email && x.email.toLowerCase() === r.email));
+  const email = r.email.trim().toLowerCase();
+  return rows.filter((x) => (pk.length >= 7 && phoneKey(x.phone) === pk) || (!!email && x.email.toLowerCase() === email));
 }
 
 export interface LoggedRequest {
   inserted: boolean;
+  /** dsr_requests id of the new row (0 when it was already logged). */
+  id: number;
   withdrawnLeads: number;
   withdrawnClients: number;
 }
@@ -116,19 +118,19 @@ export function logDataRequest(app: AppContext, r: DataRequest): LoggedRequest {
   const now = isoNow(app);
   const leads = matches(all<Match>(app.db, 'SELECT id, phone, email, consent_marketing, marketing_withdrawn_at FROM leads'), r);
   const clients = matches(all<Match>(app.db, 'SELECT id, phone, email, consent_marketing, marketing_withdrawn_at FROM clients'), r);
-  const inserted =
-    run(
-      app.db,
-      `INSERT OR IGNORE INTO dsr_requests (request_type, received_at, name, phone, email, message, form_name, source_page, notice_version, subject_hash,
-        matched_leads, matched_clients, imported_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      r.request_type, r.received_at, r.name, r.phone, r.email, r.message, r.form_name, r.source_page, r.notice_version, subjectHash(r),
-      leads.length, clients.length, now
-    ).changes > 0;
-  const out: LoggedRequest = { inserted, withdrawnLeads: 0, withdrawnClients: 0 };
+  const res = run(
+    app.db,
+    `INSERT OR IGNORE INTO dsr_requests (request_type, received_at, name, phone, email, message, form_name, source_page, notice_version, subject_hash,
+      matched_leads, matched_clients, imported_at, channel)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    r.request_type, r.received_at, r.name, r.phone, r.email, r.message, r.form_name, r.source_page, r.notice_version, subjectHash(r),
+    leads.length, clients.length, now, r.channel ?? 'web'
+  );
+  const inserted = res.changes > 0;
+  const out: LoggedRequest = { inserted, id: inserted ? res.lastInsertRowid : 0, withdrawnLeads: 0, withdrawnClients: 0 };
   if (!inserted || r.request_type !== 'withdraw-consent') return out;
   const day = r.received_at.slice(0, 10);
-  const summary = `Marketing consent withdrawn (website data request, ${day})`;
+  const summary = `Marketing consent withdrawn (${!r.channel || r.channel === 'web' ? 'website data request' : `data request by ${r.channel.replace('_', ' ')}`}, ${day})`;
   for (const l of leads) {
     if (l.marketing_withdrawn_at) continue;
     run(app.db, 'UPDATE leads SET consent_marketing = 0, marketing_withdrawn_at = ?, updated_at = ? WHERE id = ?', r.received_at, now, l.id);

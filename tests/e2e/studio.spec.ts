@@ -359,7 +359,7 @@ test('Studio: the whole business flow, at 1280, 768 and 375 px', async ({ page }
       ['40-pricing', '#/pricing', 'Price list and margins'],
       ['41-settings', '#/settings', 'Settings'],
       ['42-import', '#/leads/import', 'Import leads'],
-      ['43-coming-next', '#/tools/logo', 'Coming next']
+      ['43-logo', '#/tools/logo', 'Saved brand kits']
     ];
     for (const [name, hash, text] of pages) {
       await go(page, hash);
@@ -387,7 +387,7 @@ test('Studio: the whole business flow, at 1280, 768 and 375 px', async ({ page }
       ['53-invoices', '#/invoices', 'Invoices'],
       ['54-projects', '#/projects', 'Projects'],
       ['55-pricing', '#/pricing', 'Price list and margins'],
-      ['56-coming-next', '#/tools/logo', 'Coming next']
+      ['56-logo', '#/tools/logo', 'Saved brand kits']
     ] as const) {
       await go(page, hash);
       await expect(main(page)).toContainText(text);

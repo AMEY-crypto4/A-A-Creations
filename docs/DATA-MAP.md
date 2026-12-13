@@ -141,6 +141,7 @@ Scope: Launch and Later, per row. "Cross-border" means personal data is stored o
 | `SB3` | Supabase Storage | Supabase | Same project region (to confirm) | Project files, quote and invoice PDFs, signed DPAs. Private buckets only. | Later-P3 | **PARTIAL** |
 | `SB4` | Supabase platform logs | Supabase | Unverified | API, database and auth logs. May include request paths and IPs. Free-plan retention is short (unverified). | Later-P1 | **PARTIAL** |
 | `GP` | Google Places API | Google LLC (US) | US / global | Sends: search text, location, API key (in a header with the new API; `docs/audit/notes/03-internal-tools.md` §3). Receives: business listings, which can include a sole proprietor's name, mobile number and home address. Google keeps its own request logs. | Later-P3 | **YES** |
+| `OSM` | OpenStreetMap Nominatim (place search) and an Overpass API server (Studio "Find leads", default source) | OpenStreetMap Foundation (UK) for Nominatim; Overpass instances are run by volunteers (the default `overpass-api.de` is in Germany, unverified) | UK / EU | Sends: the area text or a map point, the category, our User-Agent `AAStudio/1.0 (local lead finder)` and the laptop's IP. Receives: map data for businesses (name, address, phone, website as mapped by volunteers; ODbL licence). No account, no key. | Later-P3 (local Studio) | **YES** (search text and IP only) |
 | `CT` | Cloudflare Turnstile | Cloudflare, Inc. (US) | Global network | Sees the visitor's IP and browser and device signals while the widget runs. Issues a token our function verifies once. We store nothing from it. | Launch | **YES** |
 | `RZ` | Razorpay (hosted checkout or payment links) | Razorpay Software Pvt. Ltd. (India) | India (RBI payment-data storage rules, as understood; unverified for A&A's account) | Payer name, email, phone and payment instrument details, held by Razorpay. A&A stores only Razorpay ids, status and amount (3g5). | Later-P3 | No (to confirm) |
 | `GH` | GitHub | GitHub, Inc. (US) | US | Code, docs and synthetic test data only. **No personal data allowed.** No remote is configured today (`docs/audit/notes/03-internal-tools.md` §3). | Launch (when a remote is added) | YES, so it must hold none |
@@ -361,6 +362,20 @@ address and rating forever with no attribution (`legacy/site-v1/netlify/function
 | LD-13 | CSV export | File on `LP` | Offline work | Same as the fields exported | No | `LP` | `O` | `RT-EXP` (30 days) | `PJ-10` (manual) | Phone and address excluded by default. Export writes an audit event. Cells starting `=`, `+`, `-`, `@` are neutralised (`docs/audit/notes/03-internal-tools.md` §4 #19). |
 | LD-14 | Handoff to the site generator | Lead id only | Prefill a site spec | `NPD` (id) | No | In memory | `O`, `CO` | None | n/a | Replaces the legacy `sessionStorage` copy of the full lead JSON (`legacy/site-v1/leads-tool.html:478`). |
 
+**As built in the local Studio (SQLite on `LP`, migration `007_lead_finder_audit.sql`).** The table above is
+the Supabase design. Today's local Studio stores:
+
+| Table | Holds | Retention | Notes |
+|---|---|---|---|
+| `finder_searches` | Category, area text or map point, radius, source (`osm` or `google`), result count, time | `RT-FIND` (30 days) | Reused for 24 hours for the same query, so a repeat search does not call the source again. |
+| `finder_results` | Each result of a search: OSM id or Google `place_id`, name, kind, address, phone, email, website, Instagram, map point | `RT-FIND` (30 days; deleted with its search) | Cache only. Not copied anywhere else unless the owner adds the result as a lead. At most 200 per search. |
+| `finder_geocodes` | Area text, the point Nominatim returned, its label | `RT-FIND` (30 days) | Saves repeat Nominatim calls. |
+| `leads` (rows the owner adds from a search) | OSM: name, phone, email, website, address and city as mapped, plus an "OpenStreetMap contributors, ODbL" note. Google: name, `place_id` (`source_ref`), the owner's area text, industry and tags only; phone, website and address are **not** copied (the owner opens the Maps listing from the link in the notes) | `RT-LEAD` | De-duplicated against leads and clients by source id, phone, website host and name plus area. Google name storage is an owner decision (see `apps/studio/docs/lead-finder-and-audit.md`). |
+| `site_audits` | Audited URL, final URL after redirects, optional lead id, score, findings (check results and plain-English text; no page content, no phone or email values), timings and sizes | With the lead (`RT-LEAD`); audits of a deleted lead keep only the URL and findings (lead id set to empty) | Page content is read in memory only. Respects robots.txt. SSRF guard (public addresses only, ports 80 and 443). |
+
+The purge runs when Find leads is opened or used: searches, their results and geocodes older than 30 days
+are deleted.
+
 Other law to check before outreach starts: TRAI's rules on unsolicited commercial calls and SMS (TCCCPR
 2018 and later amendments) and WhatsApp's own business-messaging policy. Not researched here (L-3).
 
@@ -542,6 +557,17 @@ accounts (`CL`), India region where the provider offers one.
 | email/notification sender | Recipient email or phone, message content, delivery status | Client's customers and staff | Delivery logs 30 days | Provider not chosen. Any provider is a new `CL` row and a sub-processor in the DPA. |
 | **Site generator inputs** (`CP-14`, A&A side) | Business name, category, services, colours, the client's contact (phone, WhatsApp, email, address), hours, languages, testimonial quotes with author names, gallery labels (`legacy/site-v1/site-builder.html:330-358`) | The client (A&A as Fiduciary, `LU-7a`); testimonial authors (A&A as Processor) | With the project (`RT-PRJ`); the client owns the output repo or zip | Stored in `SB1.site_specs`. Default trust points that state unchecked facts ("Licensed & experienced", `legacy/site-v1/netlify/functions/lib/site-templates.js:24`) become owner-confirmed fields. |
 
+**Site generator as built in the local Studio (SQLite on `LP`, migration `009_sitegen.sql`).** One spec per
+client project in `sites` (spec JSON: the client's business name, contact numbers, email, address, hours,
+catalogue, photo file names and alt text, real testimonials only, privacy-notice contact) and its last 20 saved
+versions in `site_versions`. Uploaded photos and logos are stored under `<STUDIO_DATA_DIR>/sites/<site id>/images/`
+(never in git) after the bytes are checked and EXIF, XMP and text metadata (camera, GPS location, comments) are
+stripped. Preview builds live in memory only (at most 8, for the signed-in session). The zip download is an
+`RT-EXP` file on `LP`. Retention `RT-SITE`: deleted with the client (database cascade), on a verified erasure request for the client
+(including a restricted erasure that keeps the business record for tax), by a retention purge that removes the
+client, or by the owner with "Delete website". The photo folder is removed right after each of these. Every save, restore, upload, delete and zip download writes an audit event (field names only, no values).
+See `apps/studio/docs/site-generator.md`.
+
 Template flag: `audience_may_include_children` (education and coaching templates) switches on a
 parental-consent flow and switches off any analytics (`DPDP-RULES.md` §B9).
 
@@ -555,6 +581,42 @@ Scope: **Later-P3.**
 | Logo and brand kit starter | Business name (may be a person's name) | Parameters only (name, style, colours), not raw SVG | Fixes the stored-XSS sink (`docs/audit/notes/03-internal-tools.md` §4 #5). Retention with the lead or client. |
 | Review-request, review-response and WhatsApp templates | Placeholders only (`[Name]`) | Templates yes; filled messages no | Messages are sent from the owner's or client's own WhatsApp or email. |
 | SEO/website audit (includes the old competitor snapshot) | A URL; page content in memory | Signals and score only (AF-20) | SSRF guard, size and time caps, robots.txt check. The legacy analyzer sends the owner's email in its User-Agent (`legacy/site-v1/netlify/functions/lib/website-analyzer.js:8`); use a contact URL instead (owner's choice). |
+
+### 3n. Compliance centre, proposals and agreements, as built in the local Studio
+
+Scope: **Later-P5** and **Later-P3**, built early in the local Studio (SQLite on `LP`, migration
+`010_compliance_proposals.sql`). Sections 3c, 3d and 3i above are the Supabase design; this is what runs
+today. Owner-only (`O`); every route needs a signed-in session. Details:
+`apps/studio/docs/compliance-and-proposals.md`.
+
+| Table or column | Holds | Retention | Notes |
+|---|---|---|---|
+| `consent_events` | Withdrawal and do-not-contact events: time, event (`marketing_withdrawn`, `do_not_contact`), channel, lead or client id, `subject_hash` (SHA-256 of the email, or of the phone digits), optional rights-request id | `RT-CON`. Not purged by Studio yet: the `consent_records` rule (48 months after consent, once the lead is gone) covers the evidence rows only. Open item for the owner. | Append-only: a trigger refuses updates. No plain contact values. |
+| `dsr_requests` new columns | `channel` (web, email, WhatsApp, phone, in person, post, other), `verified_at`, `verification_method` (`reply_from_contact`, `code_to_contact`, `known_client`), `scrubbed_at` | `RT-DSR`: name, phone, email and message cleared 12 months after closure (`scrubbed_at` set); the rest deleted 36 months after closure | ID documents are never asked for or stored. |
+| `dsr_actions` | Step log per rights request: time, action (`logged`, `status`, `verified`, `export`, `correct`, `erasure`, `withdraw`, `closed`, `reopened`), a summary with counts and record ids only, actor id | With the request (`RT-DSR`; deleted with it) | A trigger refuses updates. Corrections log field **names**, not old or new values. |
+| `breaches` | Incident: title, description, detected and aware times, role (fiduciary or processor), client id, data categories, systems, number of people affected, CERT-In flag, the time each notice was sent (CERT-In, Board first report, Board detailed report, affected people, client), extension request time, cause, mitigation, remediation, lessons, status | `RT-BRE` (rule `breaches`: 60 months after closure) | No names or contact details of affected people; counts only. Free text must not contain personal data (the form says so). |
+| `retention_runs` | Each dry run and purge: time, mode, counts per rule, total, actor id | Not purged by Studio; treat as part of the audit trail (`RT-AUD`) | A trigger refuses updates. Counts only, never record contents. |
+| `reviews` | Quarterly ISMS §8 self-review: date, items ticked, backup restore test date, notes | Not purged (no personal data) | Notes must not contain personal data. |
+| `proposals`, `proposal_versions` | Proposal number, client id, quote id, status and dates; each version's content as JSON (title, the client's problem in their words, scope, timeline, price snapshot in paise, not included, care plans, why A&A, next steps) | Accepted: with the client and project (`RT-PRJ`). Not accepted: 12 months after creation (rule `proposals`, `RT-QUO`; draft agreements go with them) | A version's content is locked by a trigger once it is marked sent; edits make a new version. The "problem" text may hold the contact's own words: keep it to the business need. |
+| `agreements` | Agreement number, proposal id, client id, status, terms JSON, acceptance (typed name, date, method, time recorded), the accepted text snapshot and its SHA-256 | With the client and project (`RT-PRJ`); contract evidence | After acceptance the row cannot be updated or deleted (triggers). The typed name is personal data: it is shown on the agreement and print view only and never written to the audit log. |
+| Setting `compliance.retention_months` | The owner's chosen months per retention rule (within each rule's minimum and maximum) | Kept | Defaults follow section 4; the owner confirms them. |
+
+Erasure from a rights request deletes matching leads and clients with no money or project history. A client
+with invoices, quotes, proposals, agreements or projects is restricted instead: contact details and notes are
+cleared, the client is marked do-not-contact and its generated websites (specs, versions, photos) are deleted;
+invoices stay under `RT-INV`. The retention purge never
+deletes invoices or payments.
+
+### 3o. Logo, QR codes and message templates, as built in the local Studio
+
+Scope: the 3m utilities, built in the local Studio (SQLite on `LP`, migration `008_brand_qr_templates.sql`).
+Owner-only (`O`); every route needs a signed-in session. Details: `apps/studio/docs/brand-qr-templates.md`.
+
+| Table | Holds | Retention | Notes |
+|---|---|---|---|
+| `brand_kits` | Optional client id, business name, logo settings JSON (name, tagline, industry, layout, icon, fonts, colours), the SVG drawn by Studio from those settings (full colour and the square avatar), times | With the client (`RT-PRJ` once it is a project, otherwise with the lead or client); client id set to empty if the client is deleted | The SVG is generated by Studio code from the settings, never uploaded markup; text is escaped and drawn as outlines. Audit log: kit id only. |
+| `qr_codes` | Optional client id and brand kit id, type, label, the fields typed (for example a UPI ID and payee name, a phone number, a vCard's name, phone, email and address, or a Wi-Fi network name and password), look options, the payload built from them, times | Kept until the owner deletes it; only the newest 200 are kept | Only saved when the owner clicks Save (the preview itself is built in the page). Fields may hold personal data and the Wi-Fi password: save only codes worth regenerating. Audit log: QR type only. |
+| `message_templates` | Built-in and owner-written template text with `{{variables}}`, category, channel, marketing or service, audience, language, draft flag, archived time | Kept (no personal data in the built-in text) | Filled messages are never stored: values from the lead or client are put in on the page and the message is sent from the owner's own WhatsApp or email. Marketing templates are refused on WhatsApp for leads and clients without a recorded opt-in, marked do-not-contact or with marketing withdrawn. |
 
 ---
 
@@ -576,11 +638,13 @@ from 13 May 2027 (`DPDP-RULES.md` §B6). Today, SPDI rule 5(4) (no longer than n
 | `RT-SES` | Studio sessions | Access token 1 hour; session at most 12 hours; idle 30 minutes | Expiry | Security | Supabase Auth; app-enforced if the setting is paid | Later-P1 |
 | `RT-LEAD` | Leads, notes, follow-ups, outreach log | 6 months after the later of creation or last outreach, if the lead never replied. A lead who replies becomes an enquiry or client. | Date rule; "not interested" moves to `RT-SUP` | Purpose (s.8(7)); floor | `PJ-03` | Later-P3 |
 | `RT-LCACHE` | Cached Places content (name, address, phone, rating) | 30 days at most, then cleared and refreshed on view | `cached_at` + 30 days | Google terms limit storage (unverified); not a reason to keep | `PJ-03` (daily) | Later-P3 |
+| `RT-FIND` | Local Studio lead-finder cache (`finder_searches`, `finder_results`, `finder_geocodes`) | 30 days, then deleted. Reused for 24 hours for the same query. | `searched_at` / `fetched_at` + 30 days | Convenience only | Studio, on each use of Find leads | Later-P3 (local Studio) |
 | `RT-SUP` | Do-not-contact and skip lists | While the Lead Finder is in use; reviewed yearly | Lead Finder retired, or yearly review | Honouring an objection (L-2) | `PJ-03` | Later-P3 |
 | `RT-CLI` | Client and contact records not needed for tax | 24 months after the later of the last project closing or the person's last inbound contact | Date rule; verified erasure request (tax fields kept under `RT-INV`) | Purpose; floor | `PJ-04` | Later-P3 |
 | `RT-QUO` | Quotes not accepted | 12 months after issue | Issue date + 12 months | Purpose | `PJ-05` | Later-P3 |
 | `RT-INV` | Invoices, tax fields (GSTIN, billing address), payment records, accepted-quote amounts | Placeholder: 8 years after the end of the financial year of the invoice. **CA to confirm** (CA-3). | End of FY + period | `LAW`: GST record-keeping (CGST Act s.36, as understood: 72 months from the due date of the annual return; not checked today) and income-tax books (s.44AA and Rule 6F, as understood; not checked today). Both only if they apply to A&A. DPDP s.8(7) allows keeping data a law requires. | `PJ-05` (yearly) | Later-P3 |
 | `RT-PRJ` | Projects, tasks, approvals, timeline, accepted quotes, DPAs, handover records | 3 years after the project closes (end of the support window) | `closed_at` + 3 years | Contract evidence. 3 years is a proposed dispute window (lawyer to confirm the limitation period, L-10). | `PJ-06` | Later-P3 |
+| `RT-SITE` | Local Studio site generator: site specs, saved versions, uploaded photos and logos (`sites`, `site_versions`, `<STUDIO_DATA_DIR>/sites/<id>/`) | The client relationship plus 1 year (support and updates to the catalogue), then deleted | End of the client relationship + 1 year; verified erasure request (deleted at once); client deleted (cascade) | Purpose (s.8(7)); the client holds its own copy in the handover zip | Manual "Delete website" in Studio; cascade on client delete | Later-P4 (local Studio) |
 | `RT-FILE` | Client-provided files and working files | 90 days after handover, or after the Care Plan ends | Handover date + 90 days | Purpose | `PJ-06` | Later-P3 |
 | `RT-LINK` | Portal links | Valid 14 days; row deleted 30 days after expiry or revocation | `expires_at` + 30 days | Security | `PJ-06` | Later-P3 |
 | `RT-AUD` | Audit log | 2 years (minimum 1 year) | `occurred_at` + 2 years | `SEC`: Rule 6(1)(c), (e) and Rule 8(3) one year (`DPDP-RULES.md` §B4, §B6); CERT-In 180 days in India (§B14) | `PJ-08` | Later-P1 |
@@ -756,3 +820,8 @@ Placeholders checked: the old placeholders `hello@aacreations.com` and `+91 XXXX
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-11-22 | First draft for owner review. |
+| 0.1 | 2026-12-08 | Added the local Studio lead finder (OpenStreetMap and optional Google Places) and website audit tables (3f, system `OSM`, `RT-FIND`). |
+| 0.1 | 2026-12-08 | Added 3n: the local Studio compliance centre (consent events, rights-request steps, breach log, retention runs, quarterly reviews) and proposals and agreements, with the `compliance.retention_months` setting. |
+| 0.1 | 2026-12-12 | Added the local Studio site generator (3l "as built" note, `RT-SITE`): specs, 20 versions and metadata-stripped photos under the Studio data folder. |
+| 0.1 | 2026-12-12 | A restricted erasure (client kept for tax) now also deletes the client's generated websites; photo folders go right after any erasure, client delete or retention purge. |
+| 0.1 | 2026-12-12 | Added 3o: the local Studio brand kits, saved QR codes and message templates (migration 008). |

@@ -10,7 +10,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': { target: 'http://127.0.0.1:4310', changeOrigin: true }
+      '/api': { target: 'http://127.0.0.1:4310', changeOrigin: true },
+      // Site generator previews are served by the API server too.
+      '/preview': { target: 'http://127.0.0.1:4310', changeOrigin: true }
     }
   },
   preview: { host: '127.0.0.1', port: 5174, strictPort: true },

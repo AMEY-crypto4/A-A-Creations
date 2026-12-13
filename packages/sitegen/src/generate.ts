@@ -159,7 +159,8 @@ export async function generateSiteWithReport(spec: ClientSiteSpec, opts: Generat
   const referenced = [
     ...items.map((i) => i.image ?? ''),
     ...(s.sections?.gallery ?? []).map((g) => g.image),
-    ...(s.sections?.team ?? []).map((t) => t.image ?? '')
+    ...(s.sections?.team ?? []).map((t) => t.image ?? ''),
+    s.business.logo ?? ''
   ].filter(Boolean);
   const images = await collectImages(referenced, opts.assetsDir);
   images.warnings.forEach(warn);

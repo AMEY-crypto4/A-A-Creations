@@ -27,23 +27,23 @@ reason. Paths are in this repo. Review with `docs/security/ISMS.md` §8 every qu
 | 5.17 | Authentication information | Yes | Password manager, scrypt hashes in Studio, recovery codes offline |
 | 5.18 | Access rights | Yes | Quarterly review of connected apps and client account access (ISMS §8) |
 | 5.19 | Information security in supplier relationships | Yes | Supplier register with data/region/exit plan |
-| 5.20 | Addressing security within supplier agreements | Partly | Rely on providers' standard terms (Netlify, GitHub, Google); A&A's own DPA for clients (Studio template) |
+| 5.20 | Addressing security within supplier agreements | Partly | Rely on providers' standard terms (Netlify, GitHub, Google); A&A's own DPA for clients (Studio: Compliance, Documents; template awaiting lawyer review) |
 | 5.21 | Managing security in the ICT supply chain | Yes | Pinned npm versions, lockfile, Dependabot, no CDNs |
 | 5.22 | Monitoring and change management of supplier services | Partly | Re-check free-tier limits each phase (`docs/research/FREE-TIER-AND-STACK.md`) |
 | 5.23 | Information security for use of cloud services | Yes | MFA, least privilege, region recorded, exit plan per supplier |
-| 5.24 | Incident management planning and preparation | Yes | `docs/INCIDENT-RESPONSE.md` |
+| 5.24 | Incident management planning and preparation | Yes | `docs/INCIDENT-RESPONSE.md`; Studio breach log (Compliance, Breach log) |
 | 5.25 | Assessment and decision on security events | Yes | Incident plan step 3 |
-| 5.26 | Response to information security incidents | Yes | Incident plan steps 2–5 and templates |
-| 5.27 | Learning from incidents | Yes | Incident plan step 6; risk register update |
+| 5.26 | Response to information security incidents | Yes | Incident plan steps 2–5 and templates; Studio breach log with live notice clocks (CERT-In 6 h, client 24 h, Board from 13 May 2027) and templates filled from the record |
+| 5.27 | Learning from incidents | Yes | Incident plan step 6; risk register update; Studio will not close an incident without lessons |
 | 5.28 | Collection of evidence | Yes | Incident plan step 7 (180 days minimum) |
 | 5.29 | Information security during disruption | Yes | ISMS §6.9 |
 | 5.30 | ICT readiness for business continuity | Partly | Backups + GitHub + Netlify history; restore tested quarterly (record dates) |
 | 5.31 | Legal, statutory, regulatory and contractual requirements | Yes | `docs/research/DPDP-RULES.md`, `docs/COMPLIANCE.md`, Terms |
 | 5.32 | Intellectual property rights | Yes | Self-hosted OFL fonts, own illustrations, no copied employer code; licences in client handover README |
 | 5.33 | Protection of records | Yes | Invoices kept per tax rules; Studio audit log append-only; backups |
-| 5.34 | Privacy and protection of PII | Yes | DATA-MAP, consent records, rights-request flow, retention purge (Studio) |
+| 5.34 | Privacy and protection of PII | Yes | DATA-MAP, consent records, rights-request flow, retention purge (Studio Compliance centre, `apps/studio/docs/compliance-and-proposals.md`) |
 | 5.35 | Independent review of information security | Partly | Optional yearly external review (ISMS §9) |
-| 5.36 | Compliance with policies, rules and standards | Yes | Quarterly checklist (ISMS §8) |
+| 5.36 | Compliance with policies, rules and standards | Yes | Quarterly checklist (ISMS §8), recorded with last-done dates in Studio (Compliance, Overview) |
 | 5.37 | Documented operating procedures | Yes | READMEs for site, Studio, sitegen; backup/restore and deploy steps |
 
 ## 6. People controls (8)
@@ -91,7 +91,7 @@ reason. Paths are in this repo. Review with `docs/security/ISMS.md` §8 every qu
 | 8.7 | Protection against malware | Yes | Microsoft Defender; no downloads from untrusted sources; image type/size checks in sitegen |
 | 8.8 | Management of technical vulnerabilities | Yes | Dependabot (`.github/dependabot.yml`), `npm audit`, update cadence |
 | 8.9 | Configuration management | Yes | All config in git (`netlify.toml`, headers, pinned versions) |
-| 8.10 | Information deletion | Yes | Studio retention purge and erasure workflow; logged |
+| 8.10 | Information deletion | Yes | Studio retention purge and erasure workflow: dry run or preview first, then a short-lived confirm token; audit-logged with counts and ids only |
 | 8.11 | Data masking | Partly | Consent records store hashed identifiers; logs avoid plain personal data |
 | 8.12 | Data leakage prevention | Partly | `.gitignore` for `studio-data/`, `private/`, `.env`; CSV formula neutralising; no analytics/trackers |
 | 8.13 | Information backup | Yes | Daily Studio backups, 30 kept, off-site weekly copy |

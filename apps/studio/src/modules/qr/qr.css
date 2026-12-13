@@ -1,0 +1,106 @@
+/* QR codes. Uses the app.css variables; nothing here overrides shared classes. */
+.qr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.qr-fieldset {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  min-width: 0;
+}
+.qr-fieldset legend {
+  padding: 0 6px;
+  font-weight: 650;
+  font-size: 13.5px;
+}
+.qr-stage {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qr-preview {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  text-align: center;
+}
+.qr-preview img {
+  width: min(100%, 320px);
+  height: auto;
+  box-shadow: var(--shadow);
+}
+.qr-payload {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  background: var(--chrome);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  max-height: 72px;
+  overflow: auto;
+}
+.qr-note {
+  margin: 10px 0 0;
+}
+.qr-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qr-save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.qr-colour {
+  display: flex;
+  gap: 6px;
+}
+.qr-colour input[type='color'] {
+  width: 40px;
+  min-width: 40px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.qr-row-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+.qr-row-actions .btn + .btn {
+  margin-left: 6px;
+}
+@media (max-width: 1100px) {
+  .qr-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qr-stage {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .qr-save {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qr-preview {
+    min-height: 220px;
+  }
+}

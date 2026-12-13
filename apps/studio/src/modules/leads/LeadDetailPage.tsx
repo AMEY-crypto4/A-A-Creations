@@ -38,6 +38,7 @@ import type { Activity, Lead } from '../../types.ts';
 import type { PageProps } from '../types.ts';
 import { STATUS_TONE } from './LeadsPage.tsx';
 import { PRIORITY_TONE } from '../home/TodayList.tsx';
+import { LeadAuditCard } from '../audit/LeadAuditCard.tsx';
 
 interface LeadValues {
   business_name: string;
@@ -443,6 +444,7 @@ export function LeadDetailPage({ params }: PageProps) {
               ) : null}
             </dl>
           </section>
+          <LeadAuditCard leadId={lead.id} website={lead.website} />
           <section className="card" aria-labelledby="h-consent">
             <h2 className="section-title" id="h-consent">
               Consent

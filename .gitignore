@@ -25,7 +25,7 @@ Thumbs.db
 
 # private business data: never commit (this repo is public on GitHub)
 studio-data/
-clients/
+/clients/
 *.sqlite
 *.sqlite-*
 *.db

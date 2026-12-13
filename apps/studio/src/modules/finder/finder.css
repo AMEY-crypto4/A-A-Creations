@@ -1,0 +1,80 @@
+/* Find leads page. Uses the app.css variables; layout only. */
+
+.finder-form {
+  margin-bottom: 14px;
+}
+.finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 14px;
+  align-items: start;
+}
+.finder-point {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.finder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.finder-actions .field {
+  margin: 0;
+}
+.finder-form > .small {
+  margin: 10px 0 0;
+}
+.finder-results {
+  margin: 18px 0;
+}
+.finder-results .card-head {
+  flex-wrap: wrap;
+}
+.finder-results .card-head h2 {
+  margin: 0;
+}
+.finder-filters .field {
+  margin: 0;
+}
+.finder-table .finder-check {
+  width: 36px;
+  text-align: center;
+}
+.finder-table input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.finder-site {
+  overflow-wrap: anywhere;
+}
+.finder-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+.finder-attribution a {
+  color: var(--accent-ink);
+}
+.finder-recent li {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.finder-recent .btn[aria-current='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+@media (max-width: 760px) {
+  .finder-table {
+    min-width: 640px;
+  }
+  .finder-foot .btn {
+    width: 100%;
+  }
+}

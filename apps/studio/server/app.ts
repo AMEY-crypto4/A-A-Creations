@@ -12,6 +12,7 @@ import { checkCsrf, checkHost, setSecurityHeaders } from './security.ts';
 import { checkSession, clearSessionCookie, cookieName, readCookie } from './auth/sessions.ts';
 import { serveStatic } from './static.ts';
 import { registerRoutes } from './routes/index.ts';
+import { handlePreview } from './sitegen/preview.ts';
 
 export interface StudioApp {
   ctx: AppContext;
@@ -156,6 +157,12 @@ export function createApp(config: StudioConfig): StudioApp {
     }
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       await handleApi(req, res, url);
+      return;
+    }
+    // Site generator preview (/preview/<siteId>/<token>/<path>): token bound to a live session, served with the
+    // generated site's CSP plus `sandbox`. See server/sitegen/preview.ts. Before the dev check so Vite can proxy it.
+    if (url.pathname.startsWith('/preview/')) {
+      handlePreview(ctxBase, req, res, url);
       return;
     }
     if (config.dev) {

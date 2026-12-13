@@ -34,6 +34,7 @@ button{font:inherit;color:inherit}
 .header-row{display:flex;align-items:center;gap:.75rem;min-height:4rem}
 .brand{display:flex;align-items:center;gap:.65rem;margin-right:auto;min-width:0;color:var(--ink);text-decoration:none;padding-block:.4rem}
 .brand img{width:2.25rem;height:2.25rem;flex:none}
+.brand img.brand-logo{width:auto;max-width:9rem;object-fit:contain;border-radius:0}
 .brand-name{font-family:var(--font-display);font-weight:var(--heading-weight);font-size:1.02rem;line-height:1.15;letter-spacing:var(--heading-tracking)}
 .nav-main{display:none}
 .nav-main ul{display:flex;gap:1.6rem}

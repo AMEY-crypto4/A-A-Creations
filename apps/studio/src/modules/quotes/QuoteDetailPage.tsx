@@ -214,6 +214,9 @@ export function QuoteDetailPage({ params }: PageProps) {
             <Link to={`/quotes/${q.id}/print`} className="btn">
               <Icon name="print" /> Print / PDF
             </Link>
+            <Link to={`/tools/proposals/new?client=${client.id}&quote=${q.id}`} className="btn">
+              <Icon name="proposals" /> Proposal
+            </Link>
             <WhatsAppButton phone={client.phone} label="Send on WhatsApp" message={quoteMessage(catalog, { name, number: q.number, title: q.title, total: q.total, validUntil: q.valid_until })} />
           </>
         }

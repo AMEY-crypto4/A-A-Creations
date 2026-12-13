@@ -1,0 +1,105 @@
+/* Message templates. Uses the app.css variables; nothing here overrides shared classes. */
+.tpl-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+  gap: 16px;
+  align-items: start;
+}
+.tpl-filters {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tpl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.tpl-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tpl-item:hover {
+  background: var(--chrome);
+}
+.tpl-item.selected {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.tpl-item-title {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.tpl-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tpl-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.tpl-preview {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+.tpl-subject {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tpl-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.tpl-vars {
+  margin: 12px 0;
+}
+.tpl-vars summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.tpl-vars ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 12px;
+}
+.tpl-vars li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 1000px) {
+  .tpl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tpl-list {
+    max-height: 340px;
+  }
+}

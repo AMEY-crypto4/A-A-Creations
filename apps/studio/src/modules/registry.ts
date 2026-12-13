@@ -19,6 +19,27 @@ import { ProfilePage } from './profile/ProfilePage.tsx';
 import { PricingPage } from './profile/PricingPage.tsx';
 import { SettingsPage } from './settings/SettingsPage.tsx';
 import { comingNext } from './coming/ComingNext.tsx';
+import { FinderPage } from './finder/FinderPage.tsx';
+import { AuditPage } from './audit/AuditPage.tsx';
+import { AuditReportPage } from './audit/AuditReportPage.tsx';
+import { AuditPrintPage } from './audit/AuditPrintPage.tsx';
+import { CompliancePage } from './compliance/CompliancePage.tsx';
+import { RequestDetailPage } from './compliance/RequestDetailPage.tsx';
+import { BreachDetailPage } from './compliance/BreachDetailPage.tsx';
+import { DocumentPrintPage } from './compliance/DocumentPrintPage.tsx';
+import { ProposalsPage } from './proposals/ProposalsPage.tsx';
+import { ProposalNewPage } from './proposals/ProposalNewPage.tsx';
+import { ProposalDetailPage } from './proposals/ProposalDetailPage.tsx';
+import { ProposalPrintPage } from './proposals/ProposalPrintPage.tsx';
+import { AgreementPage } from './proposals/AgreementPage.tsx';
+import { AgreementPrintPage } from './proposals/AgreementPrintPage.tsx';
+import { SitesPage } from './sitegen/SitesPage.tsx';
+import { SiteNewPage } from './sitegen/SiteNewPage.tsx';
+import { SiteEditorPage } from './sitegen/SiteEditorPage.tsx';
+import { LogoPage } from './logo/LogoPage.tsx';
+import { LogoKitPage } from './logo/LogoKitPage.tsx';
+import { QrPage } from './qr/QrPage.tsx';
+import { TemplatesPage } from './templates/TemplatesPage.tsx';
 
 export const modules: StudioModule[] = [
   // ------------------------------------------------------------------ Work
@@ -36,6 +57,7 @@ export const modules: StudioModule[] = [
       { path: '/leads/:id', component: LeadDetailPage, title: 'Lead' }
     ]
   },
+  { id: 'finder', title: 'Find leads', icon: 'finder', group: 'Work', route: '/finder', component: FinderPage },
   {
     id: 'clients',
     title: 'Clients',
@@ -95,43 +117,78 @@ export const modules: StudioModule[] = [
   { id: 'pricing', title: 'Price list & margins', icon: 'pricing', group: 'Business', route: '/pricing', component: PricingPage },
 
   // ------------------------------------------------------------------ Tools (wave 2 replaces these placeholders)
-  comingNext({
+  {
     id: 'logo',
     title: 'Logo & brand kit',
     icon: 'logo',
+    group: 'Tools',
     route: '/tools/logo',
-    description: 'Simple wordmark logos, colour palettes and a downloadable brand kit for each client.'
-  }),
-  comingNext({ id: 'qr', title: 'QR codes', icon: 'qr', route: '/tools/qr', description: 'QR codes for menus, reviews, WhatsApp and UPI, as print-ready PNG and SVG.' }),
-  comingNext({
+    component: LogoPage,
+    routes: [{ path: '/tools/logo/:id', component: LogoKitPage, title: 'Brand kit' }],
+    description: 'Vector logos with industry colours, contrast checks and a downloadable brand kit for each client.'
+  },
+  { id: 'qr', title: 'QR codes', icon: 'qr', group: 'Tools', route: '/tools/qr', component: QrPage, description: 'UPI, WhatsApp, review, Wi-Fi and contact QR codes as PNG, SVG and print sheets.' },
+  {
     id: 'templates',
     title: 'Message templates',
     icon: 'templates',
+    group: 'Tools',
     route: '/tools/templates',
-    description: 'Reusable WhatsApp and email messages with client fields filled in.'
-  }),
-  comingNext({
+    component: TemplatesPage,
+    description: 'Reusable WhatsApp and email messages with client fields filled in and consent checked.'
+  },
+  {
     id: 'audit',
     title: 'Website audit',
     icon: 'audit',
+    group: 'Tools',
     route: '/tools/audit',
-    description: 'Free website audits and a Google Places finder for local businesses (needs GOOGLE_PLACES_API_KEY).'
-  }),
-  comingNext({ id: 'sitegen', title: 'Site generator', icon: 'sitegen', route: '/tools/sitegen', description: 'Build client sites from a spec with @aa/sitegen and preview them.' }),
-  comingNext({
+    component: AuditPage,
+    routes: [
+      { path: '/tools/audit/:id', component: AuditReportPage, title: 'Audit report' },
+      { path: '/tools/audit/:id/print', component: AuditPrintPage, title: 'Audit print' }
+    ]
+  },
+  {
+    id: 'sitegen',
+    title: 'Site generator',
+    icon: 'sitegen',
+    group: 'Tools',
+    route: '/tools/sitegen',
+    component: SitesPage,
+    routes: [
+      { path: '/tools/sitegen/new', component: SiteNewPage, title: 'New website' },
+      { path: '/tools/sitegen/:id', component: SiteEditorPage, title: 'Website' }
+    ]
+  },
+  {
     id: 'compliance',
     title: 'Compliance',
     icon: 'compliance',
+    group: 'Tools',
     route: '/tools/compliance',
-    description: 'DPDP consent records, data requests and retention reminders in one place.'
-  }),
-  comingNext({
+    component: CompliancePage,
+    routes: [
+      { path: '/tools/compliance/requests/:id', component: RequestDetailPage, title: 'Rights request' },
+      { path: '/tools/compliance/breaches/:id', component: BreachDetailPage, title: 'Incident' },
+      { path: '/tools/compliance/documents/:kind/print', component: DocumentPrintPage, title: 'Compliance document' }
+    ]
+  },
+  {
     id: 'proposals',
     title: 'Proposals & agreements',
     icon: 'proposals',
+    group: 'Tools',
     route: '/tools/proposals',
-    description: 'Proposals from accepted quotes and simple service agreements to print or sign.'
-  }),
+    component: ProposalsPage,
+    routes: [
+      { path: '/tools/proposals/new', component: ProposalNewPage, title: 'New proposal' },
+      { path: '/tools/proposals/agreements/:id', component: AgreementPage, title: 'Agreement' },
+      { path: '/tools/proposals/agreements/:id/print', component: AgreementPrintPage, title: 'Agreement print' },
+      { path: '/tools/proposals/:id', component: ProposalDetailPage, title: 'Proposal' },
+      { path: '/tools/proposals/:id/print', component: ProposalPrintPage, title: 'Proposal print' }
+    ]
+  },
 
   // ------------------------------------------------------------------ System
   { id: 'settings', title: 'Settings', icon: 'settings', group: 'System', route: '/settings', component: SettingsPage }

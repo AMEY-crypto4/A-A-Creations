@@ -76,6 +76,7 @@ left out of the page (no empty headings, no invented content).
 | `business.email`, `address`, `city`, `mapsUrl` | Contact panel. Without `mapsUrl` the Directions link searches Google Maps for the address and city. |
 | `business.hours` | `[{ days, time }]`, shown as a table and in the quick facts strip. |
 | `business.trustPoints` | Only facts the client confirmed (for example "BIS hallmarked jewellery"). Never filled in by the generator. |
+| `business.logo` | Optional logo in the assets folder (e.g. `images/logo.svg`, PNG/JPEG/WebP/SVG). Shown in the header instead of the monogram and used as the JSON-LD `logo`. |
 | `theme.primary` / `theme.accent` | Hex colours. The generator derives every other colour and adjusts them until text reaches WCAG AA (4.5:1) on its background. |
 | `theme.style` | `classic` (system serif, deep hero, tracked capitals), `modern` (Bricolage Grotesque + Instrument Sans) or `warm` (rounded, soft panels). Default per industry. |
 | `sections.services` | `[{ title, description }]`. |
@@ -85,6 +86,7 @@ left out of the page (no empty headings, no invented content).
 | `sections.faq` | `[{ q, a }]`, rendered as `<details>`. |
 | `catalogue.enabled` / `items` | The catalogue page exists only when enabled and there is at least one item. |
 | `catalogue.itemLabel` | Singular word for items ("design", "service", "product"). |
+| `catalogue.askLabel` | Optional text of the per-item WhatsApp button (max 30), e.g. "Ask on WhatsApp". Defaults to the industry wording. |
 | `catalogue.priceMode` | `shown` (prices everywhere), `on-request` (prices never leave the generator, not even in data attributes or `catalogue.csv`) or `optional` (shown where an item has one). |
 | `catalogue.categories` | Display order of categories. Categories not listed follow in order of appearance. |
 | `items[].code` | Unique (case-insensitive), letters, digits, `- _ .`, max 24. Sent in every enquiry. |
@@ -94,6 +96,8 @@ left out of the page (no empty headings, no invented content).
 | `items[].badge`, `inStock`, `description`, `imageAlt` | As named. `inStock: false` shows "Out of stock". |
 | `seo.siteUrl` | Final public address. Required for production. |
 | `seo.description` | Meta description and hero lead. |
+| `seo.title` | Optional home page title (max 70). Defaults to name, industry and city. Other pages keep their own titles. |
+| `seo.keywords` | Optional local search phrases (up to 10, max 60 each), output as meta keywords and JSON-LD `keywords`. |
 | `privacy.fiduciaryName`, `contactEmail`, `grievanceOfficer` | Used in the privacy notice. Default to the business name and email. |
 
 Example (trimmed from `demos/jeweller.json`):

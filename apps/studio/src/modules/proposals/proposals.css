@@ -1,0 +1,265 @@
+/* Proposals and service agreements. Builds on the app.css and print.css variables and classes; only
+   proposal-specific pieces live here (prefix pp-). */
+
+/* Editor */
+.pp-editor {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pp-editor > .card {
+  margin: 0;
+}
+.pp-editor .field + .field,
+.pp-editor .field + .pp-milestones,
+.pp-editor .pp-milestones + .field,
+.pp-editor .field + .pp-care,
+.pp-editor .pp-care + .field {
+  margin-top: 12px;
+}
+.pp-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.pp-milestones .field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.pp-milestone {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+  width: 100%;
+}
+.pp-care {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pp-care .hint {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 24px;
+}
+.pp-totals {
+  margin-top: 10px;
+}
+.pp-accept-date {
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.pp-accept-date input {
+  width: auto;
+}
+.pp-link {
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.pp-hash {
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.pp-notice {
+  font-size: 11px;
+  color: #3b404c;
+  border: 1px solid #cdd1d8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 12px 0 0;
+}
+
+/* Proposal print sheet */
+.pp-sheet h1,
+.pp-sheet h2,
+.pp-sheet h3 {
+  color: #14161f;
+}
+.pp-cover-title {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  margin: 6px 0 14px;
+}
+.pp-block {
+  margin-top: 14px;
+  break-inside: avoid;
+}
+.pp-block ul,
+.pp-block ol,
+.pp-accept ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.pp-block li + li,
+.pp-accept li + li {
+  margin-top: 2px;
+}
+.pp-quote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid #2f5fff;
+  background: #f6f7f4;
+  font-style: italic;
+  white-space: pre-line;
+}
+.pp-when {
+  text-align: right;
+  white-space: nowrap;
+  color: #3b404c;
+}
+.pp-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 24px;
+}
+.pp-accept {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #cdd1d8;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+.pp-accept img {
+  width: 110px;
+  height: 110px;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+/* Agreement clauses (page and print) */
+.pp-clauses .strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+.pp-parties {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 12px 0;
+}
+.pp-parties .label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.pp-clause-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.pp-clause-list > li {
+  break-inside: avoid-page;
+}
+.pp-clause-list > li + li {
+  margin-top: 12px;
+}
+.pp-clause-list h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+.pp-clause-list p {
+  margin: 0 0 6px;
+}
+.pp-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.sheet .pp-n,
+.sheet .pp-parties .label {
+  color: #5b616e;
+}
+.sheet .pp-clause-list h3 {
+  font-size: 13px;
+}
+
+/* Signature blocks */
+.pp-signatures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  break-inside: avoid;
+}
+.pp-sign-line {
+  height: 40px;
+  border-bottom: 1px solid #14161f;
+  margin: 8px 0 6px;
+}
+.pp-accepted {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid #136b3e;
+  border-radius: 6px;
+  background: #e6f4ec;
+  color: #14161f;
+}
+.pp-box {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #14161f;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+
+@media (max-width: 760px) {
+  .pp-milestone {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pp-milestone .field:nth-child(2) {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+  .pp-two,
+  .pp-parties,
+  .pp-signatures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pp-accept {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pp-accept-date {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .pp-two,
+  .pp-parties,
+  .pp-signatures {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Links next to plain text must not rely on colour alone (WCAG 1.4.1). */
+.pp-links a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

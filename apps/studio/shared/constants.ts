@@ -15,13 +15,15 @@ export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
   lost: 'Lost'
 };
 
-export const LEAD_SOURCES = ['walk_in', 'referral', 'instagram', 'google_maps', 'website_form', 'cold_call', 'whatsapp', 'other'] as const;
+// 'osm' (OpenStreetMap, from Find leads) needs migration 007, which widened the leads.source CHECK.
+export const LEAD_SOURCES = ['walk_in', 'referral', 'instagram', 'google_maps', 'osm', 'website_form', 'cold_call', 'whatsapp', 'other'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 export const LEAD_SOURCE_LABEL: Record<LeadSource, string> = {
   walk_in: 'Walk-in',
   referral: 'Referral',
   instagram: 'Instagram',
   google_maps: 'Google Maps',
+  osm: 'OpenStreetMap',
   website_form: 'Website form',
   cold_call: 'Cold call',
   whatsapp: 'WhatsApp',

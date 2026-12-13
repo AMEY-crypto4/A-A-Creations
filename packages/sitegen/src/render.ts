@@ -177,6 +177,8 @@ interface PageOpts {
   mbar: SafeHtml;
   dialogs?: SafeHtml;
   jsonLd?: unknown;
+  /** Home page only: seo.keywords as a meta keywords tag. */
+  keywords?: string[];
   /** '' for relative links; '/' style prefix for 404 pages on production hosts. */
   root?: string;
 }
@@ -202,7 +204,8 @@ function head(ctx: Ctx, o: PageOpts, root: string): SafeHtml {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${metaCsp ? html`<meta http-equiv="Content-Security-Policy" content="${CSP}">\n` : ''}<title>${o.title}</title>
 <meta name="description" content="${o.description}">
-${ctx.noindex || o.current === '404' ? html`<meta name="robots" content="noindex, nofollow">\n` : ''}<meta name="referrer" content="strict-origin-when-cross-origin">
+${o.keywords?.length ? html`<meta name="keywords" content="${o.keywords.join(', ')}">
+` : ''}${ctx.noindex || o.current === '404' ? html`<meta name="robots" content="noindex, nofollow">\n` : ''}<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="${ctx.palette.style === 'classic' ? ctx.palette.deep : ctx.palette.paper}">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
@@ -225,6 +228,12 @@ function firstPhotoUrl(ctx: Ctx): string {
   return candidates[0] ? ctx.siteUrl + encodePath(candidates[0]) : '';
 }
 
+/** Encoded path of the client's logo when it was copied into the site, or ''. */
+function logoSrc(ctx: Ctx): string {
+  const logo = ctx.spec.business.logo;
+  return logo && ctx.images.has(logo) ? encodePath(logo) : '';
+}
+
 function demoBanner(ctx: Ctx): SafeHtml {
   if (!ctx.demo) return raw('');
   const singular = ctx.industry?.singular ?? 'business';
@@ -244,7 +253,7 @@ function header(ctx: Ctx, o: PageOpts, root: string): SafeHtml {
     : '';
   return html`<header class="site-header">
 <div class="wrap header-row">
-<a class="brand" href="${root}index.html"><img src="${root}favicon.svg" alt="" width="36" height="36"><span class="brand-name">${s.business.name}</span></a>
+<a class="brand" href="${root}index.html">${logoSrc(ctx) ? html`<img class="brand-logo" src="${root}${logoSrc(ctx)}" alt="" height="36">` : html`<img src="${root}favicon.svg" alt="" width="36" height="36">`}<span class="brand-name">${s.business.name}</span></a>
 <nav class="nav-main" aria-label="Main"><ul>${items.map(link)}</ul></nav>
 ${basketBtn}${greet ? html`<a class="btn btn-primary header-cta" href="${greet}" target="_blank" rel="noopener">${icon('wa')}${ctaLabel}</a>` : ''}
 <details class="menu"><summary>${icon('menu')}Menu</summary><nav class="menu-panel" aria-label="Menu"><ul>${items.map(link)}<li><a href="${root}privacy.html"${o.current === 'privacy' ? raw(' aria-current="page"') : ''}>Privacy</a></li></ul></nav></details>
@@ -337,7 +346,10 @@ export function jsonLd(ctx: Ctx): Record<string, unknown> {
     data.url = ctx.siteUrl;
     const photo = firstPhotoUrl(ctx);
     if (photo) data.image = photo;
+    const logo = logoSrc(ctx);
+    if (logo) data.logo = ctx.siteUrl + logo;
   }
+  if (s.seo?.keywords?.length) data.keywords = s.seo.keywords.join(', ');
   if (b.phoneE164) data.telephone = b.phoneE164;
   if (b.email) data.email = b.email;
   if (b.address || b.city) {
@@ -500,7 +512,7 @@ ${b.trustPoints?.length ? html`<ul class="trust" aria-label="Why choose us">${b.
     : html`<span id="visit"></span>`;
 
   const industryName = ctx.industry ? capitalise(ctx.industry.singular) : '';
-  const title = b.city && industryName ? `${b.name} · ${industryName} in ${b.city}` : b.tagline ? `${b.name} · ${b.tagline}` : b.name;
+  const title = s.seo?.title || (b.city && industryName ? `${b.name} · ${industryName} in ${b.city}` : b.tagline ? `${b.name} · ${b.tagline}` : b.name);
   const description = (s.seo?.description || [b.tagline, b.about?.split(/\n/)[0]].filter(Boolean).join('. ')).slice(0, 300) || b.name;
   return renderPage(ctx, {
     file: 'index.html',
@@ -508,6 +520,7 @@ ${b.trustPoints?.length ? html`<ul class="trust" aria-label="Why choose us">${b.
     description,
     current: 'home',
     jsonLd: jsonLd(ctx),
+    keywords: s.seo?.keywords,
     body: html`${hero}${quickHtml}${about}${services}${highlights}${appointment}${team}${gallery}${testimonials}${faq}${visit}`,
     mbar: mobileBar(ctx, 'home')
   });
@@ -531,7 +544,7 @@ ${meta ? html`<p class="meta">${meta}</p>` : ''}${priceHtml(ctx, v)}${it.inStock
 ${it.description ? html`<p class="desc">${it.description}</p>` : ''}
 ${keys.length ? html`<dl data-full-attrs hidden>${keys.map((k) => html`<div><dt>${capitalise(k)}</dt><dd>${attrs[k] ?? ''}</dd></div>`)}</dl>` : ''}
 ${ctx.basketOn ? html`<p class="in-list" data-in-list hidden></p>` : ''}
-${ctx.basketOn || v.waHref ? html`<div class="card-actions">${ctx.basketOn ? html`<button type="button" class="btn btn-primary btn-add" data-add="${it.code}" aria-label="${ctx.preset.addLabel}: ${it.name}" hidden>${icon('plus')}<span data-add-label="${ctx.preset.addLabel}">${ctx.preset.addLabel}</span></button>` : ''}${v.waHref ? html`<a class="btn btn-outline btn-wa" data-wa-item href="${v.waHref}" target="_blank" rel="noopener">${icon('wa')}<span class="wa-label">${ctx.preset.appointment ? 'Request' : 'Enquire'}</span><span class="sr-only"> about ${it.name} on WhatsApp</span></a>` : ''}</div>` : ''}
+${ctx.basketOn || v.waHref ? html`<div class="card-actions">${ctx.basketOn ? html`<button type="button" class="btn btn-primary btn-add" data-add="${it.code}" aria-label="${ctx.preset.addLabel}: ${it.name}" hidden>${icon('plus')}<span data-add-label="${ctx.preset.addLabel}">${ctx.preset.addLabel}</span></button>` : ''}${v.waHref ? html`<a class="btn btn-outline btn-wa" data-wa-item href="${v.waHref}" target="_blank" rel="noopener">${icon('wa')}<span class="wa-label">${ctx.spec.catalogue?.askLabel || (ctx.preset.appointment ? 'Request' : 'Enquire')}</span><span class="sr-only"> about ${it.name} on WhatsApp</span></a>` : ''}</div>` : ''}
 </div>
 </article>
 </li>`;
@@ -611,7 +624,7 @@ ${groups}
 <dl class="attrs" data-detail-attrs></dl>
 <div class="detail-actions">
 ${ctx.basketOn ? html`<button type="button" class="btn btn-primary btn-block" data-detail-add>${icon('plus')}<span data-add-label="${p.addLabel}">${p.addLabel}</span></button>` : ''}
-<a class="btn btn-outline btn-block" data-detail-wa href="${greetingHref(ctx) || '#'}" target="_blank" rel="noopener">${icon('wa')}${p.appointment ? 'Request an appointment' : 'Enquire on WhatsApp'}</a>
+<a class="btn btn-outline btn-block" data-detail-wa href="${greetingHref(ctx) || '#'}" target="_blank" rel="noopener">${icon('wa')}${s.catalogue?.askLabel || (p.appointment ? 'Request an appointment' : 'Enquire on WhatsApp')}</a>
 </div>
 </div>
 </div></div>

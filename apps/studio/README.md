@@ -39,7 +39,9 @@ Copy `.env.example` to `.env`. Every value is optional and real environment vari
 | `STUDIO_PORT` | `4310` | Port on 127.0.0.1 (Studio never binds to the network) |
 | `STUDIO_BUSINESS_JSON` | `<repo>/content/business.json` | Business profile file Studio edits (tests use a copy) |
 | `STUDIO_DIST_DIR` | `apps/studio/dist` | Built UI folder to serve (parallel test runs use their own) |
-| `GOOGLE_PLACES_API_KEY` | empty | Wave 2: Google Places lead finder |
+| `GOOGLE_PLACES_API_KEY` | empty | Optional second source for Find leads (Google Places API (New)); kept server-side. See `docs/lead-finder-and-audit.md` |
+| `STUDIO_NOMINATIM_URL`, `STUDIO_OVERPASS_URL`, `STUDIO_PLACES_URL` | public endpoints | **Tests only:** point Find leads at local stub servers |
+| `STUDIO_AUDIT_TEST_ALLOW` | empty | **Tests only:** exact `127.0.0.1:<port>` or `[::1]:<port>` addresses the website audit may reach (comma-separated). Never set it on the real Studio; nothing else can switch the audit's address guard off |
 
 ### Tests
 
@@ -101,7 +103,7 @@ It wipes only the password, TOTP secret, codes and sessions (and logs that it di
 A module is one server route file, optional migrations, and one registry entry in the UI.
 
 1. **Database (if needed):** add `server/migrations/NNN_name.sql` with the next number (current last:
-   `006_data_requests.sql`). Migrations run in order at start-up, each in a transaction. Never edit an
+   `010_compliance_proposals.sql`). Migrations run in order at start-up, each in a transaction. Never edit an
    applied one.
 2. **API:** create `server/routes/<name>.ts` exporting `default function (r: Router)` and add it to
    `routeModules` in `server/routes/index.ts`. Routes need a session by default. Validate bodies with

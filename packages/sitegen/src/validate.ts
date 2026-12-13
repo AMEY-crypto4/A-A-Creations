@@ -232,6 +232,8 @@ export function validateSpec(input: unknown): ValidationResult {
     .map((t, i) => c.str(t, `business.trustPoints[${i}]`, LIMITS.shortText, true))
     .filter((t): t is string => !!t);
   if (trust.length) business.trustPoints = trust;
+  const logo = c.image(b.logo, 'business.logo');
+  if (logo) business.logo = logo;
   if (!business.whatsapp && !business.phoneE164 && !business.email) {
     c.warnings.push('business has no WhatsApp, phone or email: visitors will have no way to contact the business');
   }
@@ -309,6 +311,8 @@ export function validateSpec(input: unknown): ValidationResult {
     const catalogue: NonNullable<ClientSiteSpec['catalogue']> = { enabled, items: [] };
     const itemLabel = c.str(cat.itemLabel, 'catalogue.itemLabel', 30);
     if (itemLabel) catalogue.itemLabel = itemLabel;
+    const askLabel = c.str(cat.askLabel, 'catalogue.askLabel', 30);
+    if (askLabel) catalogue.askLabel = askLabel;
     if (cat.priceMode !== undefined) {
       if (typeof cat.priceMode !== 'string' || !(PRICE_MODES as string[]).includes(cat.priceMode)) c.errors.push(`catalogue.priceMode must be one of ${PRICE_MODES.join(', ')}`);
       else catalogue.priceMode = cat.priceMode as PriceMode;
@@ -351,6 +355,12 @@ export function validateSpec(input: unknown): ValidationResult {
     if (siteUrl) seo.siteUrl = siteUrl;
     const description = c.str(seoIn.description, 'seo.description', 300);
     if (description) seo.description = description;
+    const title = c.str(seoIn.title, 'seo.title', 70);
+    if (title) seo.title = title;
+    const keywords = c.arr(seoIn.keywords, 'seo.keywords', 10)
+      .map((k, i) => c.str(k, `seo.keywords[${i}]`, 60, true))
+      .filter((k): k is string => !!k);
+    if (keywords.length) seo.keywords = keywords;
     spec.seo = seo;
   }
 

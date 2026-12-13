@@ -55,7 +55,12 @@ export default defineConfig({
       STUDIO_PORT: port,
       STUDIO_DIST_DIR: dist,
       STUDIO_DATA_DIR: path.join(dir, 'data'),
-      STUDIO_BUSINESS_JSON: path.join(dir, 'business.json')
+      STUDIO_BUSINESS_JSON: path.join(dir, 'business.json'),
+      // studio-finder.spec.ts: OpenStreetMap stub on 4392, audited-website stub on 4393 (test-only allow-list).
+      STUDIO_NOMINATIM_URL: 'http://127.0.0.1:4392/nominatim',
+      STUDIO_OVERPASS_URL: 'http://127.0.0.1:4392/overpass',
+      STUDIO_PLACES_URL: 'http://127.0.0.1:4392/places',
+      STUDIO_AUDIT_TEST_ALLOW: '127.0.0.1:4393,[::1]:4393'
     },
     stdout: 'ignore',
     stderr: 'pipe'
