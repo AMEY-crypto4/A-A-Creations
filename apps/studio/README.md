@@ -48,7 +48,8 @@ Copy `.env.example` to `.env`. Every value is optional and real environment vari
 ```bash
 npx vitest run apps/studio                          # unit and API tests (temporary databases)
 npx tsc -p apps/studio/tsconfig.json --noEmit       # type check
-npx playwright test -c tests/e2e/studio.config.ts   # full walk-through in Chrome on 127.0.0.1:4311
+npm run e2e:studio   # every Studio spec, each on a fresh Studio in Chrome on 127.0.0.1:4311
+npx playwright test -c tests/e2e/studio.config.ts studio-palette   # one spec only
 # One tool's spec on its own port and build folder (lets several runs go at once):
 # STUDIO_E2E_PORT=4312 STUDIO_E2E_DIST=test-results/dist-4312 npx playwright test -c tests/e2e/studio.config.ts studio-qr
 ```

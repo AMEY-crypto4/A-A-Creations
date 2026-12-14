@@ -1,5 +1,6 @@
 ---
-// Brand mark (two squares + up-right "upgrade" arrow) and wordmark.
+// Brand mark (two squares + up-right "upgrade" arrow) and wordmark. The whole site is dark now, so both
+// variants render light text; `variant` stays for callers written for the old light design.
 import { business } from '../lib/site.ts';
 interface Props {
   variant?: 'light' | 'dark';
@@ -14,7 +15,7 @@ const attrs = href ? { href } : {};
 
 <Tag class:list={['logo', `logo--${variant}`]} {...attrs}>
   <svg class="logo__mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#14161f" stroke={variant === 'dark' ? '#3a3f55' : '#14161f'}></rect>
+    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#14161f" stroke="#3a4060"></rect>
     <rect class="logo__sq logo__sq--a" x="7" y="7" width="11.5" height="11.5" rx="2.6" fill="#ffb338"></rect>
     <rect class="logo__sq logo__sq--b" x="21.5" y="21.5" width="11.5" height="11.5" rx="2.6" fill="#2f5fff"></rect>
     <g class="logo__arrow" stroke="#f5f6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -35,11 +36,9 @@ const attrs = href ? { href } : {};
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    color: var(--ink);
+    color: var(--text);
     text-decoration: none;
-  }
-  .logo--dark {
-    color: var(--on-dark);
+    border-radius: var(--radius-sm);
   }
   .logo__text {
     display: grid;
@@ -47,9 +46,9 @@ const attrs = href ? { href } : {};
   }
   .logo__word {
     font-family: var(--font-display);
-    font-weight: 760;
-    font-size: 1.22rem;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    font-size: 1.16rem;
+    letter-spacing: -0.018em;
     white-space: nowrap;
   }
   .logo__tag {
@@ -58,10 +57,7 @@ const attrs = href ? { href } : {};
     font-size: 0.66rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--on-dark-muted);
-  }
-  .logo--light .logo__tag {
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .logo__arrow,
   .logo__sq {

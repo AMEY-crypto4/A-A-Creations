@@ -25,7 +25,7 @@ const personLd = {
         <h1 class="h1">{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
       </div>
-      <div class="about-mark on-dark" aria-hidden="true">
+      <div class="about-mark glass" aria-hidden="true">
         <Logo variant="dark" size={56} href={null} />
         <p class="about-mark__line mono">{business.brand.tagline}</p>
       </div>
@@ -47,7 +47,7 @@ const personLd = {
       <ol class="principles" role="list">
         {
           t.principles.items.map((p, i) => (
-            <li class="principle" data-reveal>
+            <li class="principle glass" data-reveal>
               <span class="principle__num mono">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="h4">{p.title}</h3>
               <p class="muted">{p.body}</p>
@@ -107,19 +107,28 @@ const personLd = {
     }
   }
   .about-mark {
+    position: relative;
+    overflow: hidden;
     display: grid;
     gap: var(--space-4);
     justify-items: start;
     padding: clamp(24px, 4vw, 40px);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
+  }
+  .about-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     background-image:
-      linear-gradient(var(--line-dark) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 32px 32px;
+    mask-image: radial-gradient(80% 80% at 20% 20%, #000, transparent);
+    pointer-events: none;
   }
   .about-mark__line {
     font-size: 0.85rem;
-    color: var(--on-dark-muted);
+    color: var(--text-muted);
   }
   .story {
     display: grid;
@@ -137,7 +146,7 @@ const personLd = {
   .principles {
     list-style: none;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
   @media (min-width: 720px) {
     .principles {
@@ -147,18 +156,20 @@ const personLd = {
   @media (min-width: 1024px) {
     .principles {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
     }
   }
   .principle {
     display: grid;
     gap: var(--space-2);
     align-content: start;
-    padding-top: var(--space-4);
-    border-top: 2px solid var(--ink);
+    padding: clamp(20px, 2.6vw, 28px);
+    border-radius: var(--radius-lg);
   }
   .principle__num {
     font-size: 0.8rem;
-    color: var(--slate);
+    font-weight: 700;
+    color: var(--link);
   }
   .two {
     display: grid;

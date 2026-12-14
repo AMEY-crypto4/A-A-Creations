@@ -41,7 +41,9 @@ const PATHS = {
   backup: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   board: 'M3 3h7v18H3zM14 3h7v11h-7z',
-  calendar: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18'
+  calendar: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',
+  enter: 'M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4'
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -70,7 +72,8 @@ export function Icon({ name, size = 16, label, strokeWidth = 1.8 }: { name: Icon
 export function BrandMark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="7" fill="#14161f" />
+      {/* The light edge keeps the dark tile visible on the Midnight glass background. */}
+      <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#14161f" stroke="#3a3f55" />
       <rect x="6" y="14" width="10" height="10" rx="2" fill="#f5f6f3" />
       <rect x="12" y="8" width="10" height="10" rx="2" fill="#2f5fff" />
       <path d="M19 21 L26 14 M21 14 h5 v5" stroke="#ffb338" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />

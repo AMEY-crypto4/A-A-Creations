@@ -47,7 +47,7 @@
 .pp-care .hint {
   display: block;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
   margin-left: 24px;
 }
 .pp-totals {
@@ -65,8 +65,8 @@
 .pp-link {
   overflow-wrap: anywhere;
   padding: 8px 10px;
-  background: var(--paper);
-  border-radius: var(--radius);
+  background: var(--chip);
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
 }
 .pp-hash {
@@ -149,7 +149,7 @@
 /* Agreement clauses (page and print) */
 .pp-clauses .strong {
   font-weight: 650;
-  color: var(--ink);
+  color: var(--text);
 }
 .pp-parties {
   display: grid;
@@ -162,7 +162,7 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 .pp-clause-list {
@@ -187,7 +187,7 @@
 .pp-n {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
   margin-right: 4px;
 }
 .sheet .pp-n,

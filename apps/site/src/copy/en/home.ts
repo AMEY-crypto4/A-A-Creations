@@ -16,7 +16,15 @@ export const home = {
     lead: 'We rebuild outdated, one-page and DIY websites into fast, modern, mobile-first sites, with WhatsApp catalogues for businesses that sell. Fixed price, agreed before we start, and the code is yours once paid in full.',
     primary: 'Get a free website audit',
     secondary: 'See pricing',
-    small: `No obligation · ${business.contact.replyPromise}`
+    small: `No obligation · ${business.contact.replyPromise}`,
+    // Floating glass cards around the hero illustration (decorative; the business is fictional).
+    floats: {
+      enquiryLabel: 'New enquiry · WhatsApp',
+      enquiryBody: '2 items: Veg thali, Monthly plan',
+      maps: 'Listed on Google Maps',
+      mobileTitle: 'Mobile-first',
+      mobileBody: 'Checked on small phones'
+    }
   },
   slider: {
     caption: 'Illustration: a typical outdated site vs a rebuild.',
@@ -46,6 +54,11 @@ export const home = {
   },
   offer: {
     eyebrow: '02 — What we build',
+    // Chat illustration in the WhatsApp catalogue card (fictional item codes).
+    chat: {
+      label: 'Illustration: a customer asks about two catalogue items on WhatsApp, using their item codes.',
+      lines: ['Prices for RG-12 and NK-04?', 'Both in stock. Shall I send a video?', 'Yes please']
+    },
     title: 'Three ways we help a local business get found and get enquiries',
     items: [
       {

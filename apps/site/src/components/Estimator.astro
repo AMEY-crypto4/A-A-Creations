@@ -33,7 +33,7 @@ const labels = {
       <div class="est__pkgs">
         {
           pricing.packages.map((p) => (
-            <label class="opt">
+            <label class="opt choice">
               <input type="radio" name="est-package" value={p.id} checked={p.id === 'growth'} />
               <span class="opt__body">
                 <span class="opt__name">{p.name}</span>
@@ -45,7 +45,7 @@ const labels = {
             </label>
           ))
         }
-        <label class="opt">
+        <label class="opt choice">
           <input type="radio" name="est-package" value="" />
           <span class="opt__body">
             <span class="opt__name">{t.none}</span>
@@ -91,7 +91,7 @@ const labels = {
     </fieldset>
   </form>
 
-  <aside class="est__summary on-dark" aria-labelledby="est-summary-title">
+  <aside class="est__summary" aria-labelledby="est-summary-title">
     <h3 class="est__summary-title" id="est-summary-title">{t.summary}</h3>
     <ul class="est__lines" role="list" data-est-lines></ul>
     <div class="est__totals">
@@ -143,9 +143,10 @@ const labels = {
     display: grid;
     gap: var(--space-6);
     padding: clamp(18px, 3vw, 32px);
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
   }
   .est__step {
     margin: 0;
@@ -160,18 +161,20 @@ const labels = {
     margin-bottom: var(--space-4);
     font-family: var(--font-display);
     font-size: var(--step-1);
-    font-weight: 720;
+    font-weight: 780;
+    letter-spacing: -0.02em;
   }
   .est__num {
     display: inline-grid;
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: var(--on-dark);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
     font-family: var(--font-mono);
     font-size: 0.85rem;
+    font-weight: 700;
   }
   .est__pkgs {
     display: grid;
@@ -183,30 +186,10 @@ const labels = {
     }
   }
   .opt {
-    position: relative;
-    display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 56px;
-    padding: 10px 14px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: border-color var(--dur-1) ease, background-color var(--dur-1) ease;
-  }
-  .opt:hover {
-    border-color: var(--ink);
-  }
-  .opt:has(input:checked) {
-    border-color: var(--cobalt);
-    background: var(--cobalt-tint);
-    box-shadow: inset 0 0 0 1px var(--cobalt);
   }
   .opt input {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--cobalt);
-    flex: none;
+    margin: 0;
   }
   .opt__body {
     display: flex;
@@ -216,12 +199,12 @@ const labels = {
     width: 100%;
   }
   .opt__name {
-    font-weight: 650;
+    font-weight: 700;
   }
   .opt__price {
     font-family: var(--font-mono);
     font-size: 0.85rem;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .est__group + .est__group {
     margin-top: var(--space-5);
@@ -232,7 +215,7 @@ const labels = {
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--link);
   }
   .est__addons {
     list-style: none;
@@ -251,7 +234,7 @@ const labels = {
     width: 22px;
     height: 22px;
     margin: 0;
-    accent-color: var(--cobalt);
+    accent-color: var(--link);
   }
   .addon-opt__label {
     display: flex;
@@ -263,12 +246,12 @@ const labels = {
     cursor: pointer;
   }
   .addon-opt__name {
-    font-weight: 600;
+    font-weight: 650;
   }
   .addon-opt__price {
     font-family: var(--font-mono);
     font-size: 0.82rem;
-    color: var(--slate);
+    color: var(--text-muted);
     white-space: nowrap;
   }
   .addon-opt__unit {
@@ -278,26 +261,24 @@ const labels = {
     width: 72px;
     min-height: 44px;
     padding: 6px 8px;
-    border: 1.5px solid #8a8f9b;
     border-radius: var(--radius-sm);
-    background: var(--white);
     text-align: center;
   }
   .addon-opt__state {
     grid-column: 2 / -1;
     font-size: 0.82rem;
-    color: var(--cobalt-deep);
-    font-weight: 600;
+    color: var(--ok);
+    font-weight: 650;
   }
   .addon-opt__state:empty {
     display: none;
   }
   .addon-opt.is-off .addon-opt__label {
-    color: var(--slate);
+    color: var(--text-muted);
     cursor: not-allowed;
   }
   .addon-opt.is-off .addon-opt__state {
-    color: var(--slate);
+    color: var(--text-muted);
   }
 
   .est__summary {
@@ -305,6 +286,9 @@ const labels = {
     gap: var(--space-4);
     padding: clamp(20px, 3vw, 32px);
     border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
   }
   @media (min-width: 1024px) {
     .est__summary {
@@ -326,14 +310,14 @@ const labels = {
     justify-content: space-between;
     gap: 12px;
     padding: 8px 0;
-    border-bottom: 1px dashed var(--line-dark);
+    border-bottom: 1px dashed var(--line-strong);
   }
   .est__lines :global(.est__line-price) {
     font-family: var(--font-mono);
     white-space: nowrap;
   }
   .est__lines :global(.est__empty) {
-    color: var(--on-dark-muted);
+    color: var(--text-muted);
     border: 0;
   }
   .est__totals {
@@ -350,20 +334,21 @@ const labels = {
   .est__total {
     font-family: var(--font-display);
     font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
-    font-weight: 780;
-    letter-spacing: -0.04em;
-    color: var(--amber);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    color: var(--accent);
   }
   .est__total-row--monthly strong {
     font-family: var(--font-display);
     font-size: 1.4rem;
+    font-weight: 780;
   }
   .est__from,
   .est__disclaimer {
-    color: var(--on-dark-muted);
+    color: var(--text-muted);
   }
   .est__actions {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
 </style>

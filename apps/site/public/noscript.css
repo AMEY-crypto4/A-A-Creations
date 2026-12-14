@@ -3,16 +3,24 @@
 .nav-toggle {
   display: none !important;
 }
+.site-header {
+  position: static !important;
+}
+.site-header__inner {
+  flex-wrap: wrap;
+  border-radius: 24px !important;
+}
 .site-nav {
   display: block !important;
   position: static !important;
   max-height: none !important;
   box-shadow: none !important;
-  padding: 0 0 16px !important;
+  border: 0 !important;
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 8px 12px !important;
   width: 100%;
-}
-.site-header__inner {
-  flex-wrap: wrap;
 }
 @media (min-width: 1180px) {
   .site-nav {
@@ -22,10 +30,8 @@
   }
   .site-header__inner {
     flex-wrap: nowrap;
+    border-radius: 999px !important;
   }
-}
-.site-header {
-  position: static !important;
 }
 .reveal-pending {
   opacity: 1 !important;

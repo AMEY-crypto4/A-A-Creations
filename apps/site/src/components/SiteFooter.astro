@@ -8,7 +8,7 @@ const { footer } = copyFor();
 const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
 ---
 
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
@@ -57,8 +57,11 @@ const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
 
 <style>
   .site-footer {
-    padding-block: clamp(56px, 8vw, 96px) 96px;
+    position: relative;
+    padding-block: clamp(56px, 8vw, 96px) 104px;
     font-size: 0.97rem;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(to bottom, rgb(12 16 32 / 0), rgb(12 16 32 / 0.6) 40%);
   }
   .site-footer__grid {
     display: grid;
@@ -86,7 +89,7 @@ const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
     font-weight: 600;
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--on-dark-muted);
+    color: var(--link);
     margin-bottom: var(--space-2);
   }
   .site-footer__title--spaced {
@@ -100,12 +103,12 @@ const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    color: var(--on-dark);
+    color: var(--text);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
   .site-footer a:hover {
-    color: var(--cobalt-soft);
+    color: var(--link);
     text-decoration: underline;
   }
   .site-footer__hours {
@@ -120,8 +123,8 @@ const udyam = legalIdentity().find((r) => r.label === 'Udyam registration');
     gap: var(--space-2) var(--space-6);
     margin-top: var(--space-7);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--line-dark);
-    color: var(--on-dark-muted);
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
     font-size: var(--step--1);
   }
 </style>

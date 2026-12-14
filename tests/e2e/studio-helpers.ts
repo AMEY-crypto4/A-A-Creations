@@ -60,6 +60,9 @@ export function watch(page: Page): string[] {
 export async function check(page: Page, problems: string[], name: string): Promise<void> {
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.loading')).toHaveCount(0);
+  // Let one-off motion (the panel fade-up after sign-in, hover and colour transitions) finish, so axe measures
+  // colours at rest. Studio has no looping animation, so this always settles.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const width = page.viewportSize()?.width ?? 0;
   const result = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = result.violations

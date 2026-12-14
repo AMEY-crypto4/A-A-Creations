@@ -15,32 +15,37 @@ const Heading = headingLevel;
     demos.map((d, i) => (
       <li class="demo card card--lift" data-reveal>
         <div class:list={['demo__art', `demo__art--${i}`]} aria-hidden="true">
-          <span class="demo__win">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span class="demo__tiles">
-            <b />
-            <b />
-            <b />
-            <b />
-            <b />
-            <b />
-          </span>
+          {i === 0 && (
+            <span class="demo__ring">
+              <i />
+            </span>
+          )}
+          {i === 1 && <span class="demo__cross" />}
+          {i === 2 && (
+            <span class="demo__tiles">
+              <b />
+              <b />
+              <b />
+              <b />
+              <b />
+              <b />
+            </span>
+          )}
           <span class="demo__wa" />
         </div>
-        <p class="badge badge--outline">{demoLabel}</p>
-        <Heading class="demo__title">
-          <a class="card-link" href={d.href}>
-            {d.title}
-            <span class="visually-hidden"> ({demoLabel})</span>
-          </a>
-        </Heading>
-        <p class="muted">{d.body}</p>
-        <span class="link-arrow demo__open" aria-hidden="true">
-          Open the demo <Icon name="arrow-up-right" size={16} />
-        </span>
+        <div class="demo__body">
+          <p class="badge badge--outline">{demoLabel}</p>
+          <Heading class="demo__title">
+            <a class="card-link" href={d.href}>
+              {d.title}
+              <span class="visually-hidden"> ({demoLabel})</span>
+            </a>
+          </Heading>
+          <p class="muted">{d.body}</p>
+          <span class="link-arrow demo__open" aria-hidden="true">
+            Open the demo <Icon name="arrow-up-right" size={16} />
+          </span>
+        </div>
       </li>
     ))
   }
@@ -53,60 +58,89 @@ const Heading = headingLevel;
   .demo {
     display: flex;
     flex-direction: column;
+    gap: var(--space-4);
+    padding: 14px;
+  }
+  .demo__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-3);
+    flex: 1;
+    padding: 4px 10px 8px;
   }
   .demo__title {
     font-size: var(--step-1);
+    font-weight: 800;
+    letter-spacing: -0.018em;
   }
   .demo__open {
     margin-top: auto;
   }
+  /* Simple drawn covers: a ring (jeweller), a cross (clinic), product tiles (shop). */
   .demo__art {
     position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: var(--space-2);
-    padding: 12px;
     display: grid;
-    gap: 10px;
-    align-content: start;
-    border: 1px solid var(--line);
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
   }
   .demo__art--0 {
-    background: linear-gradient(160deg, #3b1d2a, #7a1f3d);
+    background: radial-gradient(70% 90% at 30% 20%, #9a2d3c, #7a1f2b 60%);
   }
   .demo__art--1 {
-    background: linear-gradient(160deg, #0f3d3e, #1f7a74);
+    background: radial-gradient(70% 90% at 30% 20%, #168566, #0f6e56 60%);
   }
   .demo__art--2 {
-    background: linear-gradient(160deg, #1f2a5c, #2f5fff);
+    background: radial-gradient(70% 90% at 30% 20%, #4a74ff, #2f5fff 60%);
   }
-  .demo__win {
-    display: flex;
-    gap: 5px;
-  }
-  .demo__win i {
-    width: 7px;
-    height: 7px;
+  .demo__ring {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border: 7px solid #e8c26a;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.5);
+  }
+  .demo__ring i {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-radius: 6px;
+    background: #f6e3b0;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 4px #e8c26a;
+  }
+  .demo__cross {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    background:
+      linear-gradient(#ffffff, #ffffff) center / 22px 100% no-repeat,
+      linear-gradient(#ffffff, #ffffff) center / 100% 22px no-repeat;
+    border-radius: 8px;
   }
   .demo__tiles {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(3, 40px);
+    gap: 10px;
   }
   .demo__tiles b {
-    aspect-ratio: 1;
-    border-radius: 6px;
-    background: rgb(255 255 255 / 0.16);
-    box-shadow: inset 0 -14px 0 rgb(255 255 255 / 0.12);
+    height: 40px;
+    border-radius: 10px;
+    background: #ffb338;
+  }
+  .demo__tiles b:nth-child(2n) {
+    background: #ffffff;
   }
   .demo__wa {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
+    right: 14px;
+    bottom: 14px;
     width: 26px;
     height: 26px;
     border-radius: 50%;
@@ -114,11 +148,19 @@ const Heading = headingLevel;
     box-shadow: 0 0 0 3px rgb(255 255 255 / 0.85);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .demo__ring,
+    .demo__cross,
     .demo__tiles b {
-      transition: transform var(--dur-2) var(--ease-out);
+      transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .demo:hover .demo__ring {
+      transform: rotate(-12deg) scale(1.06);
+    }
+    .demo:hover .demo__cross {
+      transform: rotate(90deg);
     }
     .demo:hover .demo__tiles b:nth-child(2n) {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
   }
 </style>

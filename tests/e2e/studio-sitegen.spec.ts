@@ -26,7 +26,12 @@ function idFromUrl(page: Page): number {
 }
 
 async function noSideScroll(page: Page, name: string): Promise<void> {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const overflow = await page.evaluate(() => {
+    // The page itself, and the visible workbench panel (its own scroll container).
+    const panel = document.querySelector('.panel[data-active="true"]');
+    const doc = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    return Math.max(doc, panel ? panel.scrollWidth - panel.clientWidth : 0);
+  });
   expect(overflow, `${name} scrolls sideways`).toBeLessThanOrEqual(1);
 }
 
@@ -38,6 +43,8 @@ async function noSideScroll(page: Page, name: string): Promise<void> {
 async function checkNoIdle(page: Page, problems: string[], name: string, frame = true): Promise<void> {
   if (frame) await expect(page.frameLocator('[data-testid="sg-preview-frame"]').locator('h1')).toBeVisible();
   await expect(page.locator('.loading')).toHaveCount(0);
+  // Colours at rest: let one-off Studio motion finish first (as check() does).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const width = page.viewportSize()?.width ?? 0;
   const result = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     // No CSSOM preload: axe would fetch the frame's stylesheet, which the preview CSP (connect-src none) blocks.
@@ -71,6 +78,8 @@ test('Site generator: template, CSV, photo, preview and zip at 1280, 768 and 375
     clientId = idFromUrl(page);
 
     await main(page).getByRole('link', { name: 'New website' }).click();
+    // Wait for the New website tab before reading its fields (the client page has "Client ..." labels too).
+    await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('New website');
     m = main(page);
     await expect(m.getByLabel(/^Client/)).toHaveValue(String(clientId));
     await m.getByRole('radio', { name: /Jeweller/ }).check();

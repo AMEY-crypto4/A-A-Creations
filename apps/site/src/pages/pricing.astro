@@ -42,18 +42,18 @@ const description = `${t.meta.description} Starter ${priceText(pricing.packages[
         <div class="pricing-tools">
           <CurrencyToggle />
           <nav class="jump" aria-label="On this page">
-            <a href="#packages">Packages</a>
-            <a href="#compare">Compare</a>
-            <a href="#addons">Add-ons</a>
-            <a href="#bundles">Bundles</a>
-            <a href="#estimator">Build your quote</a>
+            <a class="pill-link" href="#packages">Packages</a>
+            <a class="pill-link" href="#compare">Compare</a>
+            <a class="pill-link" href="#addons">Add-ons</a>
+            <a class="pill-link" href="#bundles">Bundles</a>
+            <a class="pill-link" href="#estimator">Build your quote</a>
           </nav>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section on-dark on-dark--glow" id="packages" aria-labelledby="packages-title">
+  <section class="section" id="packages" aria-labelledby="packages-title">
     <div class="container">
       <SectionHead eyebrow={t.packages.eyebrow} title={t.packages.title} lead={t.packages.lead} id="packages-title" />
       <div class="grid grid--3 pkg-grid">
@@ -147,22 +147,7 @@ const description = `${t.meta.description} Starter ${priceText(pricing.packages[
   .jump {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 6px;
-  }
-  .jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.92rem;
-    background: var(--white);
-  }
-  .jump a:hover {
-    border-color: var(--ink);
+    gap: 6px 8px;
   }
   .pkg-grid {
     align-items: stretch;
@@ -170,9 +155,11 @@ const description = `${t.meta.description} Starter ${priceText(pricing.packages[
   .pkg-foot {
     display: grid;
     gap: var(--space-6);
-    margin-top: var(--space-7);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--line-dark);
+    margin-top: var(--space-6);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
   }
   @media (min-width: 900px) {
     .pkg-foot {
@@ -195,16 +182,13 @@ const description = `${t.meta.description} Starter ${priceText(pricing.packages[
   .excl :global(svg) {
     flex: none;
     margin-top: 3px;
-    color: var(--amber);
+    color: var(--warn);
   }
   .pkg-foot__notes {
     display: grid;
     gap: var(--space-3);
     align-content: start;
     font-size: 0.95rem;
-  }
-  .pkg-foot__notes a {
-    color: var(--cobalt-soft);
   }
   .guarantees {
     list-style: none;

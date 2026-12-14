@@ -82,18 +82,21 @@ const { home } = copyFor();
 </figure>
 
 <style>
+  /* The figure is a size container: at 600px and wider the illustration switches to a wide 16:10
+     layout (two columns in the rebuilt site), so it fits the hero's glass browser frame. */
   .compare-figure {
     margin: 0;
+    container-type: inline-size;
   }
   .compare {
     --pos: 50%;
+    --u: 1cqi;
     position: relative;
     aspect-ratio: 5 / 4.4;
-    border-radius: var(--radius-lg);
+    border-radius: 18px;
     overflow: hidden;
-    background: var(--ink);
-    box-shadow: var(--shadow-2);
-    border: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    border: 1px solid rgb(255 255 255 / 0.1);
     container-type: inline-size;
     user-select: none;
     -webkit-user-select: none;
@@ -117,7 +120,7 @@ const { home } = copyFor();
     width: 3px;
     margin-left: -1.5px;
     background: var(--white);
-    box-shadow: 0 0 0 1px rgb(20 22 31 / 0.25);
+    box-shadow: 0 0 0 1px rgb(20 22 31 / 0.3);
     pointer-events: none;
   }
   .compare__handle {
@@ -134,7 +137,7 @@ const { home } = copyFor();
     color: var(--ink);
     box-shadow:
       0 0 0 3px var(--ink),
-      0 8px 24px rgb(20 22 31 / 0.35);
+      0 8px 24px rgb(0 0 0 / 0.45);
     cursor: grab;
     touch-action: none;
   }
@@ -142,17 +145,17 @@ const { home } = copyFor();
     cursor: grabbing;
   }
   .compare__handle:focus-visible {
-    outline: 3px solid var(--cobalt);
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
   }
   .compare__chip {
     position: absolute;
     top: 12px;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     pointer-events: none;
@@ -160,28 +163,29 @@ const { home } = copyFor();
   .compare__chip--before {
     left: 12px;
     background: var(--ink);
-    color: var(--on-dark);
+    color: var(--white);
   }
   .compare__chip--after {
     right: 12px;
-    background: var(--amber);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .compare-figure__caption {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 10px;
     margin-top: 12px;
+    padding-inline: 4px;
     font-size: var(--step--1);
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .compare-figure__caption .mono {
     font-size: 0.78rem;
     letter-spacing: 0.02em;
-    color: var(--ink);
+    color: var(--text);
   }
 
-  /* ---- Mock browser windows (sizes in container units, so they scale with the figure) ---- */
+  /* ---- Mock browser windows (sizes in --u, a container unit, so they scale with the figure) ---- */
   .mock {
     position: absolute;
     inset: 0;
@@ -192,52 +196,52 @@ const { home } = copyFor();
   .mock__chrome {
     display: flex;
     align-items: center;
-    gap: 3cqi;
-    height: 9cqi;
-    padding: 0 3cqi;
+    gap: calc(3 * var(--u));
+    height: calc(9 * var(--u));
+    padding: 0 calc(3 * var(--u));
     background: #e8e9e4;
     border-bottom: 1px solid #d3d5ce;
   }
   .mock__dots {
     display: flex;
-    gap: 1.2cqi;
+    gap: calc(1.2 * var(--u));
   }
   .mock__dots i {
-    width: 2cqi;
-    height: 2cqi;
+    width: calc(2 * var(--u));
+    height: calc(2 * var(--u));
     border-radius: 50%;
     background: #c5c7c0;
   }
   .mock__url {
     display: inline-flex;
     align-items: center;
-    gap: 1.4cqi;
+    gap: calc(1.4 * var(--u));
     flex: 1;
-    height: 5.6cqi;
-    padding: 0 2.4cqi;
-    border-radius: 3cqi;
+    height: calc(5.6 * var(--u));
+    padding: 0 calc(2.4 * var(--u));
+    border-radius: calc(3 * var(--u));
     background: #ffffff;
     color: #3b3f4a;
     font-family: var(--font-mono);
-    font-size: 2.5cqi;
+    font-size: calc(2.5 * var(--u));
   }
   .mock__lock {
-    width: 1.8cqi;
-    height: 2cqi;
-    border-radius: 0.4cqi;
+    width: calc(1.8 * var(--u));
+    height: calc(2 * var(--u));
+    border-radius: calc(0.4 * var(--u));
     background: #1d7a46;
   }
   .mock__chrome--old {
-    height: 8cqi;
+    height: calc(8 * var(--u));
     background: linear-gradient(#d6d3ce, #b9b5ae);
     border-bottom: 2px solid #8a8680;
   }
   .mock__url--old {
     border-radius: 0;
-    height: 5cqi;
+    height: calc(5 * var(--u));
     box-shadow: inset 1px 1px 0 #6d6a65, inset -1px -1px 0 #fff;
     font-family: 'Times New Roman', Times, serif;
-    font-size: 2.7cqi;
+    font-size: calc(2.7 * var(--u));
     color: #000;
   }
 
@@ -248,8 +252,8 @@ const { home } = copyFor();
   .new {
     display: flex;
     flex-direction: column;
-    gap: 2.6cqi;
-    padding: 4cqi 5cqi;
+    gap: calc(2.6 * var(--u));
+    padding: calc(4 * var(--u)) calc(5 * var(--u));
     flex: 1;
     font-family: var(--font-body);
     color: #2b1a10;
@@ -258,32 +262,32 @@ const { home } = copyFor();
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 2.4cqi;
+    padding-bottom: calc(2.4 * var(--u));
     border-bottom: 1px solid #f0e2cf;
   }
   .new__logo {
     display: inline-flex;
     align-items: center;
-    gap: 1.6cqi;
+    gap: calc(1.6 * var(--u));
     font-family: var(--font-display);
     font-weight: 760;
-    font-size: 3.6cqi;
-    letter-spacing: -0.03em;
+    font-size: calc(3.6 * var(--u));
+    letter-spacing: -0.018em;
   }
   .new__logo i {
-    width: 3.6cqi;
-    height: 3.6cqi;
-    border-radius: 1cqi;
+    width: calc(3.6 * var(--u));
+    height: calc(3.6 * var(--u));
+    border-radius: calc(1 * var(--u));
     background: #c2410c;
   }
   .new__nav {
-    font-size: 2.3cqi;
+    font-size: calc(2.3 * var(--u));
     color: #6b5444;
   }
   .new__tag {
-    margin-top: 1.5cqi;
+    margin-top: calc(1.5 * var(--u));
     font-family: var(--font-mono);
-    font-size: 2.2cqi;
+    font-size: calc(2.2 * var(--u));
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #9a3412;
@@ -291,24 +295,24 @@ const { home } = copyFor();
   .new__title {
     font-family: var(--font-display);
     font-weight: 780;
-    font-size: 6.4cqi;
+    font-size: calc(6.4 * var(--u));
     line-height: 1.02;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.022em;
     max-width: 22ch;
   }
   .new__sub {
-    font-size: 2.8cqi;
+    font-size: calc(2.8 * var(--u));
     color: #5a4434;
   }
   .new__ctas {
     display: flex;
-    gap: 2cqi;
+    gap: calc(2 * var(--u));
   }
   .new__btn {
-    padding: 1.8cqi 3cqi;
-    border-radius: 1.6cqi;
+    padding: calc(1.8 * var(--u)) calc(3 * var(--u));
+    border-radius: calc(1.6 * var(--u));
     border: 1px solid #d9c4ad;
-    font-size: 2.5cqi;
+    font-size: calc(2.5 * var(--u));
     font-weight: 650;
   }
   .new__btn--wa {
@@ -319,23 +323,23 @@ const { home } = copyFor();
   .new__cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2cqi;
+    gap: calc(2 * var(--u));
     margin-top: auto;
   }
   .new__card {
     display: grid;
-    gap: 1.2cqi;
-    padding: 1.4cqi;
-    border-radius: 2cqi;
+    gap: calc(1.2 * var(--u));
+    padding: calc(1.4 * var(--u));
+    border-radius: calc(2 * var(--u));
     background: #fff;
     border: 1px solid #f0e2cf;
-    font-size: 2.3cqi;
+    font-size: calc(2.3 * var(--u));
     font-weight: 600;
   }
   .new__img {
     display: block;
     aspect-ratio: 4 / 3;
-    border-radius: 1.4cqi;
+    border-radius: calc(1.4 * var(--u));
   }
   .new__img--a {
     background: radial-gradient(circle at 35% 40%, #f59e0b 0 18%, transparent 19%), radial-gradient(circle at 65% 60%, #16a34a 0 16%, transparent 17%), #fde7c7;
@@ -351,75 +355,117 @@ const { home } = copyFor();
   .mock--old {
     background-color: #fff8dc;
     background-image: radial-gradient(#e6d9a8 1px, transparent 1.2px);
-    background-size: 3cqi 3cqi;
+    background-size: calc(3 * var(--u)) calc(3 * var(--u));
   }
   .old {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2cqi;
-    padding: 3cqi 4cqi;
+    gap: calc(2 * var(--u));
+    padding: calc(3 * var(--u)) calc(4 * var(--u));
     text-align: center;
     font-family: 'Times New Roman', Times, serif;
     color: #000080;
   }
   .old__marquee {
     width: 100%;
-    padding: 0.8cqi 0;
+    padding: calc(0.8 * var(--u)) 0;
     background: #000080;
     color: #ffff00;
     font-family: 'Courier New', monospace;
-    font-size: 2.4cqi;
+    font-size: calc(2.4 * var(--u));
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
   }
   .old__title {
     font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive;
-    font-size: 7.4cqi;
+    font-size: calc(7.4 * var(--u));
     font-weight: 700;
     color: #b00000;
-    text-shadow: 0.4cqi 0.4cqi 0 #ffcc00;
+    text-shadow: calc(0.4 * var(--u)) calc(0.4 * var(--u)) 0 #ffcc00;
     line-height: 1.1;
   }
   .old__est {
-    font-size: 2.8cqi;
+    font-size: calc(2.8 * var(--u));
     font-style: italic;
   }
   .old__body {
     max-width: 52ch;
-    font-size: 2.9cqi;
+    font-size: calc(2.9 * var(--u));
     line-height: 1.35;
     color: #000;
   }
   .old__link {
-    font-size: 2.9cqi;
+    font-size: calc(2.9 * var(--u));
     color: #0000ee;
     text-decoration: underline;
   }
   .old__row {
     display: flex;
-    gap: 3cqi;
+    gap: calc(3 * var(--u));
     align-items: center;
   }
   .old__box {
-    padding: 1.2cqi 2cqi;
+    padding: calc(1.2 * var(--u)) calc(2 * var(--u));
     background: #ffd400;
-    border: 0.6cqi dashed #111;
+    border: calc(0.6 * var(--u)) dashed #111;
     color: #000;
     font-family: Impact, 'Arial Black', sans-serif;
-    font-size: 2.6cqi;
+    font-size: calc(2.6 * var(--u));
     letter-spacing: 0.06em;
   }
   .old__counter {
-    padding: 0.8cqi 1.6cqi;
+    padding: calc(0.8 * var(--u)) calc(1.6 * var(--u));
     background: #000;
     color: #39ff14;
     font-family: 'Courier New', monospace;
-    font-size: 2.6cqi;
+    font-size: calc(2.6 * var(--u));
   }
   .old__ie {
-    font-size: 2.3cqi;
+    font-size: calc(2.3 * var(--u));
     color: #333;
+  }
+
+  /* Wide layout (after the base mock rules so it wins) */
+  @container (min-width: 600px) {
+    .compare {
+      --u: 0.72cqi;
+      aspect-ratio: 16 / 10;
+    }
+    .new {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-auto-rows: auto;
+      align-content: start;
+      column-gap: calc(6 * var(--u));
+      padding-top: calc(3 * var(--u));
+    }
+    .new__bar {
+      grid-column: 1 / -1;
+    }
+    .new__tag,
+    .new__title,
+    .new__sub,
+    .new__ctas {
+      grid-column: 1;
+    }
+    .new__title {
+      font-size: calc(7.4 * var(--u));
+      max-width: 14ch;
+    }
+    .new__cards {
+      grid-column: 2;
+      grid-row: 2 / span 4;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      margin-top: calc(1.5 * var(--u));
+    }
+    .new__card {
+      grid-template-columns: calc(17 * var(--u)) minmax(0, 1fr);
+      align-items: center;
+      gap: calc(2.4 * var(--u));
+      font-size: calc(2.9 * var(--u));
+    }
   }
 </style>

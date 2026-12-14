@@ -18,7 +18,7 @@ const { contactPage: t } = copyFor();
         <p class="lead">{t.hero.lead}</p>
       </div>
       <ul class="ways" role="list">
-        <li class="way way--wa">
+        <li class="way way--wa glass">
           <span class="way__icon" aria-hidden="true"><Icon name="whatsapp" size={22} /></span>
           <p class="way__label">{t.cards.whatsapp}</p>
           <a class="way__link" href={waHref()} target="_blank" rel="noopener noreferrer">
@@ -26,23 +26,23 @@ const { contactPage: t } = copyFor();
             <Icon name="arrow-up-right" size={16} />
           </a>
         </li>
-        <li class="way">
+        <li class="way glass">
           <span class="way__icon" aria-hidden="true"><Icon name="phone" size={22} /></span>
           <p class="way__label">{t.cards.phone}</p>
           <a class="way__link" href={contact.telHref}>{contact.phoneDisplay}</a>
         </li>
-        <li class="way">
+        <li class="way glass">
           <span class="way__icon" aria-hidden="true"><Icon name="mail" size={22} /></span>
           <p class="way__label">{t.cards.email}</p>
           <a class="way__link way__link--wrap" href={contact.mailHref}>{contact.email}</a>
         </li>
-        <li class="way">
+        <li class="way glass">
           <span class="way__icon" aria-hidden="true"><Icon name="clock" size={22} /></span>
           <p class="way__label">{t.cards.hours}</p>
           <p class="way__text">{contact.hours}</p>
           <p class="way__small">{contact.replyPromise}</p>
         </li>
-        <li class="way">
+        <li class="way glass">
           <span class="way__icon" aria-hidden="true"><Icon name="pin" size={22} /></span>
           <p class="way__label">{t.cards.based}</p>
           <p class="way__small">{t.cards.basedBody}</p>
@@ -87,22 +87,22 @@ const { contactPage: t } = copyFor();
     align-content: start;
     padding: var(--space-5);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
     min-width: 0;
   }
   .way__icon {
     display: inline-grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     margin-bottom: var(--space-2);
-    border-radius: 10px;
-    background: var(--ink);
-    color: var(--amber);
+    border-radius: 12px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    color: var(--accent);
   }
   .way--wa .way__icon {
     background: var(--wa);
+    border-color: var(--white);
     color: var(--white);
   }
   .way__label {
@@ -110,26 +110,29 @@ const { contactPage: t } = copyFor();
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .way__link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration-color: var(--cobalt);
+    font-weight: 750;
+    color: var(--text);
+    text-decoration-color: var(--link);
     text-underline-offset: 4px;
+  }
+  .way__link:hover {
+    color: var(--link);
   }
   .way__link--wrap {
     overflow-wrap: anywhere;
   }
   .way__text {
-    font-weight: 700;
+    font-weight: 750;
   }
   .way__small {
     font-size: 0.9rem;
-    color: var(--slate);
+    color: var(--text-muted);
   }
 </style>

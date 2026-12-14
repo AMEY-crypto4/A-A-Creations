@@ -1,5 +1,5 @@
 // Generates the brand raster images from SVG sources, using the system Chrome through Playwright:
-//   apps/site/brand/og-image.svg    1200x630 social card source (text from content/business.json)
+//   apps/site/brand/og-image.svg    1200x630 social card source (text from content/business.json), Midnight glass palette
 //   apps/site/public/og-image.png   1200x630 Open Graph / Twitter image
 //   apps/site/public/favicon-32.png 32x32 PNG favicon (favicon.svg is the primary icon)
 //   apps/site/public/apple-touch-icon.png 180x180
@@ -42,7 +42,7 @@ function markSvg(size: number, opts: { rounded?: boolean } = {}): string {
 
 /** Maskable icon: full-bleed ink square, mark scaled into the central safe zone (80% circle). */
 function maskableSvg(size: number): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40"><rect width="40" height="40" fill="#14161f"/><g transform="translate(8 8) scale(0.6)"><rect x="7" y="7" width="11.5" height="11.5" rx="2.6" fill="#ffb338"/><rect x="21.5" y="21.5" width="11.5" height="11.5" rx="2.6" fill="#2f5fff"/><g stroke="#f5f6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14.5 25.5 25.5 14.5"/><path d="M19.2 14.5h6.3v6.3"/></g></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0c1020"/><g transform="translate(8 8) scale(0.6)"><rect x="7" y="7" width="11.5" height="11.5" rx="2.6" fill="#ffb338"/><rect x="21.5" y="21.5" width="11.5" height="11.5" rx="2.6" fill="#2f5fff"/><g stroke="#f5f6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14.5 25.5 25.5 14.5"/><path d="M19.2 14.5h6.3v6.3"/></g></g></svg>`;
 }
 
 /** Splits a tagline into two lines of similar length. */
@@ -68,35 +68,36 @@ function ogSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <title>${esc(business.brand.name)}: ${esc(business.brand.tagline)}</title>
   <defs>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#252938" stroke-width="1"/></pattern>
-    <radialGradient id="glow" cx="0.88" cy="0.12" r="0.7"><stop offset="0" stop-color="#2f5fff" stop-opacity="0.38"/><stop offset="1" stop-color="#2f5fff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="glow2" cx="0.05" cy="1" r="0.5"><stop offset="0" stop-color="#ffb338" stop-opacity="0.14"/><stop offset="1" stop-color="#ffb338" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow" cx="0.9" cy="0.08" r="0.62"><stop offset="0" stop-color="#3b4bd6" stop-opacity="0.55"/><stop offset="1" stop-color="#3b4bd6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.04" cy="0.02" r="0.5"><stop offset="0" stop-color="#8b3fd1" stop-opacity="0.32"/><stop offset="1" stop-color="#8b3fd1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow3" cx="0.55" cy="1.05" r="0.6"><stop offset="0" stop-color="#0e8fa8" stop-opacity="0.34"/><stop offset="1" stop-color="#0e8fa8" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#14161f"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="#0c1020"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="630" fill="url(#glow3)"/>
+  <rect x="24.5" y="24.5" width="1151" height="581" rx="32" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16"/>
 
   <g transform="translate(80 68) scale(1.6)">
-    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#14161f" stroke="#3a3f55"/>
+    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#14161f" stroke="#3a4060"/>
     <rect x="7" y="7" width="11.5" height="11.5" rx="2.6" fill="#ffb338"/>
     <rect x="21.5" y="21.5" width="11.5" height="11.5" rx="2.6" fill="#2f5fff"/>
     <g stroke="#f5f6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14.5 25.5 25.5 14.5"/><path d="M19.2 14.5h6.3v6.3"/></g>
   </g>
-  <text x="166" y="113" font-family="Bricolage Grotesque Variable" font-weight="760" font-size="36" letter-spacing="-0.5" fill="#f5f6f3">${esc(business.brand.name)}</text>
+  <text x="166" y="113" font-family="Bricolage Grotesque Variable" font-weight="760" font-size="36" letter-spacing="-0.5" fill="#eef0ff">${esc(business.brand.name)}</text>
 
-  <text font-family="Bricolage Grotesque Variable" font-weight="800" font-size="74" letter-spacing="-2.2" fill="#f5f6f3">
+  <text font-family="Bricolage Grotesque Variable" font-weight="800" font-size="74" letter-spacing="-2.2" fill="#eef0ff">
     <tspan x="80" y="292">${esc(l1)}</tspan>
     <tspan x="80" y="372" fill="#ffb338">${esc(l2)}</tspan>
   </text>
-  <text font-family="Instrument Sans Variable" font-weight="500" font-size="28" fill="#b4b8c2">
+  <text font-family="Instrument Sans Variable" font-weight="500" font-size="28" fill="#b4bad3">
     <tspan x="80" y="448">Fast, mobile-first websites and WhatsApp catalogues</tspan>
     <tspan x="80" y="488">for local businesses in ${esc(business.location.areaServed)}. Fixed price, agreed first.</tspan>
   </text>
 
-  <line x1="80" y1="540" x2="1120" y2="540" stroke="#2c3142" stroke-width="1.5"/>
+  <line x1="80" y1="540" x2="1120" y2="540" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
   <text x="80" y="584" font-family="JetBrains Mono Variable" font-weight="500" font-size="21" letter-spacing="1" fill="#9db4ff">${esc(host)}</text>
-  <text x="1120" y="584" text-anchor="end" font-family="JetBrains Mono Variable" font-weight="500" font-size="21" letter-spacing="1" fill="#b4b8c2">${esc(business.location.city.toUpperCase())} · WEBSITES · WHATSAPP CATALOGUES</text>
+  <text x="1120" y="584" text-anchor="end" font-family="JetBrains Mono Variable" font-weight="500" font-size="21" letter-spacing="1" fill="#b4bad3">${esc(business.location.city.toUpperCase())} · WEBSITES · WHATSAPP CATALOGUES</text>
 
   <g transform="translate(948 150)">
     <rect x="0" y="0" width="112" height="112" rx="22" fill="#ffb338"/>

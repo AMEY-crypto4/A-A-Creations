@@ -20,7 +20,7 @@ const metrics = [
 ---
 
 <div class="compare-block">
-  <div class="glance" data-animate>
+  <div class="glance card" data-animate>
     <h3 class="glance__heading eyebrow">{c.glance}</h3>
     <div class="glance__grid">
       {
@@ -108,16 +108,8 @@ const metrics = [
     gap: var(--space-6);
   }
   /* At a glance */
-  .glance {
-    padding: clamp(20px, 3vw, 32px);
-    border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-  }
   .glance__heading {
     margin-bottom: var(--space-5);
-    font-family: var(--font-mono);
-    font-weight: 560;
   }
   .glance__grid {
     display: grid;
@@ -130,8 +122,9 @@ const metrics = [
   }
   .glance__title {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 760;
     font-size: var(--step-1);
+    letter-spacing: -0.02em;
     margin-bottom: var(--space-3);
   }
   .glance__rows {
@@ -150,7 +143,7 @@ const metrics = [
     font-size: var(--step--2);
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .glance__row dd {
     display: grid;
@@ -162,21 +155,26 @@ const metrics = [
   .glance__svg {
     width: 100%;
     height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
   }
   .glance__track {
-    fill: var(--paper-2);
+    fill: rgb(255 255 255 / 0.1);
   }
   .glance__bar {
-    fill: var(--ink);
+    fill: var(--text-muted);
     transform-box: fill-box;
     transform-origin: left center;
   }
   .glance__row--growth .glance__bar {
-    fill: var(--cobalt);
+    fill: var(--accent);
+  }
+  .glance__row--custom .glance__bar {
+    fill: var(--link);
   }
   .glance__val {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 760;
     text-align: right;
   }
   .will-animate .glance__bar {
@@ -205,7 +203,7 @@ const metrics = [
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .highlight__btns {
     display: flex;
@@ -215,27 +213,24 @@ const metrics = [
   .highlight__btn {
     min-height: 44px;
     padding: 0 18px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--white);
-    font-weight: 650;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text);
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color var(--dur-1) ease, border-color var(--dur-1) ease;
+  }
+  .highlight__btn:hover {
+    background: var(--glass-strong);
   }
   .highlight__btn[aria-pressed='true'] {
-    background: var(--cobalt);
-    border-color: var(--cobalt);
-    color: var(--white);
+    background: var(--link);
+    border-color: var(--link);
+    color: var(--bg);
   }
 
-  /* Table */
-  .table-scroll {
-    /* Containing block for visually-hidden text in cells, so it is clipped with the table. */
-    position: relative;
-    overflow-x: auto;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--line);
-    background: var(--white);
-  }
+  /* Table: solid surface, hairline rows, sticky first column */
   .ctable {
     width: 100%;
     min-width: 560px;
@@ -255,66 +250,69 @@ const metrics = [
   .ctable thead th {
     position: sticky;
     top: 0;
-    background: var(--ink);
-    color: var(--on-dark);
+    background: var(--surface-raised);
+    color: var(--text);
     font-family: var(--font-mono);
     font-size: var(--step--2);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
+    border-bottom-color: var(--line-strong);
   }
   .ctable thead th[data-col='growth'] {
-    background: var(--cobalt);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .ctable__feature {
     position: sticky;
     left: 0;
     z-index: 1;
     text-align: left !important;
-    font-weight: 600;
-    background: var(--white);
+    font-weight: 650;
+    background: var(--surface-solid);
     width: 40%;
     min-width: 180px;
+    box-shadow: inset -1px 0 0 var(--line);
   }
   .ctable thead .ctable__feature {
-    background: var(--ink);
+    background: var(--surface-raised);
     z-index: 2;
   }
   .ctable tbody tr:hover th,
   .ctable tbody tr:hover td {
-    background: var(--paper);
+    background-color: var(--surface-raised);
   }
   .ctable td[data-col='growth'] {
-    background: rgb(47 95 255 / 0.05);
+    background: rgb(255 179 56 / 0.06);
   }
   .ctable__yes {
     display: inline-flex;
-    color: var(--cobalt-deep);
+    color: var(--ok);
   }
   .ctable__no {
     display: inline-flex;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .ctable__addon {
     display: inline-block;
     padding: 2px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     border: 1px dashed var(--line-strong);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
     white-space: nowrap;
   }
   .ctable__text {
-    font-weight: 600;
+    font-weight: 650;
   }
   :global([data-highlight='starter']) td[data-col='starter'],
   :global([data-highlight='growth']) td[data-col='growth'],
   :global([data-highlight='custom']) td[data-col='custom'] {
-    background: var(--cobalt-tint);
-    box-shadow: inset 2px 0 0 var(--cobalt), inset -2px 0 0 var(--cobalt);
+    background: var(--link-fill);
+    box-shadow: inset 2px 0 0 var(--link), inset -2px 0 0 var(--link);
   }
   .ctable td {
     transition: background-color var(--dur-2) ease;

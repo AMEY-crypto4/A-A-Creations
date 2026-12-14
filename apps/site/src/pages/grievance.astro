@@ -19,7 +19,7 @@ const { grievance: t } = copyFor();
 >
   <li slot="toc-before"><a href="#officer">{t.officer.title}</a></li>
   <section slot="before" class="officer" id="officer" aria-labelledby="officer-title">
-    <div class="officer__card">
+    <div class="officer__card glass">
       <h2 class="h3" id="officer-title">{t.officer.title}</h2>
       <dl class="facts">
         {
@@ -58,13 +58,19 @@ const { grievance: t } = copyFor();
     }
   }
   .officer__card {
+    position: relative;
+    overflow: hidden;
     display: grid;
     gap: var(--space-3);
     padding: clamp(20px, 3vw, 32px);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-top: 6px solid var(--cobalt);
+  }
+  .officer__card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--link);
   }
   .officer__card a {
     overflow-wrap: anywhere;
@@ -79,17 +85,18 @@ const { grievance: t } = copyFor();
     gap: 2px;
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-lg);
-    background: var(--ink);
-    color: var(--on-dark);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
   }
   .timeline__value {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1.8rem;
-    color: var(--amber);
+    letter-spacing: -0.018em;
+    color: var(--accent);
     line-height: 1.1;
   }
   .timeline__label {
-    color: var(--on-dark);
+    color: var(--text);
   }
 </style>

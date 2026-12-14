@@ -11,7 +11,7 @@ const { whatsapp } = copyFor();
 </a>
 
 <style>
-  /* Dark WhatsApp teal (#075e54) keeps the white icon at 7.7:1; the white ring separates it from dark sections. */
+  /* Dark WhatsApp teal (#075e54) keeps the white icon at 7.7:1; the 2px white ring shows it on dark. */
   .wa-float {
     position: fixed;
     right: max(16px, env(safe-area-inset-right));
@@ -24,21 +24,21 @@ const { whatsapp } = copyFor();
     min-width: 56px;
     min-height: 56px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--wa);
     color: var(--white);
     box-shadow:
-      0 0 0 3px var(--white),
-      0 10px 28px rgb(20 22 31 / 0.28);
+      0 0 0 2px var(--white),
+      0 12px 32px rgb(0 0 0 / 0.45);
     text-decoration: none;
-    font-weight: 650;
+    font-weight: 700;
   }
   .wa-float:hover {
-    background: #054a42;
+    background: var(--wa-hover);
   }
   .wa-float:focus-visible {
-    outline: 3px solid var(--cobalt);
-    outline-offset: 4px;
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
   }
   .wa-float__label {
     display: none;
@@ -53,10 +53,10 @@ const { whatsapp } = copyFor();
   }
   @media (prefers-reduced-motion: no-preference) {
     .wa-float {
-      transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-1) ease;
+      transition: transform 260ms var(--ease-spring), background-color var(--dur-1) ease;
     }
     .wa-float:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.03);
     }
   }
 </style>

@@ -13,7 +13,7 @@ const { requestReceived: t, rightsRequest } = copyFor();
       <span class="rcv__mark" aria-hidden="true"><Icon name="check" size={32} /></span>
       <h1 class="h1">{t.title}</h1>
       <p class="lead">{t.lead}</p>
-      <div class="rcv__card">
+      <div class="rcv__card glass">
         <h2 class="h4">{rightsRequest.how.title}</h2>
         <ol class="rcv__steps">
           {rightsRequest.how.steps.map((s) => <li>{s}</li>)}
@@ -41,21 +41,24 @@ const { requestReceived: t, rightsRequest } = copyFor();
     place-items: center;
     width: 64px;
     height: 64px;
-    border-radius: 16px;
-    background: var(--cobalt);
-    color: var(--white);
+    border-radius: 20px;
+    background: var(--ok-fill);
+    border: 1px solid rgb(110 231 183 / 0.4);
+    color: var(--ok);
   }
   .rcv__card {
     width: 100%;
     padding: var(--space-5);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
   }
   .rcv__steps {
     display: grid;
     gap: var(--space-2);
     margin-top: var(--space-3);
     padding-left: 1.3em;
+  }
+  .rcv__steps li::marker {
+    color: var(--link);
+    font-weight: 700;
   }
 </style>

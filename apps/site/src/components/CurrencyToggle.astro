@@ -31,28 +31,28 @@ const { pricingCopy } = copyFor();
   .currency__group {
     display: inline-flex;
     padding: 4px;
-    border-radius: 999px;
-    background: var(--white);
-    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
   }
   .currency__btn {
     min-height: 44px;
     min-width: 88px;
     padding: 0 16px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: transparent;
-    color: var(--ink);
-    font-weight: 650;
+    color: var(--text);
+    font-weight: 700;
     cursor: pointer;
     transition: background-color var(--dur-1) ease, color var(--dur-1) ease;
   }
   .currency__btn[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--on-dark);
+    background: var(--link);
+    color: var(--bg);
   }
   .currency__btn:not([aria-pressed='true']):hover {
-    background: var(--paper-2);
+    background: var(--glass-strong);
   }
   .currency__note {
     margin-top: var(--space-3);

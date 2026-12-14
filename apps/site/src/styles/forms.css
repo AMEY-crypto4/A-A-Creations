@@ -1,4 +1,7 @@
-/* Form styles shared by the enquiry, audit, rights-request and withdrawal forms. */
+/* Form styles shared by the enquiry, audit, rights-request and withdrawal forms ("Midnight glass"):
+   the form is a glass panel; inputs sit on --surface-solid with --input-border (3.8:1), 14px radius,
+   and a 3px --focus ring. Radio choices are glass cards; the selected one gets a --link border and a
+   12% fill. */
 .eform-wrap {
   display: grid;
   gap: var(--space-6);
@@ -14,10 +17,10 @@
   display: grid;
   gap: var(--space-5);
   padding: clamp(20px, 3.5vw, 40px);
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--glass-shadow);
 }
 .field {
   display: grid;
@@ -25,7 +28,7 @@
 }
 .field label,
 .field-pair legend {
-  font-weight: 650;
+  font-weight: 700;
 }
 .field-pair {
   display: grid;
@@ -34,7 +37,7 @@
   margin: 0;
   padding: var(--space-4);
   border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-input);
   min-width: 0;
 }
 .field-pair legend {
@@ -50,24 +53,29 @@
   }
 }
 .req {
-  font-weight: 400;
+  font-weight: 450;
   font-size: 0.85em;
-  color: var(--slate);
+  color: var(--text-muted);
 }
 input[type='text'],
 input[type='email'],
 input[type='tel'],
+input[type='number'],
 select,
 textarea {
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
-  border: 1.5px solid #8a8f9b;
-  border-radius: var(--radius);
-  background: var(--white);
-  color: var(--ink);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-input);
+  background: var(--surface-solid);
+  color: var(--text);
   font-size: 1rem;
   transition: border-color var(--dur-1) ease, box-shadow var(--dur-1) ease;
+}
+::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
 }
 textarea {
   min-height: 140px;
@@ -77,32 +85,33 @@ textarea {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: var(--ink);
+  border-color: rgb(255 255 255 / 0.62);
 }
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
-  border-color: var(--cobalt);
+  border-color: var(--focus);
 }
 [aria-invalid='true'] {
   border-color: var(--danger) !important;
 }
 .field__hint {
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--text-muted);
 }
 .field__note {
   font-size: var(--step--1);
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
-  background: var(--cobalt-tint);
-  color: var(--ink);
+  border: 1px solid rgb(157 180 255 / 0.3);
+  background: var(--link-fill);
+  color: var(--text);
 }
 .field__error {
   font-size: var(--step--1);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--danger);
 }
 .consent {
@@ -121,7 +130,7 @@ textarea:focus-visible {
   width: 24px;
   height: 24px;
   margin: 2px 0 0;
-  accent-color: var(--cobalt);
+  accent-color: var(--link);
 }
 .check label {
   min-height: 44px;
@@ -140,10 +149,10 @@ textarea:focus-visible {
 }
 .form-summary {
   padding: var(--space-4);
-  border-radius: var(--radius);
+  border-radius: var(--radius-input);
   border: 2px solid var(--danger);
-  background: var(--danger-tint);
-  color: var(--ink);
+  background: var(--danger-fill);
+  color: var(--text);
 }
 .form-summary .form-summary__title {
   font-weight: 700;
@@ -167,13 +176,45 @@ textarea:focus-visible {
   }
 }
 
+/* Glass radio cards (data-rights request types, quote builder packages) */
+.choice {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-input);
+  background: var(--glass);
+  cursor: pointer;
+  transition: border-color var(--dur-1) ease, background-color var(--dur-1) ease;
+}
+.choice:hover {
+  border-color: rgb(255 255 255 / 0.34);
+  background: var(--glass-strong);
+}
+.choice:has(input:checked) {
+  border-color: var(--link);
+  background: var(--link-fill);
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+.choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--link);
+}
+
 .notice-box {
   display: grid;
   gap: var(--space-4);
   padding: clamp(20px, 3vw, 28px);
   border-radius: var(--radius-lg);
-  background: var(--paper-2);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   font-size: 0.95rem;
 }
 @media (min-width: 960px) {
@@ -183,12 +224,13 @@ textarea:focus-visible {
   }
 }
 .notice-box__title {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
 }
 .notice-box__list {
   list-style: none;
   display: grid;
   gap: 8px;
+  color: var(--text-muted);
 }
 .notice-box__list li {
   position: relative;
@@ -202,22 +244,22 @@ textarea:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background: var(--cobalt);
+  background: var(--link);
 }
 .notice-box__links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 650;
 }
 .notice-box__alt {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line);
 }
 .notice-box__alt-title {
-  font-weight: 650;
+  font-weight: 700;
 }
 .notice-box__alt .link-arrow {
   overflow-wrap: anywhere;

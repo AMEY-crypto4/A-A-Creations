@@ -47,7 +47,14 @@ const items = (await getTestimonials()).slice(0, limit);
     display: grid;
     gap: var(--space-4);
     align-content: space-between;
-    border-top: 6px solid var(--amber);
+    overflow: hidden;
+  }
+  .quote::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--accent);
   }
   .quote blockquote {
     margin: 0;
@@ -55,7 +62,7 @@ const items = (await getTestimonials()).slice(0, limit);
     line-height: 1.55;
   }
   .quote__by {
-    color: var(--slate);
+    color: var(--text-muted);
     font-size: 0.95rem;
   }
 </style>

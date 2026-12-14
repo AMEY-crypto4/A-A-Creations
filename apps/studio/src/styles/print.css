@@ -1,8 +1,9 @@
-/* Quote and invoice print view: an A4 sheet on screen, and only the sheet when printed (Save as PDF). */
+/* Quote and invoice print view: an A4 sheet on screen, and only the sheet when printed (Save as PDF).
+   The sheet is white paper with ink text inside the dark UI (see "paper" in app.css); printing is always light:
+   the reset at the bottom puts every token back to ink on white. */
 
 .print-page {
-  padding: 20px 24px 48px;
-  background: var(--chrome);
+  padding: 14px 18px 48px;
   min-height: 100%;
 }
 .print-toolbar {
@@ -23,7 +24,8 @@
   padding: 16mm 15mm 14mm;
   background: #fff;
   color: #14161f;
-  box-shadow: 0 2px 14px rgba(20, 22, 31, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
   font-size: 12.5px;
   line-height: 1.45;
   overflow: hidden;
@@ -131,6 +133,13 @@
   margin-right: 6px;
 }
 
+.sheet-lines-wrap {
+  overflow-x: auto;
+}
+.sheet-lines-wrap:focus-visible {
+  outline: 2px solid #2347e0;
+  outline-offset: 2px;
+}
 .sheet-lines {
   width: 100%;
   border-collapse: collapse;
@@ -266,6 +275,16 @@
     width: 100%;
   }
 }
+@media (max-width: 600px) {
+  .sheet {
+    padding: 16px 12px;
+  }
+  .sheet-lines th,
+  .sheet-lines td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
 
 @page {
   size: A4;
@@ -273,15 +292,56 @@
 }
 
 @media print {
+  /* Always print light, whatever the screen theme: ink on white, no glow, no glass, no motion. */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface-solid: #ffffff;
+    --glass: #ffffff;
+    --glass-strong: #f6f7f4;
+    --glass-border: #cdd1d8;
+    --glass-dialog: #ffffff;
+    --chip: #f6f7f4;
+    --text: #14161f;
+    --text-muted: #5b616e;
+    --text-faint: #6b7180;
+    --link: #14161f;
+    --focus: #14161f;
+    --line: #e3e5e8;
+    --input-border: #8a909c;
+    --ok: #136b3e;
+    --danger: #b42318;
+    --warn: #7a4b00;
+    --link-soft: #edf1ff;
+    --ok-soft: #e6f4ec;
+    --danger-soft: #fdeceb;
+    --warn-soft: #fff4de;
+    --shadow: none;
+    --shadow-sm: none;
+  }
   html,
   body,
   #root {
     height: auto;
-    background: #fff;
+    background: #fff !important;
+    color: #14161f;
+  }
+  body::before {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
   }
   .workbench {
     display: block;
     height: auto;
+    padding: 0;
     overflow: visible;
   }
   .titlebar,
@@ -291,6 +351,7 @@
   .banner,
   .toaster,
   .skip-link,
+  .palette-trigger,
   .no-print,
   dialog {
     display: none !important;
@@ -300,6 +361,7 @@
     display: block;
     position: static;
     overflow: visible;
+    padding: 0;
   }
   .panel {
     position: static;
@@ -307,6 +369,14 @@
   }
   .panel[hidden] {
     display: none;
+  }
+  .card,
+  .table-wrap,
+  .kanban-col,
+  .kanban-card {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-color: #cdd1d8 !important;
   }
   .print-page {
     padding: 0;
@@ -317,7 +387,11 @@
     min-height: 0;
     padding: 0;
     margin: 0;
+    border-radius: 0;
     box-shadow: none;
+    overflow: visible;
+  }
+  .sheet-lines-wrap {
     overflow: visible;
   }
   .sheet-lines tr {

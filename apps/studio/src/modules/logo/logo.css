@@ -1,4 +1,5 @@
-/* Logo & brand kit. Uses the app.css variables; nothing here overrides shared classes. */
+/* Logo & brand kit. Uses the app.css variables; nothing here overrides shared classes. The logo canvas,
+   concept art and version thumbnails are white paper (see "paper" in app.css). */
 .logo-start,
 .logo-studio,
 .logo-kits,
@@ -22,9 +23,9 @@
   align-items: stretch;
   gap: 6px;
   padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass);
   color: var(--text);
   text-align: left;
   text-decoration: none;
@@ -33,8 +34,9 @@
 }
 .logo-concept:hover,
 .logo-kit:hover {
-  border-color: var(--accent-line);
-  box-shadow: var(--shadow);
+  border-color: var(--link-line);
+  background: var(--glass-strong);
+  text-decoration: none;
 }
 .logo-concept-art {
   height: 150px;
@@ -42,8 +44,7 @@
   align-items: center;
   justify-content: center;
   padding: 14px;
-  border-radius: var(--radius);
-  background: var(--paper);
+  border-radius: 12px;
 }
 .logo-concept-art img {
   max-width: 100%;
@@ -69,9 +70,8 @@
   align-items: center;
   justify-content: center;
   padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.3);
 }
 .logo-preview img {
   max-width: 100%;
@@ -92,18 +92,22 @@
   flex-direction: column;
   gap: 4px;
   padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass);
   color: var(--text);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
 }
+.logo-variant:hover,
+.logo-palette:hover {
+  background: var(--glass-strong);
+}
 .logo-variant.selected,
 .logo-palette.selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  border-color: var(--link);
+  box-shadow: 0 0 0 1px var(--link);
 }
 .logo-thumb {
   height: 54px;
@@ -111,8 +115,7 @@
   align-items: center;
   justify-content: center;
   padding: 6px;
-  border-radius: 4px;
-  background: var(--paper);
+  border-radius: 6px;
 }
 .logo-thumb img {
   max-width: 100%;
@@ -143,8 +146,8 @@
   margin: 0;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
+  border-radius: 18px;
+  background: var(--surface-solid);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -163,17 +166,18 @@
 }
 .logo-row input[type='range'] {
   width: 100%;
-  accent-color: var(--accent);
+  accent-color: var(--link);
   min-height: 34px;
 }
 .logo-palette {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  background: var(--glass);
   color: var(--text);
   font: inherit;
   font-size: 12.5px;
@@ -185,7 +189,7 @@
 .logo-swatches span {
   width: 14px;
   height: 20px;
-  border: 1px solid rgba(20, 22, 31, 0.15);
+  border: 1px solid rgb(255 255 255 / 0.25);
 }
 .logo-swatches span:first-child {
   border-radius: 4px 0 0 4px;
@@ -198,13 +202,13 @@
   gap: 6px;
 }
 .logo-colour-row input[type='color'] {
-  width: 40px;
-  min-width: 40px;
-  height: 34px;
-  padding: 2px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
+  width: 44px;
+  min-width: 44px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-sm);
+  background: var(--surface-solid);
 }
 .logo-checks {
   list-style: none;

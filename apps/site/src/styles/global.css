@@ -1,4 +1,4 @@
-/* Base styles, layout primitives and shared components. Tokens: ./tokens.css */
+/* Base styles, layout primitives and shared components: "Midnight glass". Tokens: ./tokens.css */
 @import './tokens.css';
 
 /* ---------- Reset ---------- */
@@ -11,6 +11,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  background: var(--bg);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -20,7 +21,6 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--step-0);
@@ -28,6 +28,7 @@ body {
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 img,
@@ -52,9 +53,9 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 720;
+  font-weight: 760;
   line-height: var(--leading-snug);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 p {
@@ -75,7 +76,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 strong {
-  font-weight: 650;
+  font-weight: 700;
 }
 hr {
   border: 0;
@@ -85,15 +86,69 @@ hr {
 table {
   border-collapse: collapse;
 }
+::selection {
+  background: rgb(157 180 255 / 0.35);
+  color: var(--text);
+}
+
+/* ---------- Background glow: one fixed layer of three radial gradients (no blur filter) ---------- */
+.glow {
+  position: fixed;
+  inset: -12vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 50% 50%, rgb(59 75 214 / 0.42), rgb(59 75 214 / 0) 100%) 0 0 / 70vmax 70vmax no-repeat,
+    radial-gradient(closest-side at 50% 50%, rgb(139 63 209 / 0.32), rgb(139 63 209 / 0) 100%) 100% 0 / 62vmax 62vmax no-repeat,
+    radial-gradient(closest-side at 50% 50%, rgb(14 143 168 / 0.3), rgb(14 143 168 / 0) 100%) 40% 100% / 66vmax 66vmax no-repeat;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: glow-drift 32s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+@keyframes glow-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vmax, -3vmax, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-3vmax, 2vmax, 0) scale(0.97);
+  }
+}
+
+/* ---------- Glass (docs/DESIGN.md "Glass, and how it stays fast") ---------- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+/* Blur only on the header, hero panel, floating hero cards and the final call-to-action panel. */
+.glass--blur {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass--blur {
+    background: var(--surface-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass--blur {
+    background: var(--surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 
 /* ---------- Focus ---------- */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-}
-.on-dark :focus-visible,
-.on-dark:focus-visible {
-  outline-color: var(--focus-dark);
 }
 /* <main> is focusable (tabindex=-1) only as the skip-link target. */
 #main:focus {
@@ -117,17 +172,16 @@ table {
   left: 12px;
   top: -100px;
   z-index: 100;
-  padding: 12px 18px;
+  padding: 12px 20px;
   min-height: var(--tap);
-  background: var(--ink);
-  color: var(--on-dark);
-  border-radius: var(--radius);
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
   text-decoration: none;
 }
 .skip-link:focus {
   top: 12px;
-  outline-color: var(--focus-dark);
 }
 
 /* ---------- Layout ---------- */
@@ -140,32 +194,31 @@ table {
 .container--narrow {
   max-width: calc(820px + 2 * var(--gutter));
 }
+/* Sections sit straight on the glow background; two neighbours are about --section apart. */
 .section {
-  padding-block: var(--section);
+  position: relative;
+  padding-block: calc(var(--section) * 0.55);
 }
 .section--tight {
-  padding-block: calc(var(--section) * 0.6);
+  padding-block: calc(var(--section) * 0.35);
 }
 .section--alt {
-  background: var(--paper-2);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), rgb(255 255 255 / 0.025) 18%, rgb(255 255 255 / 0.025) 82%, rgb(255 255 255 / 0));
 }
-.section--rule {
-  border-top: 1px solid var(--line);
+.section--rule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--line);
 }
-.on-dark {
-  --text: var(--on-dark);
-  --text-muted: var(--on-dark-muted);
-  --link: var(--cobalt-soft);
-  --line: var(--line-dark);
-  --focus: var(--focus-dark);
-  background: var(--ink);
-  color: var(--on-dark);
-}
+/* Kept for markup written for the old light design: everything is dark now. */
+.on-dark,
 .on-dark--glow {
-  background:
-    radial-gradient(60% 80% at 85% 0%, rgb(47 95 255 / 0.32), transparent 70%),
-    radial-gradient(40% 60% at 0% 100%, rgb(255 179 56 / 0.1), transparent 70%),
-    var(--ink);
+  color: var(--text);
 }
 .stack > * + * {
   margin-top: var(--stack, var(--space-4));
@@ -201,34 +254,38 @@ table {
   font-size: var(--step-5);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
-  font-weight: 780;
+  font-weight: 800;
 }
 .h1 {
   font-size: var(--step-4);
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
-  font-weight: 760;
+  font-weight: 800;
 }
 .h2 {
   font-size: var(--step-3);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-  font-weight: 740;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  font-weight: 800;
 }
 .h3 {
   font-size: var(--step-2);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
+  font-weight: 780;
 }
 .h4 {
   font-size: var(--step-1);
   line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 760;
 }
 .lead {
   font-size: var(--step-1);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text-muted);
   max-width: 58ch;
+  font-weight: 450;
 }
 .muted {
   color: var(--text-muted);
@@ -257,6 +314,25 @@ table {
 .prose li + li {
   margin-top: 0.4em;
 }
+.prose li::marker {
+  color: var(--link);
+}
+.prose code,
+.prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-3) var(--space-5);
+  border-left: 3px solid var(--link);
+  background: var(--link-fill);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
 .mono {
   font-family: var(--font-mono);
 }
@@ -268,10 +344,10 @@ table {
   gap: 0.7em;
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--link);
 }
 .eyebrow::before {
   content: '';
@@ -279,20 +355,15 @@ table {
   height: 8px;
   flex: none;
   background:
-    linear-gradient(var(--amber), var(--amber)) left / 8px 8px no-repeat,
-    linear-gradient(var(--cobalt), var(--cobalt)) right / 8px 8px no-repeat;
-  border-radius: 1px;
-}
-.on-dark .eyebrow::before {
-  background:
-    linear-gradient(var(--amber), var(--amber)) left / 8px 8px no-repeat,
-    linear-gradient(var(--cobalt-soft), var(--cobalt-soft)) right / 8px 8px no-repeat;
+    linear-gradient(var(--brand-amber), var(--brand-amber)) left / 8px 8px no-repeat,
+    linear-gradient(var(--brand-cobalt), var(--brand-cobalt)) right / 8px 8px no-repeat;
+  border-radius: 2px;
 }
 
 .section-head {
   display: grid;
   gap: var(--space-4);
-  max-width: 760px;
+  max-width: 780px;
   margin-bottom: clamp(32px, 5vw, 56px);
 }
 .section-head--center {
@@ -301,23 +372,23 @@ table {
   justify-items: center;
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons: pills, 48px tall. Amber primary, glass secondary. ---------- */
 .btn {
-  --btn-bg: var(--cobalt);
-  --btn-fg: var(--white);
-  --btn-border: var(--cobalt);
+  --btn-bg: var(--accent);
+  --btn-fg: var(--on-accent);
+  --btn-border: var(--accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6em;
   min-height: 48px;
-  padding: 0.7em 1.35em;
-  border: 2px solid var(--btn-border);
-  border-radius: var(--radius);
+  padding: 0.7em 1.45em;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 700;
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
@@ -326,58 +397,71 @@ table {
   transition:
     background-color var(--dur-1) ease,
     border-color var(--dur-1) ease,
-    transform var(--dur-1) var(--ease-out),
     box-shadow var(--dur-1) ease;
 }
 .btn:hover {
-  --btn-bg: var(--cobalt-deep);
-  --btn-border: var(--cobalt-deep);
+  --btn-bg: var(--accent-hover);
+  --btn-border: var(--accent-hover);
   text-decoration: none;
 }
-.btn:active {
-  transform: translateY(1px);
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition:
+      background-color var(--dur-1) ease,
+      border-color var(--dur-1) ease,
+      box-shadow var(--dur-1) ease,
+      transform 260ms var(--ease-spring);
+  }
+  .btn:hover {
+    transform: translateY(-1px) scale(1.03);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
 }
 .btn svg {
   width: 1.1em;
   height: 1.1em;
 }
+.btn--amber {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--on-accent);
+  --btn-border: var(--accent);
+}
+/* Glass secondary button */
 .btn--ghost {
-  --btn-bg: transparent;
+  --btn-bg: var(--glass);
   --btn-fg: var(--text);
-  --btn-border: var(--line-strong);
+  --btn-border: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
 .btn--ghost:hover {
-  --btn-bg: rgb(20 22 31 / 0.05);
-  --btn-border: var(--ink);
+  --btn-bg: var(--glass-strong);
+  --btn-border: rgb(255 255 255 / 0.3);
 }
-.on-dark .btn--ghost {
-  --btn-border: rgb(245 246 243 / 0.4);
-}
-.on-dark .btn--ghost:hover {
-  --btn-bg: rgb(245 246 243 / 0.08);
-  --btn-border: var(--on-dark);
-}
-/* Amber buttons only on dark backgrounds (ink text, 10:1) */
-.btn--amber {
-  --btn-bg: var(--amber);
-  --btn-fg: var(--ink);
-  --btn-border: var(--amber);
-}
-.btn--amber:hover {
-  --btn-bg: #ffc566;
-  --btn-border: #ffc566;
-}
+/* WhatsApp: dark teal with white text (7.7:1) and a 2px white ring so it shows on dark */
 .btn--wa {
   --btn-bg: var(--wa);
   --btn-fg: var(--white);
   --btn-border: var(--wa);
+  box-shadow: 0 0 0 2px var(--white);
 }
 .btn--wa:hover {
-  --btn-bg: #054a42;
-  --btn-border: #054a42;
+  --btn-bg: var(--wa-hover);
+  --btn-border: var(--wa-hover);
 }
-.on-dark .btn--wa {
-  --btn-border: rgb(255 255 255 / 0.5);
+.btn--wa:focus-visible {
+  outline-offset: 5px;
+}
+/* Dark button on the light "featured" card */
+.btn--feat {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--white);
+  --btn-border: var(--ink);
+}
+.btn--feat:hover {
+  --btn-bg: #2a2e3d;
+  --btn-border: #2a2e3d;
 }
 .btn--block {
   width: 100%;
@@ -394,7 +478,7 @@ table {
   align-items: center;
   gap: 0.4em;
   min-height: var(--tap);
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: none;
   color: var(--link);
 }
@@ -406,33 +490,73 @@ table {
 .link-arrow:hover {
   text-decoration: underline;
 }
-.link-arrow:hover svg {
-  transform: translate(2px, -2px);
+@media (prefers-reduced-motion: no-preference) {
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 
-/* ---------- Cards ---------- */
+/* Pill links (on-page jump navs, topic filters, industry lists) */
+.pill-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-1) ease, border-color var(--dur-1) ease;
+}
+.pill-link:hover {
+  background: var(--glass-strong);
+  border-color: rgb(255 255 255 / 0.3);
+  text-decoration: none;
+}
+.pill-link[aria-current='page'] {
+  background: var(--link);
+  border-color: var(--link);
+  color: var(--bg);
+}
+
+/* ---------- Cards: glass, 24px radius ---------- */
 .card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
   padding: clamp(20px, 3vw, 32px);
 }
 .card--lift {
   transition:
-    transform var(--dur-2) var(--ease-out),
-    box-shadow var(--dur-2) var(--ease-out),
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color var(--dur-2) ease,
     border-color var(--dur-2) ease;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card--lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-2);
-    border-color: var(--line-strong);
-  }
+.card--lift:hover {
+  background-color: var(--glass-strong);
+  border-color: rgb(255 255 255 / 0.24);
 }
-.on-dark .card {
-  --surface: var(--ink-2);
+/* Lift 6px with a slight 3D tilt, fine pointers only */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card--lift:hover,
+  .tilt:hover {
+    transform: perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-6px);
+  }
+  .tilt {
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
 .card-link::after {
   /* Makes the whole card clickable while keeping one accessible link */
@@ -447,30 +571,39 @@ table {
 }
 .card-link:hover {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.card-link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.3em 0.7em;
-  border-radius: 999px;
+  padding: 0.32em 0.75em;
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: var(--cobalt-tint);
-  color: var(--cobalt-deep);
+  background: var(--link);
+  color: var(--bg);
   white-space: nowrap;
 }
 .badge--amber {
-  background: var(--amber);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .badge--ink {
-  background: var(--ink);
-  color: var(--on-dark);
+  background: var(--glass-strong);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
 }
 .badge--outline {
   background: transparent;
@@ -492,14 +625,11 @@ table {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.5em;
+  top: 0.48em;
   width: 0.62em;
   height: 0.62em;
-  border-radius: 2px;
-  background: var(--cobalt);
-}
-.on-dark .ticks li::before {
-  background: var(--amber);
+  border-radius: 3px;
+  background: var(--link);
 }
 
 /* Definition rows (legal identity, contact facts) */
@@ -526,22 +656,17 @@ table {
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--text-muted);
-  padding-top: 0.2em;
+  padding-top: 0.25em;
 }
 .facts dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Page hero for inner pages */
 .page-hero {
-  padding-block: clamp(48px, 9vw, 112px) clamp(40px, 6vw, 72px);
-  border-bottom: 1px solid var(--line);
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -1px -1px;
-  mask-image: none;
+  position: relative;
+  padding-block: clamp(40px, 8vw, 104px) clamp(36px, 6vw, 72px);
 }
 .page-hero__inner {
   display: grid;
@@ -554,22 +679,34 @@ table {
 
 /* Notice box */
 .note {
-  border-left: 3px solid var(--cobalt);
-  background: var(--cobalt-tint);
+  border: 1px solid rgb(157 180 255 / 0.3);
+  border-left: 3px solid var(--link);
+  background: var(--link-fill);
   padding: var(--space-4) var(--space-5);
   border-radius: 0 var(--radius) var(--radius) 0;
-  color: var(--ink);
+  color: var(--text);
 }
 .note--amber {
-  border-left-color: var(--amber);
-  background: var(--amber-tint);
+  border-color: rgb(255 207 122 / 0.3);
+  border-left-color: var(--warn);
+  background: var(--warn-fill);
+}
+
+/* Shared data tables: solid surface, hairline rows, sticky first column inside a scroll region */
+.table-scroll {
+  /* Containing block for visually-hidden text in cells, so it is clipped with the table. */
+  position: relative;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-solid);
 }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-pending {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   .reveal-in {
     opacity: 1;

@@ -7,7 +7,7 @@
 .audit-pick input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent);
+  accent-color: var(--link);
 }
 .audit-site {
   overflow-wrap: anywhere;
@@ -30,7 +30,7 @@
   grid-template-columns: auto auto;
   align-items: baseline;
   column-gap: 4px;
-  color: var(--ink);
+  color: var(--text);
 }
 .audit-score-n {
   font-size: 44px;
@@ -42,19 +42,19 @@
   color: var(--danger);
 }
 .audit-score.amber .audit-score-n {
-  color: var(--amber-ink);
+  color: var(--warn);
 }
 .audit-score.green .audit-score-n {
   color: var(--ok);
 }
 .audit-score-of {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 15px;
 }
 .audit-score-label {
   grid-column: 1 / -1;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .audit-groups {
   display: flex;
@@ -64,7 +64,7 @@
 }
 .audit-groups dt {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .audit-groups dd {
   margin: 2px 0 0;
@@ -94,7 +94,7 @@
 }
 .audit-label {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
 }
 .audit-passed summary {
   cursor: pointer;
@@ -106,10 +106,10 @@
 .audit-message {
   white-space: pre-line;
   margin: 0 0 6px;
-  padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
+  padding: 12px 14px;
+  border-radius: var(--r-input);
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.3);
   font-size: 13.5px;
   overflow-wrap: anywhere;
 }

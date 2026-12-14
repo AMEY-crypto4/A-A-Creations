@@ -21,6 +21,12 @@ interface HomeData {
   openLeads: number;
 }
 
+/** Bar length for a pipeline stage: share of the biggest stage, with a sliver for stages that have anyone. */
+function barWidth(count: number, all: Array<{ count: number }>): number {
+  const max = Math.max(1, ...all.map((p) => p.count));
+  return count ? Math.max(6, Math.round((count / max) * 100)) : 0;
+}
+
 function greeting(): string {
   const h = new Date().getHours();
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -32,14 +38,14 @@ export function HomePage() {
   const owner = realOwnerName(catalog);
 
   return (
-    <div className="page">
+    <div className="page home">
       <PageHeader
         eyebrow={data ? formatDate(data.today) : 'Today'}
         title={`${greeting()}${owner ? `, ${owner}` : ''}`}
         subtitle="Here is what needs you today."
         actions={
           <>
-            <Link to="/leads/new" className="btn">
+            <Link to="/leads/new" className="btn primary">
               <Icon name="plus" /> New lead
             </Link>
             <Link to="/quotes/new" className="btn">
@@ -80,7 +86,7 @@ export function HomePage() {
                 </span>
               </div>
             </Link>
-            <Link to="/projects" className="card stat-card">
+            <Link to="/projects" className="card stat-card feat">
               <div className="stat">
                 <span className="stat-label">Active projects</span>
                 <span className="stat-value">{data.activeProjects.length}</span>
@@ -135,14 +141,20 @@ export function HomePage() {
                     Open board
                   </Link>
                 </div>
-                <div className="pipeline-strip">
+                <ul className="pipeline-bars">
                   {data.pipeline.map((p) => (
-                    <Link key={p.stage} to={`/clients?stage=${p.stage}`}>
-                      <div className="n">{p.count}</div>
-                      <div className="s">{STAGE_LABEL[p.stage]}</div>
-                    </Link>
+                    <li key={p.stage}>
+                      <Link to={`/clients?stage=${p.stage}`} className={`pipeline-bar stage-${p.stage}`}>
+                        <span className="s">{STAGE_LABEL[p.stage]}</span>
+                        <span className="track" aria-hidden="true">
+                          {/* Width is set through the CSSOM (React style prop), which the CSP allows. */}
+                          <span className="fill" style={{ width: `${barWidth(p.count, data.pipeline)}%` }} />
+                        </span>
+                        <span className="n">{p.count}</span>
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
               <section className="card" aria-labelledby="h-recent">
                 <div className="card-head">

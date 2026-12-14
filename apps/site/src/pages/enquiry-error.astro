@@ -47,9 +47,12 @@ const { enquiryError: t } = copyFor();
     gap: var(--space-3);
     padding: var(--space-5);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-left: 6px solid var(--danger);
+    background: var(--danger-fill);
+    border: 1px solid rgb(255 180 171 / 0.35);
+    border-left: 4px solid var(--danger);
+  }
+  .ee__card :global(.ticks li::before) {
+    background: var(--danger);
   }
   .ee a.link-arrow {
     overflow-wrap: anywhere;

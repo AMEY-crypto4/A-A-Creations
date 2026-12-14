@@ -47,14 +47,6 @@ const table = t.storageTable;
     gap: var(--space-4);
     scroll-margin-top: calc(var(--header-h) + 16px);
   }
-  .table-scroll {
-    /* Containing block for visually-hidden text in cells, so it is clipped with the table. */
-    position: relative;
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-  }
   .storage-table {
     width: 100%;
     min-width: 560px;
@@ -68,18 +60,28 @@ const table = t.storageTable;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
   }
+  .storage-table tbody tr:last-child th,
+  .storage-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
   .storage-table thead th {
-    background: var(--paper-2);
+    background: var(--surface-raised);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
+  .storage-table tbody th {
+    position: sticky;
+    left: 0;
+    background: var(--surface-solid);
+    box-shadow: inset -1px 0 0 var(--line);
+  }
   .storage-table code {
     font-family: var(--font-mono);
     font-size: 0.9em;
-    background: var(--paper-2);
+    background: var(--glass-strong);
     padding: 1px 6px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 </style>

@@ -1,4 +1,5 @@
-/* Site generator. Only sg-* classes; everything else comes from styles/app.css. */
+/* Site generator. Only sg-* classes; everything else comes from styles/app.css. The preview frame sits on
+   white paper (see "paper" in app.css): generated sites keep their own themes. */
 
 .sg-card-title {
   margin-bottom: 12px;
@@ -21,15 +22,18 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 12px 14px;
   cursor: pointer;
-  background: var(--bg);
+  background: var(--glass);
+}
+.sg-template:hover {
+  background: var(--glass-strong);
 }
 .sg-template.on {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--link);
+  background: var(--link-soft);
 }
 .sg-template strong {
   display: block;
@@ -38,7 +42,7 @@
   margin-top: 3px;
 }
 .sg-template:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -54,9 +58,9 @@
   gap: 8px;
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 10px;
-  background: var(--paper);
+  border-radius: 16px;
+  padding: 10px 12px;
+  background: var(--chip);
 }
 .sg-row-fields {
   flex: 1;
@@ -75,9 +79,9 @@
   width: 56px;
   height: 56px;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--surface-solid);
 }
 
 /* File pickers: the input is visually hidden and its label is the button */
@@ -90,7 +94,7 @@
 }
 .sg-upload input:focus-visible + label,
 .sg-csv input:focus-visible + label {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .sg-upload label.disabled {
@@ -120,8 +124,9 @@
 }
 .sg-thumb {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 12px;
   padding: 6px;
+  background: var(--chip);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -132,7 +137,7 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 4px;
-  background: var(--chrome);
+  background: var(--chip);
 }
 .sg-thumb .name {
   font-family: var(--mono);
@@ -160,7 +165,7 @@
   width: 22px;
   height: 22px;
   border-radius: 4px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--glass-border);
 }
 .sg-colour {
   display: flex;
@@ -169,11 +174,11 @@
 }
 .sg-colour input[type='color'] {
   width: 44px;
-  height: 36px;
-  padding: 2px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
+  height: 40px;
+  padding: 3px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-sm);
+  background: var(--surface-solid);
 }
 
 /* Status lists (checklist, contrast checks) */
@@ -201,7 +206,7 @@
 }
 .sg-status .detail {
   display: block;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 12.5px;
 }
 
@@ -222,23 +227,23 @@
   margin-bottom: 10px;
 }
 .sg-frame-wrap {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--chrome);
+  border-radius: 18px;
+  background: #eceee9;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.3);
   padding: 10px;
   overflow: hidden;
 }
 .sg-frame-box {
   margin: 0 auto;
   overflow: hidden;
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  background: #ffffff;
+  box-shadow: 0 1px 8px rgb(20 22 31 / 0.18);
 }
 .sg-frame-box iframe {
   border: 0;
   display: block;
   transform-origin: 0 0;
-  background: var(--bg);
+  background: #ffffff;
 }
 .sg-preview-grid {
   display: grid;

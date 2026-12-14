@@ -31,7 +31,7 @@ const identity = legalIdentity();
   </section>
 
   <div class="container legal">
-    <nav class="legal__toc" aria-labelledby="toc-title">
+    <nav class="legal__toc glass" aria-labelledby="toc-title">
       <p class="legal__toc-title" id="toc-title">On this page</p>
       <ol>
         <slot name="toc-before" />
@@ -75,16 +75,16 @@ const identity = legalIdentity();
 <style>
   .legal-version {
     font-size: var(--step--1);
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .legal {
     display: grid;
     gap: var(--space-7);
-    padding-block: clamp(40px, 7vw, 88px) var(--section);
+    padding-block: clamp(16px, 4vw, 48px) var(--section);
   }
   @media (min-width: 1024px) {
     .legal {
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: var(--space-8);
     }
     .legal__toc {
@@ -96,10 +96,8 @@ const identity = legalIdentity();
     }
   }
   .legal__toc {
-    padding: var(--space-5);
+    padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
     font-size: 0.95rem;
   }
   .legal__toc-title {
@@ -107,8 +105,8 @@ const identity = legalIdentity();
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
-    margin-bottom: var(--space-2);
+    color: var(--link);
+    margin-block: var(--space-2);
   }
   .legal__toc ol {
     list-style: none;
@@ -119,12 +117,15 @@ const identity = legalIdentity();
     align-items: center;
     min-height: 44px;
     padding: 4px 0;
-    color: var(--ink);
+    color: var(--text);
     text-decoration: none;
     border-bottom: 1px solid var(--line);
   }
+  .legal__toc li:last-child a {
+    border-bottom: 0;
+  }
   .legal__toc a:hover {
-    color: var(--cobalt-deep);
+    color: var(--link);
   }
   .legal__body {
     display: grid;
@@ -140,11 +141,13 @@ const identity = legalIdentity();
     gap: 14px;
     margin-top: 0;
     font-size: var(--step-2);
+    letter-spacing: -0.018em;
   }
   .legal__num {
     font-size: 0.8rem;
-    color: var(--slate);
-    font-weight: 500;
+    color: var(--link);
+    font-weight: 700;
+    letter-spacing: 0;
   }
   .legal__section :global(h3) {
     font-size: var(--step-1);
@@ -152,7 +155,8 @@ const identity = legalIdentity();
   .legal__section :global(.legal-table) {
     width: 100%;
     font-size: 0.95rem;
-    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    border: 1px solid var(--glass-border);
   }
   .legal__section :global(.legal-table th),
   .legal__section :global(.legal-table td) {
@@ -162,18 +166,11 @@ const identity = legalIdentity();
     vertical-align: top;
   }
   .legal__section :global(.legal-table thead th) {
-    background: var(--paper-2);
+    background: var(--surface-raised);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-  .legal__section :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    background: var(--paper-2);
-    padding: 1px 5px;
-    border-radius: 4px;
   }
   .legal__disclaimer {
     max-width: var(--measure);

@@ -13,7 +13,7 @@ button.cc-stat {
   margin: 0; /* beats .card + .card */
 }
 button.cc-stat:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .cc-incident + .cc-incident {
@@ -23,6 +23,11 @@ button.cc-stat:focus-visible {
 }
 .cc-incident .list-plain {
   margin-top: 6px;
+}
+/* On a phone the clock drops under its label instead of pushing the card sideways. */
+.cc-incident .list-plain li {
+  flex-wrap: wrap;
+  row-gap: 4px;
 }
 
 /* Live notice clocks */
@@ -83,7 +88,7 @@ button.cc-stat:focus-visible {
 }
 .cc-sent-at summary {
   cursor: pointer;
-  color: var(--accent-ink);
+  color: var(--link);
 }
 .cc-sent-at .field {
   max-width: 280px;
@@ -93,7 +98,7 @@ button.cc-stat:focus-visible {
 /* Forms */
 .cc-fieldset {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--r-sm);
   padding: 8px 12px 10px;
   margin: 0;
 }
@@ -101,7 +106,7 @@ button.cc-stat:focus-visible {
   padding: 0 4px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
 }
 .cc-checks {
   display: grid;
@@ -143,7 +148,7 @@ button.cc-stat:focus-visible {
 }
 .cc-sample summary {
   cursor: pointer;
-  color: var(--accent-ink);
+  color: var(--link);
   margin-top: 4px;
 }
 .cc-sample ul {
@@ -161,7 +166,7 @@ button.cc-stat:focus-visible {
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.5;
-  background: var(--paper);
+  background: var(--chip);
   resize: vertical;
 }
 

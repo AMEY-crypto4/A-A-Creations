@@ -40,7 +40,7 @@ const { security: t } = copyFor();
   .sec {
     display: grid;
     gap: var(--space-7);
-    padding-block: clamp(40px, 7vw, 88px) var(--section);
+    padding-block: clamp(16px, 4vw, 48px) var(--section);
   }
   .sec > * {
     max-width: 860px;
@@ -48,13 +48,6 @@ const { security: t } = copyFor();
   .sec__section h2 {
     margin-top: 0;
     font-size: var(--step-2);
-  }
-  .sec__section :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    background: var(--paper-2);
-    padding: 1px 5px;
-    border-radius: 4px;
   }
   .sec :global(a) {
     overflow-wrap: anywhere;

@@ -107,6 +107,8 @@ function PrintView({ kind, id }: { kind: 'quotes' | 'invoices'; id: string }) {
           ) : null}
         </section>
 
+        {/* A labelled, focusable scroll region: on a phone the six columns are wider than the sheet. */}
+        <div className="sheet-lines-wrap" role="region" aria-label="Line items" tabIndex={0}>
         <table className="sheet-lines">
           <thead>
             <tr>
@@ -139,6 +141,7 @@ function PrintView({ kind, id }: { kind: 'quotes' | 'invoices'; id: string }) {
             ))}
           </tbody>
         </table>
+        </div>
 
         <div className="sheet-sum">
           <div className="words">

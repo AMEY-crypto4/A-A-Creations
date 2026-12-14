@@ -30,6 +30,7 @@ const demo = demoFor(industry.id);
     flex-direction: column;
     gap: var(--space-3);
     min-height: 100%;
+    padding-bottom: 76px;
   }
   .ind__top {
     display: flex;
@@ -42,7 +43,7 @@ const demo = demoFor(industry.id);
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .ind__title {
     font-size: var(--step-1);
@@ -50,6 +51,7 @@ const demo = demoFor(industry.id);
   }
   .ind--large .ind__title {
     font-size: var(--step-2);
+    letter-spacing: -0.018em;
   }
   .ind__intro {
     font-size: 0.98rem;
@@ -60,25 +62,22 @@ const demo = demoFor(industry.id);
     bottom: 20px;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: var(--ink);
-    color: var(--on-dark);
-    transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2) ease;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2) ease, color var(--dur-2) ease;
   }
   .ind:hover .ind__go {
-    background: var(--cobalt);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
   }
   @media (prefers-reduced-motion: no-preference) {
     .ind:hover .ind__go {
-      transform: rotate(0deg) translate(2px, -2px);
+      transform: translate(2px, -2px);
     }
-  }
-  .ind--large {
-    padding-bottom: 72px;
-  }
-  .ind:not(.ind--large) {
-    padding-bottom: 72px;
   }
 </style>

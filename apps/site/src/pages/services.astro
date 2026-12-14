@@ -33,7 +33,7 @@ const { services: s } = copyFor();
       <div class="feature-groups">
         {
           s.standard.groups.map((g, gi) => (
-            <section class="fgroup" aria-labelledby={`fg-${gi}`} data-reveal>
+            <section class="fgroup glass" aria-labelledby={`fg-${gi}`} data-reveal>
               <h3 class="fgroup__title" id={`fg-${gi}`}>
                 <span class="mono fgroup__num">{String(gi + 1).padStart(2, '0')}</span>
                 {g.title}
@@ -53,8 +53,9 @@ const { services: s } = copyFor();
     </div>
   </section>
 
-  <section class="section on-dark on-dark--glow" id="catalogue" aria-labelledby="cat-title">
+  <section class="section" id="catalogue" aria-labelledby="cat-title">
     <div class="container">
+      <div class="cat-panel glass">
       <SectionHead eyebrow={s.catalogue.eyebrow} title={s.catalogue.title} lead={s.catalogue.lead} id="cat-title" />
       <ol class="cat-steps" role="list">
         {
@@ -73,6 +74,7 @@ const { services: s } = copyFor();
           <a class="btn btn--amber" href="/demos/jeweller/">Jeweller demo <Icon name="arrow-up-right" size={16} /></a>
           <a class="btn btn--ghost" href="/demos/shop/">Shop demo <Icon name="arrow-up-right" size={16} /></a>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -116,7 +118,7 @@ const { services: s } = copyFor();
 <style>
   .feature-groups {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
   @media (min-width: 1024px) {
     .feature-groups {
@@ -124,26 +126,37 @@ const { services: s } = copyFor();
     }
   }
   .fgroup {
-    padding-top: var(--space-5);
-    border-top: 3px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(20px, 2.6vw, 30px);
+    border-radius: var(--radius-lg);
   }
-  .fgroup:nth-child(2) {
-    border-top-color: var(--cobalt);
+  .fgroup::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--link);
   }
-  .fgroup:nth-child(3) {
-    border-top-color: var(--amber);
+  .fgroup:nth-child(2)::before {
+    background: var(--brand-cobalt);
+  }
+  .fgroup:nth-child(3)::before {
+    background: var(--accent);
   }
   .fgroup__title {
     display: flex;
     align-items: baseline;
     gap: 12px;
     font-size: var(--step-2);
-    margin-bottom: var(--space-4);
+    letter-spacing: -0.018em;
+    margin-bottom: var(--space-2);
   }
   .fgroup__num {
     font-size: 0.8rem;
-    color: var(--slate);
-    font-weight: 500;
+    color: var(--link);
+    font-weight: 700;
+    letter-spacing: 0;
   }
   .fgroup__list {
     list-style: none;
@@ -155,13 +168,21 @@ const { services: s } = copyFor();
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line);
   }
+  .fgroup__list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
   .fgroup__item-title {
-    font-weight: 700;
+    font-weight: 750;
+  }
+  .cat-panel {
+    padding: clamp(24px, 4.5vw, 52px);
+    border-radius: var(--radius-xl);
   }
   .cat-steps {
     list-style: none;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
   @media (min-width: 720px) {
     .cat-steps {
@@ -178,18 +199,18 @@ const { services: s } = copyFor();
     gap: var(--space-3);
     align-content: start;
     padding: var(--space-5);
-    border-radius: var(--radius-lg);
-    background: var(--ink-2);
-    border: 1px solid var(--line-dark);
+    border-radius: 20px;
+    background: rgb(0 0 0 / 0.2);
+    border: 1px solid var(--line);
   }
   .cat-step__num {
     display: inline-grid;
     place-items: center;
     width: 40px;
     height: 40px;
-    border-radius: 10px;
-    background: var(--amber);
-    color: var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1.2rem;
@@ -203,8 +224,8 @@ const { services: s } = copyFor();
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--line-dark);
+    border-top: 1px solid var(--line);
   }
 </style>

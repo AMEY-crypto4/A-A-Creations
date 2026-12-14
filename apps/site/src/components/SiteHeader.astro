@@ -10,77 +10,112 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 ---
 
 <header class="site-header" data-header>
-  <div class="container site-header__inner">
-    <Logo />
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-      <span class="nav-toggle__icon nav-toggle__icon--open"><Icon name="menu" size={22} /></span>
-      <span class="nav-toggle__icon nav-toggle__icon--close"><Icon name="close" size={22} /></span>
-      <span class="nav-toggle__label">{nav.menu}</span>
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label={nav.label} data-nav>
-      <ul class="site-nav__list" role="list">
-        {
-          nav.items.map((item) => (
-            <li>
-              <a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a class="btn site-nav__cta" href="/audit/" aria-current={path === '/audit/' ? 'page' : undefined}>
-        {nav.cta}
-        <Icon name="arrow-up-right" size={18} />
-      </a>
-      <div class="site-nav__contact">
-        <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener noreferrer">
-          <Icon name="whatsapp" size={20} />
-          WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+  <div class="container">
+    <div class="site-header__inner">
+      <Logo />
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle__icon nav-toggle__icon--open"><Icon name="menu" size={22} /></span>
+        <span class="nav-toggle__icon nav-toggle__icon--close"><Icon name="close" size={22} /></span>
+        <span class="nav-toggle__label">{nav.menu}</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label={nav.label} data-nav>
+        <ul class="site-nav__list" role="list">
+          {
+            nav.items.map((item) => (
+              <li>
+                <a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn site-nav__cta" href="/audit/" aria-current={path === '/audit/' ? 'page' : undefined}>
+          {nav.cta}
+          <Icon name="arrow-up-right" size={18} />
         </a>
-        <a class="btn btn--ghost" href={contact.telHref}>
-          <Icon name="phone" size={18} />
-          {contact.phoneDisplay}
-        </a>
-      </div>
-    </nav>
+        <div class="site-nav__contact">
+          <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={20} />
+            WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+          </a>
+          <a class="btn btn--ghost" href={contact.telHref}>
+            <Icon name="phone" size={18} />
+            {contact.phoneDisplay}
+          </a>
+        </div>
+      </nav>
+    </div>
   </div>
 </header>
 
 <style>
+  /* A floating glass pill. The blur sits on ::before, not on the pill itself, so the mobile sheet
+     (a child of the pill) can blur the page behind it too. */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(245 246 243 / 0.92);
-    border-bottom: 1px solid var(--line);
-  }
-  @supports (backdrop-filter: blur(8px)) {
-    .site-header {
-      background: rgb(245 246 243 / 0.8);
-      backdrop-filter: saturate(1.4) blur(12px);
-    }
+    padding-top: 12px;
   }
   .site-header__inner {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    min-height: var(--header-h);
+    min-height: 62px;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .site-header__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition: background-color var(--dur-2) ease;
+  }
+  /* After scrolling: --glass-strong over a dark tint, so the links stay readable over any content. */
+  .site-header[data-scrolled] .site-header__inner::before {
+    background: linear-gradient(var(--glass-strong), var(--glass-strong)), rgb(12 16 32 / 0.72);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header__inner::before,
+    .site-header[data-scrolled] .site-header__inner::before {
+      background: var(--surface-solid);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header__inner::before,
+    .site-header[data-scrolled] .site-header__inner::before {
+      background: var(--surface-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   .nav-toggle {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--white);
-    color: var(--ink);
-    font-weight: 650;
+    min-height: 46px;
+    min-width: 46px;
+    padding: 0 16px 0 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--glass);
+    color: var(--text);
+    font-weight: 700;
     cursor: pointer;
+  }
+  .nav-toggle:hover {
+    background: var(--glass-strong);
   }
   .nav-toggle__icon {
     display: inline-flex;
@@ -95,20 +130,47 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     display: inline-flex;
   }
 
-  /* Mobile: the menu is a panel under the header. noscript.css shows it when JS is off. */
+  /* Mobile: the menu is a glass sheet under the pill. noscript.css shows it when JS is off. */
   .site-nav {
     display: none;
     position: absolute;
-    inset: 100% 0 auto 0;
-    max-height: calc(100dvh - var(--header-h));
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--header-h) - 24px);
     overflow-y: auto;
-    padding: var(--space-4) var(--gutter) var(--space-6);
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(var(--glass), var(--glass)), rgb(14 18 36 / 0.86);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
     box-shadow: var(--shadow-2);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-nav {
+      background: var(--surface-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   .site-header[data-open] .site-nav {
     display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header[data-open] .site-nav {
+      animation: sheet-in 260ms var(--ease-out) both;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0.01;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   .site-nav__list {
     list-style: none;
@@ -120,18 +182,18 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     min-height: 52px;
     padding: 0 4px;
     border-bottom: 1px solid var(--line);
-    color: var(--ink);
+    color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 680;
-    letter-spacing: -0.02em;
+    font-size: 1.3rem;
+    font-weight: 740;
+    letter-spacing: -0.025em;
     text-decoration: none;
   }
   .site-nav__link[aria-current='page'] {
-    color: var(--cobalt-deep);
+    color: var(--link);
   }
   .site-nav__link:hover {
-    color: var(--cobalt-deep);
+    color: var(--link);
   }
   .site-nav__cta {
     width: 100%;
@@ -149,20 +211,26 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   }
 
   @media (min-width: 1180px) {
+    .site-header__inner {
+      padding-left: 20px;
+    }
     .nav-toggle {
       display: none;
     }
     .site-nav {
       display: flex;
       align-items: center;
-      gap: var(--space-5);
+      gap: var(--space-4);
       position: static;
       max-height: none;
       overflow: visible;
       padding: 0;
       background: none;
       border: 0;
+      border-radius: 0;
       box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
     .site-nav__list {
       display: flex;
@@ -170,36 +238,30 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     }
     .site-nav__link {
       min-height: 44px;
-      padding: 0 10px;
+      padding: 0 14px;
       border: 0;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
       font-family: var(--font-body);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       font-weight: 600;
       letter-spacing: 0;
-      position: relative;
+      transition: background-color var(--dur-1) ease, color var(--dur-1) ease;
     }
-    .site-nav__link::after {
-      content: '';
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      height: 2px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--dur-2) var(--ease-out);
+    .site-nav__link:hover {
+      color: var(--text);
+      background: var(--glass);
     }
-    .site-nav__link:hover::after,
-    .site-nav__link[aria-current='page']::after {
-      transform: scaleX(1);
+    .site-nav__link[aria-current='page'] {
+      color: var(--text);
+      background: var(--glass-strong);
     }
     .site-nav__cta {
       width: auto;
       margin: 0;
-      min-height: 44px;
+      min-height: 46px;
       padding-block: 0.5em;
+      padding-inline: 1.2em;
     }
     .site-nav__contact {
       display: none;

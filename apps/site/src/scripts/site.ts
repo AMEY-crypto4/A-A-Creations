@@ -38,6 +38,27 @@ function initNav(): void {
   });
 }
 
+/* ---------- Header: stronger glass once the page has scrolled (data-scrolled) ---------- */
+function initHeaderState(): void {
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (!header) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true }
+  );
+  update();
+}
+
 /* ---------- Scroll reveal (only content that is off-screen right now; never hides visible content) ---------- */
 function initReveal(): void {
   if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
@@ -51,6 +72,14 @@ function initReveal(): void {
         el.classList.add('reveal-in');
         el.classList.remove('reveal-pending');
         io.unobserve(el);
+        // Once revealed, drop the reveal transition so hover effects (card lift) are not delayed.
+        const done = (e: TransitionEvent) => {
+          if (e.target !== el) return;
+          el.removeEventListener('transitionend', done);
+          el.classList.remove('reveal-in');
+          el.style.removeProperty('--reveal-delay');
+        };
+        el.addEventListener('transitionend', done);
       }
     },
     { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
@@ -402,6 +431,7 @@ function initThanks(): void {
 }
 
 initNav();
+initHeaderState();
 initSliders();
 initCurrency();
 initCompareHighlight();

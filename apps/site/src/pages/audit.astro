@@ -24,7 +24,7 @@ const waAudit = waHref("Hi, I'd like a free website audit. My website or Instagr
           </a>
         </div>
       </div>
-      <section class="audit-card" aria-labelledby="checks-title">
+      <section class="audit-card glass" aria-labelledby="checks-title">
         <h2 class="h4" id="checks-title">{t.checks.title}</h2>
         <ol class="audit-checks" role="list">
           {
@@ -46,7 +46,7 @@ const waAudit = waHref("Hi, I'd like a free website audit. My website or Instagr
       <ol class="audit-steps" role="list">
         {
           t.steps.items.map((s, i) => (
-            <li class="audit-step" data-reveal>
+            <li class="audit-step glass" data-reveal>
               <span class="audit-step__num">{i + 1}</span>
               <h3 class="h4">{s.title}</h3>
               <p class="muted">{s.body}</p>
@@ -80,12 +80,17 @@ const waAudit = waHref("Hi, I'd like a free website audit. My website or Instagr
     }
   }
   .audit-card {
+    position: relative;
+    overflow: hidden;
     padding: clamp(20px, 3vw, 32px);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-top: 6px solid var(--cobalt);
-    box-shadow: var(--shadow-2);
+  }
+  .audit-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--link);
   }
   .audit-checks {
     list-style: none;
@@ -98,36 +103,44 @@ const waAudit = waHref("Hi, I'd like a free website audit. My website or Instagr
     padding: 10px 0;
     border-bottom: 1px solid var(--line);
   }
+  .audit-checks li:last-child {
+    border-bottom: 0;
+  }
   .audit-checks__num {
     flex: none;
     font-size: 0.8rem;
-    color: var(--slate);
+    font-weight: 700;
+    color: var(--link);
     padding-top: 3px;
   }
   .audit-steps {
     list-style: none;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     margin-top: var(--space-6);
   }
   @media (min-width: 800px) {
     .audit-steps {
       grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
     }
   }
   .audit-step {
     display: grid;
     gap: var(--space-2);
     align-content: start;
+    padding: clamp(20px, 2.6vw, 28px);
+    border-radius: var(--radius-lg);
   }
   .audit-step__num {
     display: inline-grid;
     place-items: center;
     width: 44px;
     height: 44px;
+    margin-bottom: var(--space-2);
     border-radius: 12px;
-    background: var(--ink);
-    color: var(--amber);
+    background: var(--accent);
+    color: var(--on-accent);
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1.3rem;

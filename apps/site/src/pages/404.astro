@@ -44,14 +44,20 @@ const links = [
     max-width: 760px;
   }
   .nf__code {
+    justify-self: start;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     font-size: 0.9rem;
-    color: var(--slate);
+    font-weight: 700;
+    color: var(--link);
     letter-spacing: 0.2em;
   }
   .nf__links {
     list-style: none;
     display: grid;
-    gap: 6px;
+    gap: var(--space-2);
   }
   @media (min-width: 560px) {
     .nf__links {
@@ -62,16 +68,21 @@ const links = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 52px;
-    padding: 0 16px;
-    border-radius: var(--radius);
-    background: var(--white);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font-weight: 600;
+    min-height: 56px;
+    padding: 0 18px;
+    border-radius: 18px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    font-weight: 650;
     text-decoration: none;
+    transition: background-color var(--dur-1) ease, border-color var(--dur-1) ease;
   }
   .nf__links a:hover {
-    border-color: var(--ink);
+    background: var(--glass-strong);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .nf__links a :global(svg) {
+    color: var(--link);
   }
 </style>

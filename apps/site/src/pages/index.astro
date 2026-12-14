@@ -16,29 +16,47 @@ const { home, gstNote } = copyFor();
 
 <Base title={home.meta.title} description={home.meta.description} path="/" appendBrand={false}>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <p class="eyebrow hero__in hero__in--1">{home.hero.eyebrow}</p>
-        <h1 class="display hero__title" id="hero-title">
-          <span class="hero__line hero__in hero__in--2">{home.hero.titleA}</span>
-          <span class="hero__line hero__line--accent hero__in hero__in--3">{home.hero.titleB}</span>
-        </h1>
-        <p class="lead hero__lead hero__in hero__in--4">{home.hero.lead}</p>
-        <div class="btn-row hero__in hero__in--5">
-          <a class="btn" href="/audit/">
-            {home.hero.primary}
-            <Icon name="arrow-up-right" size={18} />
-          </a>
-          <a class="btn btn--ghost" href="/pricing/">{home.hero.secondary}</a>
-        </div>
-        <p class="hero__small mono hero__in hero__in--5">{home.hero.small}</p>
+    <div class="container hero__inner">
+      <p class="hero__eyebrow glass hero__in hero__in--1">
+        <span class="hero__squares" aria-hidden="true"></span>
+        {home.hero.eyebrow}
+      </p>
+      <h1 class="display hero__title" id="hero-title">
+        <span class="hero__line hero__in hero__in--2">{home.hero.titleA}</span>
+        <span class="hero__line hero__line--accent hero__in hero__in--3">{home.hero.titleB}</span>
+      </h1>
+      <p class="lead hero__lead hero__in hero__in--4">{home.hero.lead}</p>
+      <div class="btn-row hero__actions hero__in hero__in--5">
+        <a class="btn" href="/audit/">
+          {home.hero.primary}
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+        <a class="btn btn--ghost" href="/pricing/">{home.hero.secondary}</a>
       </div>
-      <div class="hero__art hero__in hero__in--art">
-        <BeforeAfter />
+      <p class="hero__small mono hero__in hero__in--5">{home.hero.small}</p>
+
+      <div class="hero__stage hero__in--art">
+        <div class="hero__frame glass glass--blur">
+          <BeforeAfter />
+        </div>
+        <div class="hero__float hero__float--wa glass glass--blur" aria-hidden="true">
+          <p class="hero__float-label"><Icon name="whatsapp" size={14} />{home.hero.floats.enquiryLabel}</p>
+          <p class="hero__float-body">{home.hero.floats.enquiryBody}</p>
+        </div>
+        <div class="hero__float hero__float--maps glass glass--blur" aria-hidden="true">
+          <p class="hero__float-row"><Icon name="pin" size={18} />{home.hero.floats.maps}</p>
+        </div>
+        <div class="hero__float hero__float--mobile glass glass--blur" aria-hidden="true">
+          <span class="hero__phone"></span>
+          <span>
+            <span class="hero__float-title">{home.hero.floats.mobileTitle}</span>
+            <span class="hero__float-sub">{home.hero.floats.mobileBody}</span>
+          </span>
+        </div>
       </div>
     </div>
     <div class="container">
-      <ul class="trust" role="list">
+      <ul class="trust glass" role="list">
         {
           home.trust.map((t, i) => (
             <li class="trust__item">
@@ -52,13 +70,13 @@ const { home, gstNote } = copyFor();
     </div>
   </section>
 
-  <section class="section section--rule" aria-labelledby="signs-title">
+  <section class="section" aria-labelledby="signs-title">
     <div class="container">
-      <SectionHead eyebrow={home.signs.eyebrow} title={home.signs.title} lead={home.signs.lead} id="signs-title" />
+      <SectionHead eyebrow={home.signs.eyebrow} title={home.signs.title} lead={home.signs.lead} id="signs-title" center />
       <ol class="signs" role="list">
         {
           home.signs.items.map((s, i) => (
-            <li class="sign" data-reveal>
+            <li class="sign glass" data-reveal>
               <span class="sign__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="sign__title">{s.title}</h3>
               <p class="muted">{s.body}</p>
@@ -69,10 +87,10 @@ const { home, gstNote } = copyFor();
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="offer-title">
+  <section class="section" aria-labelledby="offer-title">
     <div class="container">
-      <SectionHead eyebrow={home.offer.eyebrow} title={home.offer.title} id="offer-title" />
-      <div class="grid grid--3">
+      <SectionHead eyebrow={home.offer.eyebrow} title={home.offer.title} id="offer-title" center />
+      <div class="bento">
         {
           home.offer.items.map((o, i) => (
             <article class:list={['offer card card--lift', `offer--${i}`]} data-reveal>
@@ -80,8 +98,15 @@ const { home, gstNote } = copyFor();
                 <i />
                 <i />
               </span>
-              <h3 class="h4">{o.title}</h3>
+              <h3 class="offer__title">{o.title}</h3>
               <p class="muted">{o.body}</p>
+              {i === 1 && (
+                <div class="chat" role="img" aria-label={home.offer.chat.label}>
+                  {home.offer.chat.lines.map((line, n) => (
+                    <span class:list={['chat__msg', n % 2 === 0 ? 'chat__msg--out' : 'chat__msg--in', `chat__msg--${n}`]}>{line}</span>
+                  ))}
+                </div>
+              )}
               <a class="link-arrow offer__link" href={o.href}>
                 {o.link}
                 <Icon name="arrow-up-right" size={16} />
@@ -95,14 +120,14 @@ const { home, gstNote } = copyFor();
 
   <section class="section" aria-labelledby="ind-title">
     <div class="container">
-      <SectionHead eyebrow={home.industries.eyebrow} title={home.industries.title} lead={home.industries.lead} id="ind-title" />
+      <SectionHead eyebrow={home.industries.eyebrow} title={home.industries.title} lead={home.industries.lead} id="ind-title" center />
       <div class="grid grid--3 ind-focus">
         {focusIndustries.map((i) => <IndustryCard industry={i} large />)}
       </div>
       <div class="grid grid--4 ind-other">
         {otherIndustries.map((i) => <IndustryCard industry={i} />)}
       </div>
-      <p class="mt-ind">
+      <p class="more-link more-link--center">
         <a class="link-arrow" href="/industries/">
           {home.industries.all}
           <Icon name="arrow-right" size={16} />
@@ -111,9 +136,9 @@ const { home, gstNote } = copyFor();
     </div>
   </section>
 
-  <section class="section on-dark on-dark--glow" aria-labelledby="pricing-title">
+  <section class="section" aria-labelledby="pricing-title">
     <div class="container">
-      <SectionHead eyebrow={home.pricing.eyebrow} title={home.pricing.title} lead={home.pricing.lead} id="pricing-title" />
+      <SectionHead eyebrow={home.pricing.eyebrow} title={home.pricing.title} lead={home.pricing.lead} id="pricing-title" center />
       <div class="grid grid--3 pkg-grid">
         {pricing.packages.map((p) => <PackageCard pkg={p} compact />)}
       </div>
@@ -129,26 +154,31 @@ const { home, gstNote } = copyFor();
 
   <section class="section" aria-labelledby="process-title">
     <div class="container">
-      <SectionHead eyebrow={home.process.eyebrow} title={home.process.title} id="process-title" />
-      <ol class="process" role="list">
-        {
-          home.process.steps.map((s, i) => (
-            <li class="step" data-reveal>
-              <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="h4">{s.title}</h3>
-              <p class="muted">{s.body}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="process-panel glass">
+        <SectionHead eyebrow={home.process.eyebrow} title={home.process.title} id="process-title" />
+        <div class="process-track" aria-hidden="true">
+          <span class="process-track__dot"></span>
+        </div>
+        <ol class="process" role="list">
+          {
+            home.process.steps.map((s, i) => (
+              <li class="step" data-reveal>
+                <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="h4">{s.title}</h3>
+                <p class="muted">{s.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="demos-title">
+  <section class="section" aria-labelledby="demos-title">
     <div class="container">
-      <SectionHead eyebrow={home.demos.eyebrow} title={home.demos.title} lead={home.demos.lead} id="demos-title" />
+      <SectionHead eyebrow={home.demos.eyebrow} title={home.demos.title} lead={home.demos.lead} id="demos-title" center />
       <DemoCards />
-      <p class="mt-ind">
+      <p class="more-link more-link--center">
         <a class="link-arrow" href="/work/">
           {home.demos.workLink}
           <Icon name="arrow-right" size={16} />
@@ -163,68 +193,160 @@ const { home, gstNote } = copyFor();
 </Base>
 
 <style>
+  /* ---------- Hero: centred headline, two buttons, then the glass browser frame ---------- */
   .hero {
     position: relative;
-    padding-block: clamp(36px, 7vw, 96px) clamp(40px, 6vw, 72px);
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-position: -1px -1px;
+    padding-block: clamp(36px, 7vw, 88px) clamp(40px, 6vw, 72px);
   }
-  .hero::before {
-    /* fade the grid towards the bottom */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 40%, var(--paper) 100%);
-    pointer-events: none;
-  }
-  .hero > * {
-    position: relative;
-  }
-  .hero__grid {
-    display: grid;
-    gap: clamp(36px, 6vw, 64px);
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-  }
-  @media (min-width: 1024px) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    }
-  }
-  .hero__text {
-    display: grid;
     gap: var(--space-5);
+    text-align: center;
+  }
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 8px 16px 8px 12px;
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: 650;
+    color: var(--text-muted);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .hero__squares {
+    flex: none;
+    width: 22px;
+    height: 10px;
+    background:
+      linear-gradient(var(--brand-amber), var(--brand-amber)) left / 10px 10px no-repeat,
+      linear-gradient(var(--brand-cobalt), var(--brand-cobalt)) right / 10px 10px no-repeat;
+    border-radius: 2px;
   }
   .hero__title {
     display: grid;
+    justify-items: center;
+    max-width: 15ch;
   }
   .hero__line--accent {
-    color: var(--cobalt-deep);
-    position: relative;
-    justify-self: start;
-    isolation: isolate;
-  }
-  .hero__line--accent::after {
-    /* amber "highlighter" under the second line */
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.06em;
-    height: 0.14em;
-    background: var(--amber);
-    z-index: -1;
-    border-radius: 2px;
+    color: var(--link);
   }
   .hero__lead {
-    max-width: 54ch;
+    max-width: 40em;
+    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+  }
+  .hero__actions {
+    justify-content: center;
+  }
+  .hero__actions .btn {
+    min-height: 52px;
+    padding-inline: 1.65em;
   }
   .hero__small {
     font-size: 0.8rem;
-    color: var(--slate);
+    color: var(--text-muted);
   }
+
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    margin-top: clamp(16px, 4vw, 40px);
+    text-align: left;
+  }
+  .hero__frame {
+    padding: 12px;
+    border-radius: 26px;
+  }
+  @media (min-width: 720px) {
+    .hero__frame {
+      padding: 14px;
+    }
+  }
+  /* Floating glass cards (decorative): only where there is room beside the frame. */
+  .hero__float {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    padding: 14px 16px;
+    border-radius: 20px;
+    pointer-events: none;
+    font-size: 0.9rem;
+    /* --glass-strong over a dark tint: the cards overlap the light illustration, text must stay readable */
+    background: linear-gradient(var(--glass-strong), var(--glass-strong)), rgb(14 18 36 / 0.74);
+  }
+  @media (min-width: 1180px) {
+    .hero__float {
+      display: block;
+    }
+  }
+  /* Maps top left, enquiry middle right, mobile bottom left: away from the fixed WhatsApp button. */
+  .hero__float--maps {
+    left: -64px;
+    top: 10%;
+  }
+  .hero__float--wa {
+    right: -76px;
+    top: 40%;
+    width: 236px;
+  }
+  .hero__float--mobile {
+    left: -52px;
+    bottom: 14%;
+  }
+  .hero__float-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ok);
+  }
+  .hero__float-body {
+    margin-top: 4px;
+    font-weight: 650;
+  }
+  .hero__float-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .hero__float-row :global(svg) {
+    color: var(--link);
+  }
+  .hero__float--mobile {
+    align-items: center;
+    gap: 12px;
+  }
+  @media (min-width: 1180px) {
+    .hero__float--mobile {
+      display: flex;
+    }
+  }
+  .hero__phone {
+    flex: none;
+    width: 24px;
+    height: 42px;
+    border: 2.5px solid var(--text);
+    border-radius: 7px;
+    box-shadow: inset 0 -5px 0 -3px var(--text);
+  }
+  .hero__float-title,
+  .hero__float-sub {
+    display: block;
+  }
+  .hero__float-title {
+    font-weight: 700;
+  }
+  .hero__float-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .hero__in {
       animation: hero-in 800ms var(--ease-out) both;
@@ -241,12 +363,18 @@ const { home, gstNote } = copyFor();
     .hero__in--5 {
       animation-delay: 340ms;
     }
+    /* Transform only: an opacity fade would switch off the frame's backdrop blur while it runs. */
     .hero__in--art {
       animation: hero-art 1000ms var(--ease-out) 200ms both;
     }
-    .hero__line--accent::after {
-      animation: highlight 700ms var(--ease-out) 700ms both;
-      transform-origin: left;
+    .hero__float--wa {
+      animation: bob 6s ease-in-out infinite;
+    }
+    .hero__float--maps {
+      animation: bob-down 7s ease-in-out infinite;
+    }
+    .hero__float--mobile {
+      animation: bob 8s ease-in-out 0.8s infinite;
     }
   }
   @keyframes hero-in {
@@ -261,28 +389,30 @@ const { home, gstNote } = copyFor();
   }
   @keyframes hero-art {
     from {
-      opacity: 0.01;
-      transform: translateY(24px) scale(0.98);
+      transform: translateY(32px) scale(0.98);
     }
     to {
-      opacity: 1;
       transform: none;
     }
   }
-  @keyframes highlight {
-    from {
-      transform: scaleX(0);
+  @keyframes bob {
+    50% {
+      transform: translateY(-12px);
     }
-    to {
-      transform: scaleX(1);
+  }
+  @keyframes bob-down {
+    50% {
+      transform: translateY(10px);
     }
   }
 
+  /* Trust strip: one glass panel, four columns */
   .trust {
     list-style: none;
     display: grid;
     margin-top: clamp(40px, 6vw, 72px);
-    border-top: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
   @media (min-width: 640px) {
     .trust {
@@ -297,62 +427,112 @@ const { home, gstNote } = copyFor();
   .trust__item {
     display: grid;
     gap: 4px;
-    padding: var(--space-5) var(--space-4) var(--space-5) 0;
-    border-bottom: 1px solid var(--line);
+    align-content: start;
+    padding: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .trust__item:first-child {
+    border-top: 0;
+  }
+  @media (min-width: 640px) {
+    .trust__item:nth-child(2) {
+      border-top: 0;
+    }
+    .trust__item:nth-child(2n) {
+      border-left: 1px solid var(--line);
+    }
+  }
+  @media (min-width: 1024px) {
+    .trust__item {
+      border-top: 0;
+    }
+    .trust__item + .trust__item {
+      border-left: 1px solid var(--line);
+    }
   }
   .trust__num {
     font-size: 0.72rem;
-    color: var(--slate);
+    font-weight: 700;
+    color: var(--link);
   }
   .trust__title {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.12rem;
-    line-height: 1.25;
+    font-weight: 760;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
   }
   .trust__body {
-    color: var(--slate);
+    color: var(--text-muted);
     font-size: 0.95rem;
   }
 
+  /* ---------- Signs ---------- */
   .signs {
     list-style: none;
     display: grid;
-    border-top: 1px solid var(--line);
+    gap: var(--space-4);
   }
   @media (min-width: 720px) {
     .signs {
-      grid-template-columns: repeat(2, 1fr);
-      column-gap: var(--space-7);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 1024px) {
     .signs {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
     }
   }
   .sign {
     display: grid;
     gap: var(--space-2);
-    padding: var(--space-5) 0 var(--space-6);
-    border-bottom: 1px solid var(--line);
+    align-content: start;
+    padding: clamp(20px, 2.6vw, 28px);
+    border-radius: var(--radius-lg);
   }
   .sign__num {
     font-family: var(--font-display);
-    font-size: 2.6rem;
+    font-size: 2.4rem;
     font-weight: 800;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.05em;
     line-height: 1;
-    color: var(--cobalt);
+    color: var(--link);
   }
   .sign__title {
     font-size: var(--step-1);
+    letter-spacing: -0.02em;
   }
 
+  /* ---------- Bento: the WhatsApp catalogue card is tall, with a chat that plays in turn ---------- */
+  .bento {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 760px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-5);
+    }
+    .offer--1 {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .offer--0,
+    .offer--2 {
+      grid-column: 1;
+    }
+  }
   .offer {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    border-radius: 28px;
+  }
+  .offer__title {
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.022em;
   }
   .offer__icon {
     position: relative;
@@ -364,35 +544,104 @@ const { home, gstNote } = copyFor();
     position: absolute;
     width: 26px;
     height: 26px;
-    border-radius: 6px;
+    border-radius: 7px;
   }
   .offer__icon i:first-child {
     left: 0;
     top: 0;
-    background: var(--amber);
+    background: var(--brand-amber);
   }
   .offer__icon i:last-child {
     right: 0;
     bottom: 0;
-    background: var(--cobalt);
+    background: var(--brand-cobalt);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
   }
-  .offer--1 .offer__icon i:first-child {
-    background: var(--ink);
-  }
+  .offer--0 .offer__icon i:first-child,
   .offer--2 .offer__icon i:last-child {
-    background: var(--ink);
+    background: var(--link);
   }
   .offer__link {
     margin-top: auto;
   }
+  @media (min-width: 760px) {
+    .offer--1 .chat {
+      flex: 1;
+      justify-content: center;
+      gap: 14px;
+    }
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-block: var(--space-4) var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    border-radius: 20px;
+    background: rgb(0 0 0 / 0.22);
+    border: 1px solid var(--line);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .chat__msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    font-weight: 550;
+  }
+  .chat__msg--out {
+    align-self: flex-end;
+    background: #d9fdd3;
+    color: #0b3b2e;
+    border-radius: 16px 16px 4px 16px;
+  }
+  .chat__msg--in {
+    align-self: flex-start;
+    background: #232a45;
+    color: var(--text);
+    border-radius: 16px 16px 16px 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chat__msg {
+      animation: rise 9s ease infinite both;
+    }
+    .chat__msg--1 {
+      animation-delay: 1.2s;
+    }
+    .chat__msg--2 {
+      animation-delay: 2.4s;
+    }
+  }
+  @keyframes rise {
+    0%,
+    6% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    14%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
 
+  /* ---------- Industries ---------- */
   .ind-focus {
     margin-bottom: var(--space-5);
   }
-  .mt-ind {
+  .more-link {
     margin-top: var(--space-5);
   }
+  .more-link--center {
+    text-align: center;
+  }
 
+  /* ---------- Pricing ---------- */
+  .pkg-grid {
+    align-items: stretch;
+  }
   .pricing-foot {
     display: flex;
     flex-wrap: wrap;
@@ -401,43 +650,84 @@ const { home, gstNote } = copyFor();
     gap: var(--space-3);
     margin-top: var(--space-6);
   }
-  .pkg-grid {
-    align-items: stretch;
-  }
 
+  /* ---------- Process: one glass panel with a dot that travels along the line ---------- */
+  .process-panel {
+    padding: clamp(24px, 4.5vw, 52px);
+    border-radius: var(--radius-xl);
+  }
+  .process-panel :global(.section-head) {
+    margin-bottom: var(--space-6);
+  }
+  .process-track {
+    display: none;
+    position: relative;
+    height: 18px;
+    margin-bottom: var(--space-6);
+    container-type: inline-size;
+  }
+  @media (min-width: 720px) {
+    .process-track {
+      display: block;
+    }
+  }
+  .process-track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--link), var(--line-strong) 40%, var(--line-strong));
+  }
+  .process-track__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 0 0 6px rgb(157 180 255 / 0.2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .process-track__dot {
+      animation: travel 7s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes travel {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(100cqi - 18px));
+    }
+  }
   .process {
     list-style: none;
     display: grid;
     gap: var(--space-5);
-    counter-reset: step;
   }
   @media (min-width: 720px) {
     .process {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 1024px) {
     .process {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   .step {
-    position: relative;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
     align-content: start;
-    padding-top: var(--space-5);
-    border-top: 3px solid var(--ink);
-  }
-  .step:nth-child(2) {
-    border-top-color: var(--cobalt);
-  }
-  .step:nth-child(4) {
-    border-top-color: var(--amber);
   }
   .step__num {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--slate);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--link);
   }
 </style>

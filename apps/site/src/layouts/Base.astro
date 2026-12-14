@@ -1,10 +1,9 @@
 ---
-// Every page uses this layout: SEO meta, Open Graph, JSON-LD, header, footer, WhatsApp button.
+// Every page uses this layout: SEO meta, Open Graph, JSON-LD, glow background, header, footer, WhatsApp button.
 // No inline scripts or styles: the one site script is bundled to /_astro/*.js by Astro.
 import '../styles/global.css';
 import '../styles/forms.css';
-import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
@@ -66,14 +65,13 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#14161f" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0c1020" />
+    <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${business.brand.name} insights`} href="/rss.xml" />
@@ -112,6 +110,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION as string
     <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
   </head>
   <body>
+    <div class="glow" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main" tabindex="-1">

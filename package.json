@@ -20,7 +20,8 @@
     "demos": "node packages/sitegen/src/build-demos.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "e2e": "playwright test -c tests/e2e/site.config.ts && playwright test -c tests/e2e/demos.config.ts && playwright test -c tests/e2e/studio.config.ts",
+    "e2e": "playwright test -c tests/e2e/site.config.ts && playwright test -c tests/e2e/demos.config.ts && npm run e2e:studio",
+    "e2e:studio": "node tests/e2e/run-studio-specs.ts",
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {

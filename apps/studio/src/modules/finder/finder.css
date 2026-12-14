@@ -46,7 +46,7 @@
 .finder-table input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent);
+  accent-color: var(--link);
 }
 .finder-site {
   overflow-wrap: anywhere;
@@ -59,15 +59,22 @@
   margin-top: 12px;
 }
 .finder-attribution a {
-  color: var(--accent-ink);
+  color: var(--link);
 }
 .finder-recent li {
   flex-wrap: wrap;
   gap: 4px 10px;
 }
+/* Long search names wrap inside the pill instead of pushing the page sideways on a phone. */
+.finder-recent .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+}
 .finder-recent .btn[aria-current='true'] {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
+  background: var(--link-soft);
+  border-color: var(--link-line);
 }
 
 @media (max-width: 760px) {

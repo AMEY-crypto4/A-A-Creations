@@ -78,27 +78,39 @@ const demo = b ? demoFor(b.bundle.industry) : null;
 
 <style>
   .bundle {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
     padding: clamp(22px, 3vw, 32px);
     border-radius: var(--radius-lg);
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-top: 6px solid var(--amber);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+  }
+  .bundle::before {
+    /* amber edge: the bundle saving */
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--accent);
   }
   .bundle__industry {
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--link);
   }
   .bundle__name {
     font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.018em;
   }
   .bundle__summary {
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .bundle__price {
     display: flex;
@@ -107,8 +119,8 @@ const demo = b ? demoFor(b.bundle.industry) : null;
     gap: 6px 12px;
     font-family: var(--font-display);
     font-size: 2.3rem;
-    font-weight: 780;
-    letter-spacing: -0.04em;
+    font-weight: 800;
+    letter-spacing: -0.045em;
     line-height: 1;
   }
   .bundle__unit {
@@ -116,14 +128,14 @@ const demo = b ? demoFor(b.bundle.industry) : null;
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.04em;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .bundle__label {
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
     margin-bottom: var(--space-2);
   }
   .bundle__parts ul {
@@ -135,11 +147,11 @@ const demo = b ? demoFor(b.bundle.industry) : null;
     justify-content: space-between;
     gap: var(--space-3);
     padding: 6px 0;
-    border-bottom: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line-strong);
   }
   .bundle__total {
     font-weight: 650;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .bundle__total :global(.price-num) {
     text-decoration: line-through;
@@ -148,10 +160,11 @@ const demo = b ? demoFor(b.bundle.industry) : null;
     display: inline-block;
     margin-top: var(--space-3);
     padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--on-dark);
-    font-weight: 650;
+    border-radius: var(--radius-pill);
+    background: var(--ok-fill);
+    color: var(--ok);
+    box-shadow: inset 0 0 0 1px rgb(110 231 183 / 0.35);
+    font-weight: 700;
     font-size: 0.9rem;
   }
   .bundle__links {

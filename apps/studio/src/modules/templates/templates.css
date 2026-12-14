@@ -1,4 +1,5 @@
-/* Message templates. Uses the app.css variables; nothing here overrides shared classes. */
+/* Message templates. Uses the app.css variables; nothing here overrides shared classes. The filled-in preview
+   is white paper (see "paper" in app.css). */
 .tpl-layout {
   display: grid;
   grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
@@ -27,7 +28,7 @@
   gap: 4px;
   padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: none;
   color: var(--text);
   font: inherit;
@@ -35,11 +36,11 @@
   cursor: pointer;
 }
 .tpl-item:hover {
-  background: var(--chrome);
+  background: var(--chip);
 }
 .tpl-item.selected {
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
+  border-color: var(--link-line);
+  background: var(--link-soft);
 }
 .tpl-item-title {
   font-weight: 600;
@@ -58,10 +59,10 @@
   justify-content: flex-end;
 }
 .tpl-preview {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.3);
 }
 .tpl-subject {
   margin: 0 0 8px;
@@ -87,7 +88,7 @@
   margin: 8px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 4px 12px;
 }
 .tpl-vars li {

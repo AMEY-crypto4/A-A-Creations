@@ -72,6 +72,9 @@ function watch(page: Page): void {
 async function check(page: Page, name: string): Promise<void> {
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.loading')).toHaveCount(0);
+  // Let one-off motion (the panel fade-up after sign-in, hover and colour transitions) finish, so axe measures
+  // colours at rest. Studio has no looping animation, so this always settles.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const width = page.viewportSize()?.width ?? 0;
   // Cast: @axe-core/playwright is typed against a different playwright-core copy in node_modules.
   const result = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -105,6 +108,8 @@ function idFromUrl(page: Page): number {
 test.describe.configure({ mode: 'serial' });
 
 test('Studio: the whole business flow, at 1280, 768 and 375 px', async ({ page }) => {
+  // About 60 pages with axe and a screenshot each, at three widths: more than the 5-minute default on a busy machine.
+  test.setTimeout(600_000);
   watch(page);
   const ids: Record<string, number> = {};
   let secret = '';
@@ -295,6 +300,38 @@ test('Studio: the whole business flow, at 1280, 768 and 375 px', async ({ page }
     await check(page, '16-invoice-print');
   });
 
+  await test.step('quote and invoice print light: white page, ink text, no app chrome, no glow', async () => {
+    for (const [name, hash] of [
+      ['16a-quote-print-media', `#/quotes/${ids.quote}/print`],
+      ['16b-invoice-print-media', `#/invoices/${ids.invoice}/print`]
+    ] as const) {
+      await go(page, hash);
+      await expect(main(page).locator('.sheet')).toBeVisible();
+      await page.emulateMedia({ media: 'print' });
+      const look = await page.evaluate(() => {
+        const sheet = document.querySelector('.panel[data-active="true"] .sheet') as HTMLElement;
+        return {
+          body: getComputedStyle(document.body).backgroundColor,
+          html: getComputedStyle(document.documentElement).backgroundColor,
+          glow: getComputedStyle(document.body, '::before').display,
+          scheme: getComputedStyle(document.documentElement).colorScheme,
+          sheetBg: getComputedStyle(sheet).backgroundColor,
+          sheetInk: getComputedStyle(sheet).color,
+          chrome: ['.titlebar', '.sidebar', '.tabbar', '.statusbar'].map((s) => getComputedStyle(document.querySelector(s) as HTMLElement).display)
+        };
+      });
+      expect(look.body).toBe('rgb(255, 255, 255)');
+      expect(look.html).toBe('rgb(255, 255, 255)');
+      expect(look.glow).toBe('none');
+      expect(look.scheme).toBe('light');
+      expect(look.sheetBg).toBe('rgb(255, 255, 255)');
+      expect(look.sheetInk).toBe('rgb(20, 22, 31)');
+      expect(look.chrome).toEqual(['none', 'none', 'none', 'none']);
+      await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: true });
+      await page.emulateMedia({ media: 'screen' });
+    }
+  });
+
   await test.step('project from a checklist template', async () => {
     await go(page, `#/projects/new?client=${ids.client}&quote=${ids.quote}`);
     const m = main(page);
@@ -367,12 +404,17 @@ test('Studio: the whole business flow, at 1280, 768 and 375 px', async ({ page }
       await check(page, name);
     }
 
-    // Phone width: same pages, plus no sideways scrolling of the page itself.
+    // Phone width: same pages, plus no sideways scrolling of the page or the workbench panel.
     await page.setViewportSize({ width: 375, height: 812 });
     for (const [name, hash, text] of pages) {
       await go(page, hash);
       await expect(main(page)).toContainText(text);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(() => {
+        // The page itself, and the visible workbench panel (its own scroll container).
+        const panel = document.querySelector('.panel[data-active="true"]');
+        const doc = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        return Math.max(doc, panel ? panel.scrollWidth - panel.clientWidth : 0);
+      });
       expect(overflow, `${name} scrolls sideways at 375 px`).toBeLessThanOrEqual(1);
       await check(page, name.replace(/^(\d+)/, (n) => String(Number(n) + 30)));
     }

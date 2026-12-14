@@ -64,7 +64,7 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
 <style>
   .addon-groups {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
   @media (min-width: 1024px) {
     .addon-groups {
@@ -73,16 +73,17 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
     }
   }
   .addon-group {
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
     padding: clamp(20px, 3vw, 32px);
   }
   .addon-group__head {
     display: grid;
     gap: var(--space-2);
     padding-bottom: var(--space-4);
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
   }
   .addon-list {
     list-style: none;
@@ -99,12 +100,12 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
     padding-bottom: 0;
   }
   .addon__name {
-    font-weight: 700;
+    font-weight: 750;
     font-size: 1.05rem;
   }
   .addon__desc {
     margin-top: 2px;
-    color: var(--slate);
+    color: var(--text-muted);
     font-size: 0.95rem;
   }
   .addon__meta {
@@ -113,16 +114,17 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .addon__incl {
-    color: var(--cobalt-deep);
+    color: var(--link);
   }
   .addon__note {
     margin-top: var(--space-2);
     padding: var(--space-2) var(--space-3);
-    border-left: 3px solid var(--amber);
-    background: var(--amber-tint);
+    border-left: 3px solid var(--warn);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--warn-fill);
     font-size: 0.9rem;
   }
   .addon__price {
@@ -131,9 +133,9 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
     align-content: start;
     text-align: right;
     font-family: var(--font-display);
-    font-weight: 760;
+    font-weight: 800;
     font-size: 1.3rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
     white-space: nowrap;
   }
   .addon__from {
@@ -142,13 +144,13 @@ const shown = addonGroups.filter((g) => groups.includes(g.id));
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--slate);
+    color: var(--text-muted);
   }
   .addon__unit {
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.04em;
-    color: var(--slate);
+    color: var(--text-muted);
   }
 </style>

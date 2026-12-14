@@ -26,8 +26,8 @@ const { rightsRequest: t } = copyFor();
         <h1 class="h1">{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <nav class="rr-jump" aria-label="On this page">
-          <a href="#withdraw">{t.withdraw.title}</a>
-          <a href="#request-form">{t.form.title}</a>
+          <a class="pill-link" href="#withdraw">{t.withdraw.title}</a>
+          <a class="pill-link" href="#request-form">{t.form.title}</a>
         </nav>
       </div>
     </div>
@@ -36,7 +36,7 @@ const { rightsRequest: t } = copyFor();
   <section class="section" aria-label={t.withdraw.title}>
     <div class="container rr-grid">
       <WithdrawForm />
-      <aside class="rr-next" aria-labelledby="next-title">
+      <aside class="rr-next glass" aria-labelledby="next-title">
         <h2 class="h4" id="next-title">{t.how.title}</h2>
         <ol class="rr-steps">
           {t.how.steps.map((s) => <li>{s}</li>)}
@@ -52,7 +52,7 @@ const { rightsRequest: t } = copyFor();
         <h2 class="h2" id="request-title">{t.form.title}</h2>
         <DataRequestForm />
       </div>
-      <aside class="rr-next" aria-labelledby="other-title">
+      <aside class="rr-next glass" aria-labelledby="other-title">
         <h2 class="h4" id="other-title">{t.other.title}</h2>
         <p>{t.other.body}</p>
         <a class="btn btn--wa btn--block" href={waHref('Hi, I would like to make a data request: ')} target="_blank" rel="noopener noreferrer">
@@ -69,19 +69,7 @@ const { rightsRequest: t } = copyFor();
   .rr-jump {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-  }
-  .rr-jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--white);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.92rem;
+    gap: 6px 8px;
   }
   .rr-grid {
     display: grid;
@@ -103,16 +91,15 @@ const { rightsRequest: t } = copyFor();
     gap: var(--space-3);
     padding: clamp(20px, 3vw, 28px);
     border-radius: var(--radius-lg);
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-  }
-  .section--alt .rr-next {
-    background: var(--white);
   }
   .rr-steps {
     display: grid;
     gap: var(--space-2);
     padding-left: 1.3em;
+  }
+  .rr-steps li::marker {
+    color: var(--link);
+    font-weight: 700;
   }
   .rr-mail {
     overflow-wrap: anywhere;

@@ -58,6 +58,14 @@ const p = 'wd-';
 
 <style>
   .withdraw {
-    border-top: 6px solid var(--amber);
+    position: relative;
+    overflow: hidden;
+  }
+  .withdraw::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--accent);
   }
 </style>

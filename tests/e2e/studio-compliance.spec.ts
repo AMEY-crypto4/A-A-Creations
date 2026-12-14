@@ -18,7 +18,12 @@ function idFromUrl(page: Page): number {
 }
 
 async function noSideScroll(page: Page, name: string): Promise<void> {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const overflow = await page.evaluate(() => {
+    // The page itself, and the visible workbench panel (its own scroll container).
+    const panel = document.querySelector('.panel[data-active="true"]');
+    const doc = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    return Math.max(doc, panel ? panel.scrollWidth - panel.clientWidth : 0);
+  });
   expect(overflow, `${name} scrolls sideways`).toBeLessThanOrEqual(1);
 }
 

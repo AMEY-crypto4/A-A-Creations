@@ -1,5 +1,6 @@
-// The workbench: title bar, sidebar explorer (from the module registry), file tabs (one per open page, kept
-// mounted while hidden so unsaved forms survive switching), and the status bar.
+// The workbench: glass title bar (with the command palette button), glass sidebar (from the module registry),
+// file tabs (one per open page, kept mounted while hidden so unsaved forms survive switching), and the status
+// bar. Ctrl K / Cmd K opens the command palette from anywhere in the signed-in app.
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentType, ErrorInfo, KeyboardEvent, ReactNode } from 'react';
 import { modules, NAV_GROUPS } from '../modules/registry.ts';
@@ -9,8 +10,20 @@ import { TabContext } from '../hooks.ts';
 import type { TabApi } from '../hooks.ts';
 import { BrandMark, Icon } from './Icon.tsx';
 import { Toaster, useConfirm } from './ui.tsx';
+import { CommandPalette } from './CommandPalette.tsx';
+import { isPaletteShortcut, shortcutLabel } from '../palette-match.ts';
 import { formatDate, todayIso } from '../format.ts';
 import type { AuthStatus } from '../types.ts';
+
+function platformName(): string {
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  return nav.userAgentData?.platform || nav.platform || nav.userAgent;
+}
+
+/** Visible and focusable (not inside a hidden tab panel or a closed dialog). */
+function canFocus(el: HTMLElement | null): el is HTMLElement {
+  return !!el && el.isConnected && el !== document.body && el.getClientRects().length > 0;
+}
 
 interface ResolvedRoute {
   module: StudioModule;
@@ -123,6 +136,51 @@ export function Workbench({ status, onSignOut, banner }: { status: AuthStatus; o
   const activeRef = useRef(activeId);
   activeRef.current = activeId;
   const [confirmDialog, confirm] = useConfirm();
+
+  // Content panels fade up once after sign-in (CSS, behind prefers-reduced-motion); tab switches do not replay it.
+  const [intro, setIntro] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setIntro(false), 900);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Command palette: remembers what had focus, and gives it back on Esc.
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const shortcut = useMemo(() => shortcutLabel(platformName()), []);
+  const openPalette = useCallback(() => {
+    const el = document.activeElement;
+    returnFocus.current = el instanceof HTMLElement ? el : null;
+    setPaletteOpen(true);
+  }, []);
+  const closePalette = useCallback(() => {
+    setPaletteOpen(false);
+    const back = returnFocus.current;
+    returnFocus.current = null;
+    // After React removes the dialog, so the page is no longer inert.
+    requestAnimationFrame(() => (canFocus(back) ? back : triggerRef.current)?.focus());
+  }, []);
+  const paletteNavigate = useCallback((to: string) => {
+    setPaletteOpen(false);
+    returnFocus.current = null;
+    navigate(to);
+    requestAnimationFrame(() => document.getElementById('main')?.focus());
+  }, []);
+  const paletteOpenRef = useRef(paletteOpen);
+  paletteOpenRef.current = paletteOpen;
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!isPaletteShortcut(e) || e.repeat) return;
+      // Another modal (confirm, log contact) owns the keyboard until it is closed.
+      if (document.querySelector('dialog[open]:not(.palette)')) return;
+      e.preventDefault();
+      if (paletteOpenRef.current) closePalette();
+      else openPalette();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openPalette, closePalette]);
 
   // Open / focus / replace a tab for the current hash.
   const syncFromHash = useCallback(() => {
@@ -239,27 +297,40 @@ export function Workbench({ status, onSignOut, banner }: { status: AuthStatus; o
   };
 
   return (
-    <div className="workbench">
+    <div className={`workbench${intro ? ' intro' : ''}`}>
       <a className="skip-link" href="#main" onClick={(e) => {
         e.preventDefault();
         document.getElementById('main')?.focus();
       }}>
         Skip to content
       </a>
-      <header className="titlebar">
+      <header className="titlebar glass glass--blur">
         <div className="brand">
           <BrandMark />
-          <span>A&amp;A Studio</span>
+          <span className="brand-name">A&amp;A Studio</span>
           <span className="brand-sub">local workbench</span>
         </div>
         <div className="spacer" />
+        <button
+          ref={triggerRef}
+          type="button"
+          className="palette-trigger"
+          onClick={openPalette}
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Control+K Meta+K"
+          data-testid="palette-trigger"
+        >
+          <Icon name="search" size={16} />
+          <span className="palette-trigger-text">Search or jump to…</span>
+          <kbd aria-hidden="true">{shortcut}</kbd>
+        </button>
         <span className="who">Signed in as {status.user?.username ?? 'owner'}</span>
         <button type="button" className="btn small ghost" onClick={onSignOut}>
           <Icon name="logout" /> Sign out
         </button>
       </header>
 
-      <nav className="sidebar" aria-label="Studio sections">
+      <nav className="sidebar glass glass--blur" aria-label="Studio sections">
         {NAV_GROUPS.map((group) => {
           const items = modules.filter((m) => m.group === group);
           if (!items.length) return null;
@@ -339,6 +410,7 @@ export function Workbench({ status, onSignOut, banner }: { status: AuthStatus; o
       </footer>
       <Toaster />
       {confirmDialog}
+      {paletteOpen ? <CommandPalette onClose={closePalette} onNavigate={paletteNavigate} /> : null}
     </div>
   );
 }

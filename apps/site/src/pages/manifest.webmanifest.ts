@@ -12,8 +12,8 @@ export const GET: APIRoute = () => {
     start_url: '/',
     scope: '/',
     display: 'browser',
-    theme_color: '#14161f',
-    background_color: '#f5f6f3',
+    theme_color: '#0c1020',
+    background_color: '#0c1020',
     icons: [
       { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
