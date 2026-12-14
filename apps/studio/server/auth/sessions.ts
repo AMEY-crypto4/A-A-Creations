@@ -17,15 +17,15 @@ export function cookieName(port: number): string {
 }
 
 /**
- * Secure is deliberately absent: Studio is served over http://127.0.0.1 (loopback, never the network) and
- * browsers drop Secure cookies on plain http. HttpOnly + SameSite=Strict + Path=/ still apply.
+ * HttpOnly + SameSite=Strict + Path=/ always. Secure is added for remote access (https through Tailscale
+ * Serve) and left off on this computer, which uses plain http://127.0.0.1 where browsers would drop it.
  */
-export function sessionCookie(port: number, token: string): string {
-  return `${cookieName(port)}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(SESSION_ABSOLUTE_MS / 1000)}`;
+export function sessionCookie(port: number, token: string, secure = false): string {
+  return `${cookieName(port)}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(SESSION_ABSOLUTE_MS / 1000)}${secure ? '; Secure' : ''}`;
 }
 
-export function clearSessionCookie(port: number): string {
-  return `${cookieName(port)}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`;
+export function clearSessionCookie(port: number, secure = false): string {
+  return `${cookieName(port)}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure ? '; Secure' : ''}`;
 }
 
 export function readCookie(req: IncomingMessage, name: string): string | null {

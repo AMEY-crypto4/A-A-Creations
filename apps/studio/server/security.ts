@@ -34,12 +34,63 @@ export function setSecurityHeaders(res: ServerResponse): void {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 }
 
-/** Rejects requests whose Host is not 127.0.0.1/localhost on our port (blocks DNS rebinding). */
+/** Headers a browser on this computer never sends. Their presence means the request came through a proxy. */
+const PROXY_HEADERS = [
+  'forwarded',
+  'x-forwarded-for',
+  'x-forwarded-host',
+  'x-forwarded-proto',
+  'tailscale-user-login',
+  'tailscale-user-name',
+  'tailscale-user-profile-pic',
+  'tailscale-app-capabilities'
+];
+
+function headerValue(req: IncomingMessage, name: string): string {
+  const v = req.headers[name];
+  return (Array.isArray(v) ? (v[0] ?? '') : (v ?? '')).trim();
+}
+
+/**
+ * True when the request reached Studio through Tailscale Serve (or any other proxy) instead of a browser on
+ * this computer: it names the Tailscale address, or carries proxy or Tailscale identity headers.
+ */
+export function isRemoteRequest(req: IncomingMessage, cfg: StudioConfig): boolean {
+  const host = (req.headers.host ?? '').toLowerCase();
+  if (cfg.remote && (host === cfg.remote.host || host === `${cfg.remote.host}:443`)) return true;
+  return PROXY_HEADERS.some((h) => req.headers[h] !== undefined);
+}
+
+/**
+ * How the request reached Studio, for the audit log. The Tailscale login itself is not recorded: audit details
+ * never hold emails, and only logins listed in STUDIO_REMOTE_LOGINS get this far.
+ */
+export function accessVia(req: IncomingMessage, cfg: StudioConfig): { via: 'this_computer' | 'tailscale' } {
+  return { via: isRemoteRequest(req, cfg) ? 'tailscale' : 'this_computer' };
+}
+
+/**
+ * Host allow-list (blocks DNS rebinding and LAN access). A request from a browser on this computer must name
+ * 127.0.0.1 or localhost on our port. A request through Tailscale Serve is accepted only when remote access is
+ * on and Tailscale says it comes from an allowed login. Tailscale Serve adds Tailscale-User-Login for your
+ * own devices and strips any copy a client sends; Tailscale Funnel (public links) and tagged devices never
+ * carry it, so they are refused.
+ */
 export function checkHost(req: IncomingMessage, cfg: StudioConfig): void {
   const host = (req.headers.host ?? '').toLowerCase();
   const hosts = allowedHosts(cfg);
   if (cfg.dev) hosts.push(`127.0.0.1:${VITE_DEV_PORT}`, `localhost:${VITE_DEV_PORT}`);
-  if (!hosts.includes(host)) throw new HttpError(421, 'bad_host', 'Studio only answers on 127.0.0.1.');
+  if (!isRemoteRequest(req, cfg)) {
+    if (!hosts.includes(host)) throw new HttpError(421, 'bad_host', 'Studio only answers on 127.0.0.1.');
+    return;
+  }
+  if (!cfg.remote) {
+    throw new HttpError(421, 'remote_off', 'Remote access is off. Open Studio on this computer, or turn it on (apps/studio/docs/remote-access.md).');
+  }
+  if (!hosts.includes(host)) throw new HttpError(421, 'bad_host', 'Studio does not answer on this address.');
+  const login = headerValue(req, 'tailscale-user-login').toLowerCase();
+  if (!login) throw new HttpError(403, 'remote_identity', 'Studio only opens on your own Tailscale devices. Public links are refused.');
+  if (!cfg.remote.logins.includes(login)) throw new HttpError(403, 'remote_identity', 'This Tailscale account is not allowed to open Studio.');
 }
 
 /**

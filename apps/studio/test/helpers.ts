@@ -22,7 +22,7 @@ export interface TestServer {
   close: () => Promise<void>;
 }
 
-export async function startTestServer(opts: { editBusiness?: (b: Record<string, any>) => void } = {}): Promise<TestServer> {
+export async function startTestServer(opts: { editBusiness?: (b: Record<string, any>) => void; env?: Record<string, string> } = {}): Promise<TestServer> {
   const root = path.join(REPO_ROOT, 'test-results', 'studio-unit');
   mkdirSync(root, { recursive: true });
   const dir = mkdtempSync(path.join(root, 'run-'));
@@ -35,7 +35,7 @@ export async function startTestServer(opts: { editBusiness?: (b: Record<string, 
   }
   const clock = { now: Date.now() };
   const config = resolveConfig({
-    env: { STUDIO_DATA_DIR: path.join(dir, 'data'), STUDIO_BUSINESS_JSON: businessPath, STUDIO_PORT: '0' },
+    env: { STUDIO_DATA_DIR: path.join(dir, 'data'), STUDIO_BUSINESS_JSON: businessPath, STUDIO_PORT: '0', ...opts.env },
     now: () => clock.now
   });
   const app = createApp(config);
@@ -103,17 +103,21 @@ export class Client {
   secret = '';
   lastStep = 0;
   recoveryCodes: string[] = [];
+  /** Headers sent on every request (remote-access tests send Tailscale's Host and identity headers). */
+  baseHeaders: Record<string, string> = {};
+  /** Origin sent on writes. Empty means the local address. */
+  origin = '';
 
   constructor(t: TestServer) {
     this.t = t;
   }
 
   async req(method: string, urlPath: string, body?: unknown, extra: Record<string, string> = {}): Promise<Res> {
-    const headers: Record<string, string> = { Accept: 'application/json', ...extra };
+    const headers: Record<string, string> = { Accept: 'application/json', ...this.baseHeaders, ...extra };
     if (this.cookie) headers.Cookie = this.cookie;
     if (method !== 'GET') {
       headers['X-Studio'] = '1';
-      headers.Origin = this.t.base;
+      headers.Origin = this.origin || this.t.base;
       headers['Sec-Fetch-Site'] = 'same-origin';
     }
     let payload: string | undefined;

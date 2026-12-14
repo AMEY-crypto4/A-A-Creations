@@ -559,7 +559,7 @@ function DataSection() {
 }
 
 function AboutSection() {
-  const { data, error, loading } = useApi<{ version: string; node: string; sqlite: string; dataDir: string; businessJson: string; migrations: Array<{ id: number; name: string; applied_at: string }>; listening: string }>(
+  const { data, error, loading } = useApi<{ version: string; node: string; sqlite: string; dataDir: string; businessJson: string; migrations: Array<{ id: number; name: string; applied_at: string }>; listening: string; remote: { address: string; logins: string[] } | null }>(
     '/api/settings/about',
     { live: false }
   );
@@ -576,6 +576,16 @@ function AboutSection() {
         <dt>Address</dt>
         <dd>
           <code>{data.listening}</code> (this computer only)
+        </dd>
+        <dt>Remote access</dt>
+        <dd>
+          {data.remote ? (
+            <>
+              On: <code>{data.remote.address}</code> through Tailscale, for {data.remote.logins.join(', ')} only
+            </>
+          ) : (
+            'Off. Studio opens on this computer only.'
+          )}
         </dd>
         <dt>Data folder</dt>
         <dd>

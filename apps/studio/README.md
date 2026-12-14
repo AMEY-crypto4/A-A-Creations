@@ -17,6 +17,17 @@ From the repo root:
 npm run studio          # build the UI, then start Studio on http://127.0.0.1:4310
 ```
 
+On Windows, to keep it running in the background (and use it from your phone and other computers, see
+[docs/remote-access.md](docs/remote-access.md)):
+
+```bash
+npm run studio:start    # start in the background if not running, then open it
+npm run studio:stop     # stop it (for example before restoring a backup)
+npm run studio:update   # after git pull: stop, rebuild the UI, start again
+```
+
+`apps/studio/scripts/windows/install-startup.ps1` starts Studio whenever you sign in to Windows.
+
 The first visit shows setup: a password (12+ characters), the authenticator app (TOTP, mandatory) and
 10 recovery codes. Save the codes offline.
 
@@ -38,6 +49,8 @@ Copy `.env.example` to `.env`. Every value is optional and real environment vari
 | `STUDIO_DATA_DIR` | `<repo>/studio-data` | Database and backups folder |
 | `STUDIO_PORT` | `4310` | Port on 127.0.0.1 (Studio never binds to the network) |
 | `STUDIO_BUSINESS_JSON` | `<repo>/content/business.json` | Business profile file Studio edits (tests use a copy) |
+| `STUDIO_REMOTE_ORIGIN` | empty (off) | Your private Tailscale address, `https://<device>.<tailnet>.ts.net`, for remote access through Tailscale Serve. See `docs/remote-access.md` |
+| `STUDIO_REMOTE_LOGINS` | empty | Tailscale logins allowed in (comma-separated). Required when `STUDIO_REMOTE_ORIGIN` is set |
 | `STUDIO_DIST_DIR` | `apps/studio/dist` | Built UI folder to serve (parallel test runs use their own) |
 | `GOOGLE_PLACES_API_KEY` | empty | Optional second source for Find leads (Google Places API (New)); kept server-side. See `docs/lead-finder-and-audit.md` |
 | `STUDIO_NOMINATIM_URL`, `STUDIO_OVERPASS_URL`, `STUDIO_PLACES_URL` | public endpoints | **Tests only:** point Find leads at local stub servers |
@@ -63,10 +76,15 @@ Studio holds client personal data and bank details, so it is locked down even th
 
 - **Network:** listens on 127.0.0.1 only (`STUDIO_HOST` other than that is refused). Requests with any
   other `Host` header are rejected, which blocks DNS rebinding.
+- **Remote access (optional, off by default):** your own phone and computers reach Studio through
+  Tailscale Serve on this computer. A request that came through a proxy is let in only when remote access
+  is on, it names the Tailscale address (or loopback) and Tailscale's `Tailscale-User-Login` header is in
+  `STUDIO_REMOTE_LOGINS`. Public Funnel links carry no identity and are refused. Sign-ins record
+  `via: tailscale` or `via: this_computer` in the audit log. See `docs/remote-access.md`.
 - **Sign-in:** scrypt password hash (N=2^15), mandatory TOTP with replay protection, 10 single-use
   recovery codes (hashed). Five failed attempts lock sign-in for 15 minutes. Every attempt is audited.
-- **Sessions:** random token in an `HttpOnly; SameSite=Strict; Path=/` cookie (no `Secure` flag because
-  Studio is plain http on localhost), stored hashed, 30-minute idle and 12-hour absolute lifetime,
+- **Sessions:** random token in an `HttpOnly; SameSite=Strict; Path=/` cookie (`Secure` on the https
+  Tailscale address; left off on this computer, which is plain http on localhost), stored hashed, 30-minute idle and 12-hour absolute lifetime,
   revocable in Settings > Sessions. Changing the password ends other sessions.
 - **CSRF:** every non-GET request needs the `X-Studio: 1` header and a matching `Origin`.
 - **Access:** every `/api` route needs a session unless it is in `PUBLIC_ROUTES` (status, setup, login).
@@ -92,7 +110,7 @@ It wipes only the password, TOTP secret, codes and sessions (and logs that it di
 - Studio takes a backup at start-up when the newest one is older than 24 hours. **Settings > Backups >
   Back up now** takes one on demand. Backups are `VACUUM INTO` copies named
   `studio-YYYYMMDD-HHMMSS.sqlite` in `<data>/backups`; the newest 30 are kept.
-- Copy the backups folder off the PC now and then (USB drive or encrypted cloud folder).
+- Keep an encrypted copy off the laptop, for example on a pendrive: see [docs/backups.md](docs/backups.md).
 - **Restore:** stop Studio; copy the chosen backup over `<data>/studio.sqlite`; delete
   `studio.sqlite-wal` and `studio.sqlite-shm` if present; start Studio. Sign in with the password and
   authenticator that were current when the backup was taken.

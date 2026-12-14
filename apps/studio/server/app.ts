@@ -8,7 +8,7 @@ import type { StudioConfig } from './config.ts';
 import { Router, isReply } from './router.ts';
 import type { AppContext, AuthUser, Ctx, Method } from './router.ts';
 import { HttpError, badRequest, errorBody, forbidden, notFound, tooLarge, unauthorized } from './errors.ts';
-import { checkCsrf, checkHost, setSecurityHeaders } from './security.ts';
+import { checkCsrf, checkHost, isRemoteRequest, setSecurityHeaders } from './security.ts';
 import { checkSession, clearSessionCookie, cookieName, readCookie } from './auth/sessions.ts';
 import { serveStatic } from './static.ts';
 import { registerRoutes } from './routes/index.ts';
@@ -84,7 +84,7 @@ export function createApp(config: StudioConfig): StudioApp {
       if (route.access === 'session') {
         const s = checkSession(db, token, ctxBase.now());
         if (!s.ok) {
-          if (token) cookies.push(clearSessionCookie(config.port));
+          if (token) cookies.push(clearSessionCookie(config.port, isRemoteRequest(req, config)));
           throw unauthorized(
             s.reason === 'idle'
               ? 'You were signed out after 30 minutes without activity. Sign in again.'

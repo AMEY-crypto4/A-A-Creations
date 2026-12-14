@@ -9,7 +9,9 @@
     "build": "vite build",
     "serve": "node server/main.ts",
     "start": "vite build && node server/main.ts",
-    "reset-auth": "node server/reset-auth.ts"
+    "reset-auth": "node server/reset-auth.ts",
+    "backup:export": "node server/backup-cli.ts export",
+    "backup:import": "node server/backup-cli.ts import"
   },
   "dependencies": {
     "@aa/core": "1.0.0",

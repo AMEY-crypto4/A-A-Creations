@@ -20,6 +20,7 @@ import {
   sessionCookie
 } from '../auth/sessions.ts';
 import { qrDataUrl } from '../qr.ts';
+import { accessVia, isRemoteRequest } from '../security.ts';
 import { LOCKOUT_ATTEMPTS, LOCKOUT_MS, SESSION_ABSOLUTE_MS, SESSION_IDLE_MS } from '../../shared/constants.ts';
 import type { Role } from '../../shared/constants.ts';
 
@@ -111,7 +112,7 @@ function checkSecondFactor(app: AppContext, user: UserRow, code: string, allowRe
 function startSession(ctx: Ctx, userId: number): void {
   const app = ctx.app;
   const { token } = createSession(app.db, userId, app.now(), ctx.userAgent);
-  ctx.setCookie(sessionCookie(app.config.port, token));
+  ctx.setCookie(sessionCookie(app.config.port, token, isRemoteRequest(ctx.req, app.config)));
 }
 
 const codeField = v.str({ max: 20, required: true });
@@ -175,7 +176,7 @@ export default function authRoutes(r: Router): void {
       });
       app.pendingTotp.delete(body.setupId);
       startSession(ctx, result.userId);
-      audit(app.db, isoNow(app), { actor: { id: result.userId, username: OWNER_USERNAME, role: 'owner' }, action: 'sign_in', targetType: 'user', targetId: result.userId, details: { method: 'setup' } });
+      audit(app.db, isoNow(app), { actor: { id: result.userId, username: OWNER_USERNAME, role: 'owner' }, action: 'sign_in', targetType: 'user', targetId: result.userId, details: { method: 'setup', ...accessVia(ctx.req, app.config) } });
       return { recoveryCodes: result.codes };
     },
     { access: 'public' }
@@ -192,13 +193,13 @@ export default function authRoutes(r: Router): void {
       const passwordOk = await verifyPassword(body.password, user.password_hash);
       const method = passwordOk ? checkSecondFactor(app, user, body.code, true) : null;
       if (!passwordOk || !method) {
-        audit(app.db, isoNow(app), { actor: null, action: 'sign_in_failed', targetType: 'user', targetId: user.id, result: 'denied' });
+        audit(app.db, isoNow(app), { actor: null, action: 'sign_in_failed', targetType: 'user', targetId: user.id, result: 'denied', details: accessVia(ctx.req, app.config) });
         throw recordFailure(app, userRow(app, user.id), 'login');
       }
       clearFailures(app, user.id);
       startSession(ctx, user.id);
       const remaining = remainingRecoveryCodes(app.db, user.id);
-      audit(app.db, isoNow(app), { actor: { id: user.id, username: user.username, role: user.role }, action: 'sign_in', targetType: 'user', targetId: user.id, details: { method, remaining } });
+      audit(app.db, isoNow(app), { actor: { id: user.id, username: user.username, role: user.role }, action: 'sign_in', targetType: 'user', targetId: user.id, details: { method, remaining, ...accessVia(ctx.req, app.config) } });
       return { ok: true, method, recoveryCodesRemaining: remaining };
     },
     { access: 'public' }
@@ -209,7 +210,7 @@ export default function authRoutes(r: Router): void {
     (ctx) => {
       const user = currentUser(ctx);
       if (ctx.sessionId) revokeSession(ctx.app.db, ctx.sessionId, ctx.app.now(), 'logout');
-      ctx.setCookie(clearSessionCookie(ctx.app.config.port));
+      ctx.setCookie(clearSessionCookie(ctx.app.config.port, isRemoteRequest(ctx.req, ctx.app.config)));
       audit(ctx.app.db, isoNow(ctx.app), { actor: user, action: 'sign_out', targetType: 'user', targetId: user.id });
       return { ok: true };
     },
@@ -328,7 +329,7 @@ export default function authRoutes(r: Router): void {
       const s = one<{ id: number }>(ctx.app.db, 'SELECT id FROM sessions WHERE id = ? AND user_id = ?', id, me.id);
       if (!s) throw notFound('Session not found.');
       revokeSession(ctx.app.db, id, ctx.app.now(), 'revoked');
-      if (id === ctx.sessionId) ctx.setCookie(clearSessionCookie(ctx.app.config.port));
+      if (id === ctx.sessionId) ctx.setCookie(clearSessionCookie(ctx.app.config.port, isRemoteRequest(ctx.req, ctx.app.config)));
       audit(ctx.app.db, isoNow(ctx.app), { actor: me, action: 'session_revoked', targetType: 'session', targetId: id });
       return reply(200, { ok: true });
     },

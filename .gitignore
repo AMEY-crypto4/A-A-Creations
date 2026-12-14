@@ -25,6 +25,9 @@ Thumbs.db
 
 # private business data: never commit (this repo is public on GitHub)
 studio-data/
+# Studio data moved aside by a backup import, and encrypted backup files (apps/studio/docs/backups.md)
+/studio-data.*/
+*.aasb
 /clients/
 *.sqlite
 *.sqlite-*

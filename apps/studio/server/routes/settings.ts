@@ -107,7 +107,9 @@ export default function settingsRoutes(r: Router): void {
       dataDir: app.config.dataDir,
       businessJson: app.config.businessJsonPath,
       migrations: appliedMigrations(app.db),
-      listening: `http://127.0.0.1:${app.config.port}`
+      listening: `http://127.0.0.1:${app.config.port}`,
+      // Private remote access through Tailscale Serve: the address and the allowed Tailscale logins, or null.
+      remote: app.config.remote ? { address: app.config.remote.origin, logins: app.config.remote.logins } : null
     };
   });
 }

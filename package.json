@@ -22,6 +22,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "e2e": "playwright test -c tests/e2e/site.config.ts && playwright test -c tests/e2e/demos.config.ts && npm run e2e:studio",
     "e2e:studio": "node tests/e2e/run-studio-specs.ts",
+    "studio:start": "powershell -NoProfile -ExecutionPolicy Bypass -File apps/studio/scripts/windows/start-studio.ps1 -Open",
+    "studio:update": "powershell -NoProfile -ExecutionPolicy Bypass -File apps/studio/scripts/windows/stop-studio.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File apps/studio/scripts/windows/start-studio.ps1 -Rebuild",
+    "studio:backup": "node apps/studio/server/backup-cli.ts export",
+    "studio:restore": "node apps/studio/server/backup-cli.ts import",
+    "studio:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File apps/studio/scripts/windows/stop-studio.ps1",
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {

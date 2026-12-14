@@ -1,6 +1,8 @@
 // Backups: VACUUM INTO a timestamped copy in <data>/backups, keep the newest 30, and take one
 // automatically at start-up when the newest is older than 24 hours.
 // Restore: stop Studio, copy a backup over <data>/studio.sqlite (delete studio.sqlite-wal and -shm), start.
+// These copies are not encrypted and stay on this PC. For an encrypted copy to carry away (pendrive, cloud),
+// see backup-cli.ts and docs/backups.md.
 import { existsSync, mkdirSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { one } from './db.ts';
@@ -16,7 +18,8 @@ export interface BackupInfo {
   created_at: string;
 }
 
-function stamp(ms: number): string {
+/** Local time as YYYYMMDD-HHMMSS (also used by backup-cli.ts for export and restore names). */
+export function stamp(ms: number): string {
   const d = new Date(ms);
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;

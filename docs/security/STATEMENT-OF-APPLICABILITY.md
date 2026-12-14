@@ -84,7 +84,7 @@ reason. Paths are in this repo. Review with `docs/security/ISMS.md` §8 every qu
 |---|---|---|---|
 | 8.1 | User end point devices | Yes | ISMS §6.2 |
 | 8.2 | Privileged access rights | Yes | Studio role column with `requireRole`; provider admin accounts MFA-protected |
-| 8.3 | Information access restriction | Yes | Studio on 127.0.0.1 only; auth on every API route |
+| 8.3 | Information access restriction | Yes | Studio on 127.0.0.1 only; optional remote access from the owner's own devices through Tailscale Serve, limited to listed Tailscale logins; auth on every API route |
 | 8.4 | Access to source code | Yes | GitHub account with MFA; secrets never in code; consider making the repo private |
 | 8.5 | Secure authentication | Yes | Studio: scrypt + mandatory TOTP + lockout; providers: MFA |
 | 8.6 | Capacity management | Yes | Free-tier limits and upgrade triggers in `docs/ARCHITECTURE.md` |
@@ -103,7 +103,7 @@ reason. Paths are in this repo. Review with `docs/security/ISMS.md` §8 every qu
 | 8.19 | Installation of software on operational systems | Yes | Pinned dependencies via lockfile; no ad-hoc installs on hosting |
 | 8.20 | Networks security | Yes | HTTPS/HSTS on the site; Studio not exposed to the network |
 | 8.21 | Security of network services | Yes | Provider TLS; strict security headers |
-| 8.22 | Segregation of networks | Partly | Studio loopback-only; client sites on clients' own accounts |
+| 8.22 | Segregation of networks | Partly | Studio loopback-only, reachable remotely only over the owner's private Tailscale network (public Funnel refused); client sites on clients' own accounts |
 | 8.23 | Web filtering | Partly | Website audit tool blocks private/loopback addresses (SSRF guard) |
 | 8.24 | Use of cryptography | Yes | TLS, scrypt, SHA-256 hashing for consent ids, BitLocker |
 | 8.25 | Secure development life cycle | Yes | ISMS §6.6 |
